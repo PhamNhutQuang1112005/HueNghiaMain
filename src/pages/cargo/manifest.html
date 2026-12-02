@@ -844,6 +844,7 @@
   <script src="../../shared/js/storage-keys.js"></script>
   <script src="../../shared/js/fleet-store.js"></script>
   <script src="js/stations.js?v=2"></script>
+  <script src="js/cod-reverse.js"></script>
   <script src="../../auth/session.js"></script>
   <script src="js/auth-bridge.js"></script>
   <script src="js/responsive.js"></script>
@@ -3058,6 +3059,7 @@
       cargo.deliveryStatus = 'da-giao';
       cargo.deliveredAt = `${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})} ${new Date().toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'})}`;
 
+      addCodReverse(cargos, cargo);
       saveCargos(cargos);
       showToast(`🎉 Đã giao đơn hàng ${cargo.code} thành công!`);
 

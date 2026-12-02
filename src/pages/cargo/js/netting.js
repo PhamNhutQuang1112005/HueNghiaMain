@@ -32,6 +32,7 @@
   // Gọi fn(loại, trạm nợ, trạm được nợ, số tiền) cho từng đơn: 'cash' tiền thường (gồm bạn hàng), 'hot' tiền nóng, 'cod' thu hộ.
   function eachDebt(cargos, fn) {
     cargos.forEach(function (c) {
+      if (c.codReverseOf) return; // đơn tiền đánh ngược từ COD: nợ đã tính ở đơn COD gốc
       // có số tiền gửi là đơn tiền (đơn cũ có thể lưu nhầm cargoCategory = 'goods')
       if (Number(c.moneyAmount) > 0) fn(c.cargoCategory === 'hot' ? 'hot' : 'cash', c.stationFrom, c.stationTo, Number(c.moneyAmount));
       var cod = codDebt(c);

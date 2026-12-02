@@ -553,6 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
           cargo.deliveredByCode = activeStaff.code;
         }
         cargo.deliveredAtTimestamp = Date.now();
+        addCodReverse(allCargos, cargo);
       } else {
         if (cargo.status === 'delivered') {
           cargo.status = newStatus === 'da-hoan' ? 'returned' : 'in-transit';
@@ -841,6 +842,7 @@ window.batchDeliverTripCargos = function (targetManifestId) {
       cargo.deliveredBy = activeStaff.name;
       cargo.deliveredByCode = activeStaff.code;
     }
+    addCodReverse(allCargos, cargo);
   });
 
   saveCargos(allCargos);
@@ -938,6 +940,7 @@ window.confirmDeliveryScanItem = function (cargoId, quiet) {
     cargo.deliveredByCode = activeStaff.code;
     cargo.deliveredAtTimestamp = Date.now();
   }
+  addCodReverse(allCargos, cargo);
 
   saveCargos(allCargos);
   renderTable();
