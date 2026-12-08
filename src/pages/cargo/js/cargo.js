@@ -89,6 +89,12 @@ function parseFeeInput(val, defaultVal = 150000) {
   return digits ? Number(digits) : defaultVal;
 }
 
+// Các ô tiền trong form hàng hóa nhập theo nghìn (đuôi .000đ cố định).
+function parseK(val, defaultVal = 0) {
+  const digits = String(val ?? '').replace(/\D/g, '');
+  return digits ? Number(digits) * 1000 : defaultVal;
+}
+
 function formatVnd(vnd) {
   const n = Number(vnd);
   return n > 0 ? String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
@@ -1227,7 +1233,7 @@ function openModal(editId = null) {
       if (catSelect) catSelect.value = item.cargoCategory || 'goods';
       if (moneyInput) {
         const rawMoney = String(item.moneyAmount || '').replace(/\D/g, '');
-        moneyInput.value = rawMoney ? rawMoney.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+        moneyInput.value = formatVnd(Math.round(Number(rawMoney || 0) / 1000));
       }
       updateCargoCategoryVisibility();
 
@@ -1236,7 +1242,7 @@ function openModal(editId = null) {
       document.getElementById('receiverName').value = item.receiver || '';
       document.getElementById('receiverPhone').value = item.receiverPhone || '';
       const feeVal = Number(item.fee || 150000);
-      document.getElementById('cargoFee').value = formatVnd(feeVal);
+      document.getElementById('cargoFee').value = formatVnd(feeVal / 1000);
       document.getElementById('cargoNote').value = item.note || '';
       const hasDimensions = !!(item.length || item.width || item.height || item.weight);
       const dimensionsCheckbox = document.getElementById('dimensionsCheckbox');
@@ -1269,7 +1275,7 @@ function openModal(editId = null) {
         const hasCod = codVal > 0;
         codCheckbox.checked = hasCod;
         if (codAmountFieldWrap) codAmountFieldWrap.style.display = hasCod ? 'flex' : 'none';
-        codInput.value = formatVnd(codVal);
+        codInput.value = formatVnd(codVal / 1000); // ô COD nhập theo nghìn, đuôi 000đ cố định
       }
 
       const pickupCheckbox = document.getElementById('pickupCheckbox');
@@ -1288,7 +1294,7 @@ function openModal(editId = null) {
         const pPaySelect = document.getElementById('pickupPaymentMethod');
         if (pPaySelect) pPaySelect.value = item.pickupPaymentMethod || 'cash';
         const pFee = Number(item.pickupFee || 0);
-        if (document.getElementById('pickupFee')) document.getElementById('pickupFee').value = formatVnd(pFee);
+        if (document.getElementById('pickupFee')) document.getElementById('pickupFee').value = formatVnd(pFee / 1000);
         if (document.getElementById('pickupTransferCode')) document.getElementById('pickupTransferCode').value = item.pickupTransferCode || '';
         if (typeof updatePickupPaymentVisibility === 'function') updatePickupPaymentVisibility();
       }
@@ -1301,7 +1307,7 @@ function openModal(editId = null) {
         const dPaySelect = document.getElementById('deliveryPaymentMethod');
         if (dPaySelect) dPaySelect.value = item.deliveryPaymentMethod || 'cash';
         const dFee = Number(item.deliveryFee || 0);
-        if (document.getElementById('deliveryFee')) document.getElementById('deliveryFee').value = formatVnd(dFee);
+        if (document.getElementById('deliveryFee')) document.getElementById('deliveryFee').value = formatVnd(dFee / 1000);
         if (document.getElementById('deliveryTransferCode')) document.getElementById('deliveryTransferCode').value = item.deliveryTransferCode || '';
         if (typeof updateDeliveryPaymentVisibility === 'function') updateDeliveryPaymentVisibility();
       }
@@ -1314,7 +1320,7 @@ function openModal(editId = null) {
     bundleForm.reset();
     document.getElementById('bundleId').value = '';
     document.getElementById('cargoQuantity').value = 1;
-    document.getElementById('cargoFee').value = '150.000';
+    document.getElementById('cargoFee').value = '150';
     populateUnitDropdown('cái');
     populateCargoStationSelects('Sài Gòn', 'Châu Đốc');
     
@@ -1517,7 +1523,7 @@ if (bundleForm) {
         }
         target.unit = selectedUnit;
         target.cargoCategory = catVal;
-        target.moneyAmount = (formData.get('moneyAmount') || '').replace(/\D/g, '');
+        target.moneyAmount = (((formData.get('moneyAmount') || '').replace(/\D/g, '')) ? (formData.get('moneyAmount') || '').replace(/\D/g, '') + '000' : '');
         target.stationFrom = stFrom;
         target.stationTo = stTo;
         target.orderStationFrom = stFrom;
@@ -1529,16 +1535,16 @@ if (bundleForm) {
         target.receiverPhone = formData.get('receiverPhone');
         const isMoneyDisabled = document.getElementById('cargoFee')?.disabled;
         if (!isMoneyDisabled) {
-          target.fee = parseFeeInput(formData.get('fee'), 150000);
+          target.fee = parseK(formData.get('fee'), 150000);
           target.paymentStatus = formData.get('paymentStatus') || 'paid';
           target.paidMethod = formData.get('paidMethod') || 'cash';
           target.transferCode = formData.get('transferCode') || '';
-          target.codAmount = document.getElementById('codCheckbox')?.checked ? parseFeeInput(formData.get('codAmount'), 0) : 0;
+          target.codAmount = document.getElementById('codCheckbox')?.checked ? parseK(formData.get('codAmount'), 0) : 0;
           target.pickupPaymentMethod = formData.get('pickupPaymentMethod') || 'cash';
-          target.pickupFee = parseFeeInput(formData.get('pickupFee'), 0);
+          target.pickupFee = parseK(formData.get('pickupFee'), 0);
           target.pickupTransferCode = formData.get('pickupTransferCode') || '';
           target.deliveryPaymentMethod = formData.get('deliveryPaymentMethod') || 'cash';
-          target.deliveryFee = parseFeeInput(formData.get('deliveryFee'), 0);
+          target.deliveryFee = parseK(formData.get('deliveryFee'), 0);
           target.deliveryTransferCode = formData.get('deliveryTransferCode') || '';
         }
         target.note = formData.get('note') || '';
@@ -1562,7 +1568,7 @@ if (bundleForm) {
         originalQuantity: newQty,
         unit: selectedUnit,
         cargoCategory: catVal,
-        moneyAmount: (formData.get('moneyAmount') || '').replace(/\D/g, ''),
+        moneyAmount: (((formData.get('moneyAmount') || '').replace(/\D/g, '')) ? (formData.get('moneyAmount') || '').replace(/\D/g, '') + '000' : ''),
         code: `DH-${Math.floor(1000 + Math.random() * 9000)}`,
         sender: formData.get('senderName'),
         senderPhone: formData.get('senderPhone'),
@@ -1573,7 +1579,7 @@ if (bundleForm) {
         orderStationFrom: stFrom,
         orderStationTo: stTo,
         ...cargoRouteFields(formData.get('cargoRoute')),
-        fee: parseFeeInput(formData.get('fee'), 150000),
+        fee: parseK(formData.get('fee'), 150000),
         note: formData.get('note') || '',
         length: formData.get('cargoLength') || '',
         width: formData.get('cargoWidth') || '',
@@ -1582,14 +1588,14 @@ if (bundleForm) {
         paymentStatus: formData.get('paymentStatus') || 'paid',
         paidMethod: formData.get('paidMethod') || 'cash',
         transferCode: formData.get('transferCode') || '',
-        codAmount: document.getElementById('codCheckbox')?.checked ? parseFeeInput(formData.get('codAmount'), 0) : 0,
+        codAmount: document.getElementById('codCheckbox')?.checked ? parseK(formData.get('codAmount'), 0) : 0,
         pickupAddress: document.getElementById('pickupCheckbox')?.checked ? (document.getElementById('pickupAddress')?.value || '') : '',
         pickupPaymentMethod: formData.get('pickupPaymentMethod') || 'cash',
-        pickupFee: parseFeeInput(formData.get('pickupFee'), 0),
+        pickupFee: parseK(formData.get('pickupFee'), 0),
         pickupTransferCode: formData.get('pickupTransferCode') || '',
         deliveryAddress: document.getElementById('deliveryCheckbox')?.checked ? (document.getElementById('deliveryAddress')?.value || '') : '',
         deliveryPaymentMethod: formData.get('deliveryPaymentMethod') || 'cash',
-        deliveryFee: parseFeeInput(formData.get('deliveryFee'), 0),
+        deliveryFee: parseK(formData.get('deliveryFee'), 0),
         deliveryTransferCode: formData.get('deliveryTransferCode') || '',
         staff: currentStaff.name,
         staffCode: currentStaff.code,
@@ -1845,13 +1851,8 @@ function closeCargoStickerModal() {
 }
 window.closeCargoStickerModal = closeCargoStickerModal;
 
-function openPrintStickerModal(cargoId) {
-  const cargo = state.data.find(c => String(c.id) === String(cargoId));
-  if (!cargo) return;
-
-  state.manifests = loadManifests();
+function buildStickerHtml(cargo) {
   const manifest = state.manifests.find(m => String(m.id) === String(cargo.manifestId));
-  const printArea = document.getElementById('printableStickerArea');
 
   // Thông tin đơn hàng hiển thị trên tem
   const STICKER_CATS = { goods: 'Hàng hóa', cash: 'Tiền thường', partner_cash: 'Bạn hàng', hot: 'Tiền nóng', baga: 'Baga' };
@@ -1863,7 +1864,7 @@ function openPrintStickerModal(cargoId) {
   const codText = Number(cargo.codAmount) > 0 ? `${Number(cargo.codAmount).toLocaleString('vi-VN')}đ` : '';
   const stickerStaff = cargo.staff || cargo.staffName || cargo.receivedBy || '';
 
-  const htmlContent = `
+  return `
     <div class="cargo-sticker-card printable-single-sticker-page">
       <div class="sticker-header">
         <div class="sticker-brand">
@@ -1878,7 +1879,14 @@ function openPrintStickerModal(cargoId) {
       </div>
 
       <div class="sticker-route-banner">
-        ${shortStationDisplay(manifest ? manifest.from : (cargo.stationFrom || 'Chưa gán'))} ➔ ${shortStationDisplay(manifest ? manifest.to : (cargo.stationTo || 'Chưa gán'))}
+        <div><small>TRẠM ĐI</small><b>${manifest ? manifest.from : (cargo.stationFrom || 'Chưa gán')}</b></div>
+        <span>➔</span>
+        <div><small>TRẠM ĐẾN</small><b>${manifest ? manifest.to : (cargo.stationTo || 'Chưa gán')}</b></div>
+      </div>
+
+      <div class="sticker-hero">
+        <span class="sticker-label">Tên hàng hóa</span>
+        <div class="sticker-hero-name">${(cargo.name || '').replace(/🧳/g, '').trim()}</div>
       </div>
 
       <div class="sticker-info-strip">
@@ -1888,10 +1896,6 @@ function openPrintStickerModal(cargoId) {
       </div>
 
       <div class="sticker-grid">
-        <div class="sticker-box">
-          <span class="sticker-label">Tên hàng gửi</span>
-          <div class="sticker-val"><strong>${(cargo.name || '').replace(/🧳/g, '').trim()}</strong></div>
-        </div>
         <div class="sticker-box">
           <span class="sticker-label">Cước phí & Thanh toán</span>
           <div class="sticker-val">
@@ -1903,14 +1907,14 @@ function openPrintStickerModal(cargoId) {
         <div class="sticker-box">
           <span class="sticker-label">Người gửi</span>
           <div class="sticker-val">
-            <strong>${cargo.sender}</strong><br>
+            <strong class="sticker-person">${cargo.sender}</strong><br>
             ${cargo.senderPhone}
           </div>
         </div>
         <div class="sticker-box">
           <span class="sticker-label">Người nhận</span>
           <div class="sticker-val">
-            <strong>${cargo.receiver}</strong><br>
+            <strong class="sticker-person">${cargo.receiver}</strong><br>
             ${cargo.receiverPhone}
           </div>
         </div>
@@ -1936,6 +1940,15 @@ function openPrintStickerModal(cargoId) {
       </div>
     </div>
   `;
+}
+
+function openPrintStickerModal(cargoId) {
+  const cargo = state.data.find(c => String(c.id) === String(cargoId));
+  if (!cargo) return;
+
+  state.manifests = loadManifests();
+  const printArea = document.getElementById('printableStickerArea');
+  const htmlContent = buildStickerHtml(cargo);
 
   const previewEl = document.getElementById('cargoStickerPreview');
   if (previewEl) previewEl.innerHTML = htmlContent;
@@ -2111,7 +2124,7 @@ function syncMoneyToCargoName() {
   const cat = catSelect.value;
   if (cat !== 'cash' && cat !== 'hot' && cat !== 'partner_cash') return;
 
-  const rawMoney = (moneyInput?.value || '').replace(/\D/g, '');
+  const rawMoney = (moneyInput?.value || '').replace(/\D/g, '') ? (moneyInput.value.replace(/\D/g, '') + '000') : '';
   if (rawMoney) {
     const words = convertNumberToVietnameseWords(rawMoney);
     if (words) {
@@ -2320,7 +2333,7 @@ const copyQrCodeBtn = document.getElementById('copyQrCodeBtn');
 function openQrPaymentModal() {
   if (!qrPaymentModal) return;
   const rawFee = document.getElementById('cargoFee')?.value;
-  const feeVal = parseFeeInput(rawFee, 150000);
+  const feeVal = parseK(rawFee, 150000);
   const codeVal = document.getElementById('cargoTransferCode')?.value || 'CK-98214';
 
   const amountEl = document.getElementById('qrAmountDisplay');
@@ -2376,7 +2389,7 @@ if (pickupPaymentMethodSelect) pickupPaymentMethodSelect.addEventListener('chang
 
 if (pickupQrBtn) {
   pickupQrBtn.addEventListener('click', () => {
-    const feeVal = parseFeeInput(document.getElementById('pickupFee')?.value, 30000);
+    const feeVal = parseK(document.getElementById('pickupFee')?.value, 30000);
     const codeVal = pickupTransferCodeInput?.value || 'CK-38291';
     openCustomQrModal(feeVal, codeVal);
   });
@@ -2411,7 +2424,7 @@ if (deliveryPaymentMethodSelect) deliveryPaymentMethodSelect.addEventListener('c
 
 if (deliveryQrBtn) {
   deliveryQrBtn.addEventListener('click', () => {
-    const feeVal = parseFeeInput(document.getElementById('deliveryFee')?.value, 30000);
+    const feeVal = parseK(document.getElementById('deliveryFee')?.value, 30000);
     const codeVal = deliveryTransferCodeInput?.value || 'CK-74812';
     openCustomQrModal(feeVal, codeVal);
   });
@@ -2497,57 +2510,7 @@ if (batchPrintCargoStickersBtn) {
     printArea.style.display = 'block';
     printArea.innerHTML = `
       <div class="batch-stickers-container">
-        ${selectedCargos.map((cargo) => {
-          const manifest = state.manifests.find(m => m.id === Number(cargo.manifestId));
-          return `
-            <div class="printable-single-sticker-page" style="page-break-after: always; break-after: page; page-break-inside: avoid; border:2px solid #000; border-radius:10px; padding:12px; background:white; width:380px; max-width:100%; margin:0 auto 20px auto; font-family:sans-serif;">
-              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:8px;">
-                <strong style="color:#e53935; font-size:14px;">HUỆ NGHĨA EXPRESS</strong>
-                <span style="font-family:monospace; font-size:15px; font-weight:800; background:#f1f5f9; padding:2px 8px; border-radius:4px;">${cargo.code}</span>
-              </div>
-              
-              <div style="text-align:center; background:#fafafa; border:1px dashed #cbd5e1; border-radius:6px; padding:6px; margin-bottom:8px;">
-                ${generateSVGBarcode(cargo.code)}
-                <div style="font-family:monospace; font-weight:800; font-size:12.5px; letter-spacing:0.2em;">* ${cargo.code} *</div>
-              </div>
-
-              <div style="background:#1e293b; color:white; padding:5px; border-radius:6px; text-align:center; font-weight:800; font-size:14px; margin-bottom:8px;">
-                ${cargo.stationFrom} ➔ ${cargo.stationTo}
-              </div>
-
-              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; font-size:11.5px; margin-bottom:8px;">
-                <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
-                  <small style="color:#64748b; font-weight:800; display:block;">HÀNG HÓA & SL</small>
-                  <strong>${cargo.name}</strong> <small style="color:#1d4ed8; font-weight:700;">(${isMoneyCargo(cargo) ? formatCargoQuantity(cargo) : 'x' + formatCargoQuantity(cargo)})</small>
-                </div>
-                <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
-                  <small style="color:#64748b; font-weight:800; display:block;">CƯỚC PHÍ</small>
-                  <strong>${Number(cargo.fee || 0).toLocaleString('vi-VN')}đ</strong>
-                </div>
-                <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
-                  <small style="color:#64748b; font-weight:800; display:block;">GỬI</small>
-                  <strong>${cargo.sender}</strong> (${cargo.senderPhone})
-                </div>
-                <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
-                  <small style="color:#64748b; font-weight:800; display:block;">NHẬN</small>
-                  <strong>${cargo.receiver}</strong> (${cargo.receiverPhone})
-                </div>
-              </div>
-
-              ${cargo.pickupAddress || cargo.deliveryAddress ? `
-                <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc; font-size:11px; margin-bottom:8px;">
-                  ${cargo.pickupAddress ? `Nhận: ${cargo.pickupAddress}<br>` : ''}
-                  ${cargo.deliveryAddress ? `Giao: ${cargo.deliveryAddress}` : ''}
-                </div>
-              ` : ''}
-
-              <div style="display:flex; justify-content:space-between; font-size:10.5px; color:#475569; border-top:1.5px solid #000; padding-top:5px;">
-                <span>Phơi: <strong>${manifest ? shortManifestDisplay(manifest) + ' (' + manifest.plate + ')' : 'Chưa gán phơi'}</strong></span>
-                <span>In ngày: ${new Date().toLocaleDateString('vi-VN')}</span>
-              </div>
-            </div>
-          `;
-        }).join('')}
+        ${selectedCargos.map(buildStickerHtml).join('<div style="height:12px"></div>')}
       </div>
     `;
 

@@ -1686,25 +1686,20 @@
             ${generateSVGBarcode(cargo.code)}
             <div style="font-family:ui-monospace, SFMono-Regular, monospace; font-weight:800; font-size:13px; letter-spacing:0.2em;">* ${cargo.code} *</div>
           </div>
-          <div style="background:#1e293b; color:white; padding:6px; border-radius:6px; text-align:center; font-weight:800; font-size:15px; margin-bottom:8px;">
-            ${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')} ➔ ${cargo.stationTo || (manifest ? manifest.to : 'AG')}
-          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; text-align:center; color:#000; border-bottom:2px solid #000; padding:4px 0 8px; margin-bottom:8px;"><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐI</small><b style="display:block; font-size:30px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</b></div><span style="font-size:28px; font-weight:900;">➔</span><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐẾN</small><b style="display:block; font-size:30px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationTo || (manifest ? manifest.to : 'AG')}</b></div></div>
+          <div style="border:3px solid #000; border-radius:8px; padding:6px 10px 8px; margin-bottom:8px; text-align:center;"><small style="display:block; font-size:11px; font-weight:800;">TÊN HÀNG HÓA</small><div style="font-size:28px; line-height:1.15; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${(cargo.name || '').replace(/🧳/g, '').trim()}</div></div>
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; font-size:12px; margin-bottom:8px;">
-            <div style="border:1px solid #e2e8f0; padding:6px; border-radius:6px; background:#f8fafc;">
-              <small style="color:#64748b; font-weight:800; display:block;">HÀNG HÓA</small>
-              <strong style="font-size:13px;">${(cargo.name || '').replace(/🧳/g, '').trim()}</strong>
-            </div>
             <div style="border:1px solid #e2e8f0; padding:6px; border-radius:6px; background:#f8fafc;">
               <small style="color:#64748b; font-weight:800; display:block;">CƯỚC PHÍ</small>
               <strong style="font-size:13px;">${Number(cargo.fee || 0).toLocaleString('vi-VN')}đ</strong>
             </div>
             <div style="border:1px solid #e2e8f0; padding:6px; border-radius:6px; background:#f8fafc;">
               <small style="color:#64748b; font-weight:800; display:block;">GỬI</small>
-              <strong>${cargo.sender}</strong> (${cargo.senderPhone})
+              <strong style="font-size:20px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.sender}</strong><br>${cargo.senderPhone}
             </div>
             <div style="border:1px solid #e2e8f0; padding:6px; border-radius:6px; background:#f8fafc;">
               <small style="color:#64748b; font-weight:800; display:block;">NHẬN</small>
-              <strong>${cargo.receiver}</strong> (${cargo.receiverPhone})
+              <strong style="font-size:20px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.receiver}</strong><br>${cargo.receiverPhone}
             </div>
           </div>
           ${cargo.pickupAddress || cargo.deliveryAddress ? `
@@ -1888,9 +1883,8 @@
                 <div style="font-family:monospace; font-weight:800; font-size:12.5px; letter-spacing:0.2em;">* ${cargo.code} *</div>
               </div>
 
-              <div style="background:none; color:#000; padding:2px 0; text-align:center; font-weight:800; font-size:24px; line-height:1.2; margin-bottom:8px;">
-                ${cargo.stationFrom} ➔ ${cargo.stationTo}
-              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; text-align:center; color:#000; border-bottom:2px solid #000; padding:4px 0 8px; margin-bottom:8px;"><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐI</small><b style="display:block; font-size:30px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationFrom}</b></div><span style="font-size:28px; font-weight:900;">➔</span><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐẾN</small><b style="display:block; font-size:30px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationTo}</b></div></div>
+              <div style="border:3px solid #000; border-radius:8px; padding:6px 10px 8px; margin-bottom:8px; text-align:center;"><small style="display:block; font-size:11px; font-weight:800;">TÊN HÀNG HÓA</small><div style="font-size:28px; line-height:1.15; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${(cargo.name || '').replace(/🧳/g, '').trim()}</div></div>
 
               <div style="display:grid; grid-template-columns: 1fr 1.3fr 1fr; gap:6px; font-size:11.5px; margin-bottom:8px;">
                 <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
@@ -1909,21 +1903,17 @@
 
               <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; font-size:11.5px; margin-bottom:8px;">
                 <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
-                  <small style="color:#64748b; font-weight:800; display:block;">TÊN HÀNG GỬI</small>
-                  <strong>${(cargo.name || '').replace(/🧳/g, '').trim()}</strong>
-                </div>
-                <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
                   <small style="color:#64748b; font-weight:800; display:block;">CƯỚC PHÍ & THANH TOÁN</small>
                   <strong>${Number(cargo.fee || 0).toLocaleString('vi-VN')}đ</strong>
                   <small style="display:block; color:#000; font-weight:700;">${payText}</small>
                 </div>
                 <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
                   <small style="color:#64748b; font-weight:800; display:block;">GỬI</small>
-                  <strong>${cargo.sender}</strong> (${cargo.senderPhone})
+                  <strong style="font-size:20px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.sender}</strong><br>${cargo.senderPhone}
                 </div>
                 <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
                   <small style="color:#64748b; font-weight:800; display:block;">NHẬN</small>
-                  <strong>${cargo.receiver}</strong> (${cargo.receiverPhone})
+                  <strong style="font-size:20px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.receiver}</strong><br>${cargo.receiverPhone}
                 </div>
                 ${codText ? `<div style="grid-column:1 / -1; border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;"><small style="color:#64748b; font-weight:800; display:block;">COD THU HỘ NGƯỜI NHẬN</small><strong style="font-size:14px;">${codText}</strong></div>` : ''}
               </div>

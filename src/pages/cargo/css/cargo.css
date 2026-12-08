@@ -703,13 +703,30 @@ button { cursor: pointer; border: none; background: none; }
 .sticker-route-banner {
   background: none;
   color: #000000;
-  padding: 2px 0;
+  padding: 4px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
   text-align: center;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 800;
-  margin-bottom: 12px;
+  border-bottom: 2px solid var(--black);
+  margin-bottom: 10px;
 }
+.sticker-route-banner > div { flex: 1; min-width: 0; }
+.sticker-route-banner small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+.sticker-route-banner b { display: block; font-size: 26px; line-height: 1.1; font-weight: 900; overflow-wrap: anywhere; }
+.sticker-route-banner > span { font-size: 28px; font-weight: 900; }
+
+/* Tên hàng hóa: to, đậm, viền dày */
+.sticker-hero {
+  border: 3px solid var(--black);
+  border-radius: 8px;
+  padding: 6px 10px 8px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.sticker-hero-name { font-size: 28px; line-height: 1.15; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
+.sticker-person { font-size: 20px; line-height: 1.2; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
 
 .sticker-grid {
   display: grid;

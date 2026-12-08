@@ -734,7 +734,8 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 
 /* Danh sach nhan hang: cac nut thao tac xep doc trong cot Hanh dong. */
 .rd-cargo-page #cargoTableBody .action-group {
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 2px;
@@ -755,8 +756,8 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 
 .rd-cargo-page .table-scroll th:last-child,
 .rd-cargo-page .table-scroll td:last-child {
-  width: 40px;
-  min-width: 40px;
+  width: 170px;
+  min-width: 170px;
   text-align: center;
   white-space: nowrap;
 }
@@ -953,3 +954,11 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 .ntx-table td.ntx-get { color: #208c61; font-weight: 700; }
 .ntx-table td.ntx-pay { color: var(--rd-red); font-weight: 700; }
 .ntx-board .ntx-total td.ntx-get, .ntx-board .ntx-total td.ntx-pay { font-weight: 800; }
+
+/* Làm nổi bật: TÊN HÀNG HÓA, TRẠM ĐI/ĐẾN, TÊN KHÁCH trong bảng danh sách hàng */
+.rd-page #cargoTableBody .rd-item .cargo-name { font-size: 15px !important; font-weight: 800 !important; color: #000 !important; text-transform: uppercase; line-height: 1.2; }
+.rd-page #cargoTableBody .rd-route strong { font-size: 14px !important; font-weight: 800 !important; color: #000; }
+.rd-page #cargoTableBody .rd-route-arrow { color: #000; font-size: 14px; font-weight: 800; }
+.rd-page #cargoTableBody .rd-people { max-width: none; gap: 6px; }
+.rd-page #cargoTableBody .rd-people span { color: #475569; font-size: 12.5px; }
+.rd-page #cargoTableBody .rd-people strong { font-size: 14px !important; font-weight: 800 !important; color: #000 !important; text-transform: uppercase; }
