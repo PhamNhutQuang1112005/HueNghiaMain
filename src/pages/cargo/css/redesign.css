@@ -962,3 +962,115 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 .rd-page #cargoTableBody .rd-people { max-width: none; gap: 6px; }
 .rd-page #cargoTableBody .rd-people span { color: #475569; font-size: 12.5px; }
 .rd-page #cargoTableBody .rd-people strong { font-size: 14px !important; font-weight: 800 !important; color: #000 !important; text-transform: uppercase; }
+
+/* ===== Danh sách nhận hàng — làm mượt giao diện (ui-ux-pro-max: bảng dữ liệu dày, trạng thái rõ, focus/hover nhất quán) ===== */
+.rd-page:has(#cargoTableBody) {
+  --cg-red: #C20D08;
+  --cg-ring: 0 0 0 3px rgba(194, 13, 8, .22);
+}
+
+/* Bảng: tiêu đề dính khi cuộn, hàng có nhịp đều, hover + hàng đang chọn nổi bật nhẹ */
+.rd-page:has(#cargoTableBody) .table-scroll thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: #f6f7f9; color: #4b5565; font-weight: 800; letter-spacing: .04em;
+  border-bottom: 1.5px solid #e1e5ea;
+}
+.rd-page:has(#cargoTableBody) #cargoTableBody td { padding-top: 13px; padding-bottom: 13px; border-bottom: 1px solid #eef0f3; transition: background-color .15s ease; }
+.rd-page:has(#cargoTableBody) #cargoTableBody tr:last-child td { border-bottom: 0; }
+.rd-page:has(#cargoTableBody) #cargoTableBody tr:hover td { background: #fff9f8; }
+.rd-page:has(#cargoTableBody) #cargoTableBody tr:has(.row-checkbox:checked) td { background: #fff3f2; }
+.rd-page:has(#cargoTableBody) #cargoTableBody tr:has(.row-checkbox:checked) td:first-child { box-shadow: inset 3px 0 0 var(--cg-red); }
+
+/* Số tiền thẳng hàng, dễ so sánh */
+.rd-page:has(#cargoTableBody) #cargoTableBody .rd-fee,
+.rd-page:has(#cargoTableBody) #cargoTableBody .rd-fee-sub,
+.rd-page:has(#cargoTableBody) #cargoTableBody .cargo-quantity-badge { font-variant-numeric: tabular-nums; }
+.rd-page:has(#cargoTableBody) #cargoTableBody .rd-fee { font-size: 15px; font-weight: 800; color: #0f172a; }
+
+/* Trạng thái: màu + chấm + chữ (không chỉ dựa vào màu) */
+.rd-page:has(#cargoTableBody) #cargoTableBody .minimal-status-badge { font-weight: 700; border: 1px solid transparent; }
+.rd-page:has(#cargoTableBody) #cargoTableBody .minimal-status-badge.st-pending { background: #fff7e6; color: #9a5b00; border-color: #ffe2a8; }
+.rd-page:has(#cargoTableBody) #cargoTableBody .minimal-status-badge.st-pending .status-dot { background: #f59e0b; }
+.rd-page:has(#cargoTableBody) #cargoTableBody .minimal-status-badge.st-transit { background: #eaf3ff; color: #1d4ed8; border-color: #c7dcff; }
+.rd-page:has(#cargoTableBody) #cargoTableBody .minimal-status-badge.st-transit .status-dot { background: #2563eb; }
+.rd-page:has(#cargoTableBody) #cargoTableBody .minimal-status-badge.st-delivered { background: #e9f9ef; color: #15803d; border-color: #bbf0cf; }
+
+/* Nút thao tác: vùng bấm 32px, hover/focus rõ */
+.rd-page:has(#cargoTableBody) #cargoTableBody .action-group .rowicon-btn { width: 32px; height: 32px; min-width: 32px; border-radius: 8px; transition: background-color .15s ease, color .15s ease; }
+.rd-page:has(#cargoTableBody) #cargoTableBody .rowicon-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* Ô chọn, ô lọc, nút: dùng chung màu nhấn thương hiệu + vòng focus bàn phím */
+.rd-page:has(#cargoTableBody) input[type="checkbox"] { accent-color: var(--cg-red); width: 16px; height: 16px; cursor: pointer; }
+.rd-page:has(#cargoTableBody) .filter-grid select:hover, .rd-page:has(#cargoTableBody) .filter-grid input:hover { border-color: #cfd4db; }
+.rd-page:has(#cargoTableBody) :is(button, a, input, select, [tabindex]):focus-visible { outline: 2px solid var(--cg-red); outline-offset: 2px; box-shadow: var(--cg-ring); }
+.rd-page:has(#cargoTableBody) .filter-submit-btn { min-width: 84px; justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-page:has(#cargoTableBody) * { transition: none !important; }
+}
+
+/* Màn hình vừa/nhỏ: không để bảng + thanh lọc tràn ngang — nút thao tác xếp 3×2, bộ lọc tự xuống dòng */
+@media (max-width: 1700px) {
+  .rd-page:has(#cargoTableBody) .table-scroll { overflow-x: hidden; }
+  .rd-page:has(#cargoTableBody) #cargoTableBody .action-group { display: flex; flex-wrap: nowrap; gap: 1px; justify-content: center; }
+  .rd-page:has(#cargoTableBody) #cargoTableBody .action-group .rowicon-btn { width: 24px; height: 24px; min-width: 24px; }
+  .rd-page:has(#cargoTableBody) #cargoTableBody .action-group .rowicon-btn svg { width: 15px; height: 15px; }
+  .rd-page:has(#cargoTableBody) .table-scroll th:last-child, .rd-page:has(#cargoTableBody) .table-scroll td:last-child { padding-left: 2px; padding-right: 2px; }
+  .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(4) { width: 132px !important; }
+  .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(6) { width: 112px !important; }
+  .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(9) { width: 98px !important; }
+  .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(11) { width: 160px !important; }
+  .rd-page:has(#cargoTableBody) #cargoTableBody .minimal-status-badge { font-size: 11px; padding: 4px 8px; white-space: nowrap; }
+  .rd-page:has(#cargoTableBody) .filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rd-page:has(#cargoTableBody) .filter-grid .filter-submit-btn { justify-self: start; }
+}
+
+/* ===== Danh sách giao hàng — làm mượt (ui-ux-pro-max: bảng dày, không tràn ngang, trạng thái rõ, focus nhất quán) ===== */
+.rd-page:has(#deliveryTableBody) { --dl-red: #C20D08; }
+.rd-page:has(#deliveryTableBody) .table-scroll thead th { background: #f6f7f9; color: #4b5565; font-weight: 800; letter-spacing: .04em; border-bottom: 1.5px solid #e1e5ea; }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody td { padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid #eef0f3; transition: background-color .15s ease; }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody tr:last-child td { border-bottom: 0; }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody tr:hover td { background: #fff9f8; }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody tr:has(.row-checkbox:checked) td { background: #fff3f2; }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody tr:has(.row-checkbox:checked) td:first-child { box-shadow: inset 3px 0 0 var(--dl-red); }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody .rd-fee, .rd-page:has(#deliveryTableBody) #deliveryTableBody td strong { font-variant-numeric: tabular-nums; }
+.rd-page:has(#deliveryTableBody) input[type="checkbox"] { accent-color: var(--dl-red); cursor: pointer; }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody .action-group { gap: 1px; flex-wrap: nowrap; justify-content: center; }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody .rowicon-btn { transition: background-color .15s ease, color .15s ease; }
+.rd-page:has(#deliveryTableBody) #deliveryTableBody .rowicon-btn:disabled { opacity: .35; cursor: not-allowed; }
+.rd-page:has(#deliveryTableBody) :is(button, a, input, select, [tabindex]):focus-visible { outline: 2px solid var(--dl-red); outline-offset: 2px; }
+
+/* Màn hình vừa/nhỏ: bộ lọc xuống dòng, bảng vừa khít khung (không cuộn ngang) */
+@media (max-width: 1700px) {
+  .rd-page:has(#deliveryTableBody) .filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rd-page:has(#deliveryTableBody) .filter-grid .filter-submit-btn { justify-self: start; }
+  .rd-page:has(#deliveryTableBody) .table-scroll { overflow-x: hidden; }
+  .rd-page:has(#deliveryTableBody) .table-scroll table { table-layout: fixed; width: 100%; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(1), .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(2) { width: 32px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(3) { width: 70px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(4) { width: 128px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(5) { width: 60px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(6) { width: 104px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(7) { width: 164px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(8) { width: 92px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(9) { width: 120px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(10) { width: 120px !important; }
+  .rd-page:has(#deliveryTableBody) .table-scroll colgroup col:nth-child(11) { width: 132px !important; }
+  .rd-page:has(#deliveryTableBody) #deliveryTableBody td:nth-child(9) div { white-space: normal !important; }
+  .rd-page:has(#deliveryTableBody) #deliveryTableBody td:nth-child(9) strong { white-space: nowrap; }
+  .rd-page:has(#deliveryTableBody) #deliveryTableBody .minimal-status-badge, .rd-page:has(#deliveryTableBody) #deliveryTableBody .status-pill { max-width: 100%; white-space: normal; font-size: 11px; padding: 4px 8px; line-height: 1.25; }
+  .rd-page:has(#deliveryTableBody) #deliveryTableBody .action-group .rowicon-btn { width: 24px; height: 24px; min-width: 24px; padding: 0; }
+  .rd-page:has(#deliveryTableBody) #deliveryTableBody .action-group .rowicon-btn svg { width: 15px; height: 15px; }
+  .rd-page:has(#deliveryTableBody) .table-scroll th:last-child, .rd-page:has(#deliveryTableBody) .table-scroll td:last-child { padding-left: 2px; padding-right: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-page:has(#deliveryTableBody) * { transition: none !important; }
+}
+
+/* Danh sách giao hàng: TÊN HÀNG HÓA, TRẠM ĐI/ĐẾN, TÊN KHÁCH to + đậm (giống danh sách nhận hàng) */
+.rd-page #deliveryTableBody .rd-item .cargo-name { font-size: 15px !important; font-weight: 800 !important; color: #000 !important; text-transform: uppercase; line-height: 1.2; overflow-wrap: anywhere; }
+.rd-page #deliveryTableBody .rd-route strong { font-size: 14px !important; font-weight: 800 !important; color: #000; }
+.rd-page #deliveryTableBody .rd-route-arrow { color: #000; font-size: 14px; font-weight: 800; }
+.rd-page #deliveryTableBody .rd-people { max-width: none; gap: 6px; }
+.rd-page #deliveryTableBody .rd-people span { color: #475569; font-size: 12px; flex-wrap: wrap; white-space: normal; }
+.rd-page #deliveryTableBody .rd-people strong { font-size: 14px !important; font-weight: 800 !important; color: #000 !important; text-transform: uppercase; overflow-wrap: anywhere; }

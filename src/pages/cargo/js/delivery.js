@@ -924,10 +924,18 @@ window.processDeliveryQrScanInput = function () {
 window.confirmDeliveryScanItem = function (cargoId, quiet) {
   const cargo = allCargos.find(c => Number(c.id) === Number(cargoId));
   if (!isEligibleForDelivery(cargo) || cargo.deliveryStatus === 'da-giao') return;
+  // Đơn có thu hộ (bấm giao từng đơn): hỏi "Có thu hộ" / "Hủy thu hộ" trước. Giao hàng loạt (quiet) giữ mặc định có thu hộ.
+  if (!quiet && Number(cargo.codAmount) > 0) {
+    return askCodChoice(cargo, (collectCod) => finishDeliveryScanItem(cargo, quiet, collectCod));
+  }
+  finishDeliveryScanItem(cargo, quiet, true);
+};
 
+function finishDeliveryScanItem(cargo, quiet, collectCod) {
   cargo.deliveryScanned = true; cargo.arrivalScanned = true; // "Đã giao" = đã quét giao và đã kiểm tại trạm đến (ds chuyến xe đến đếm theo cờ này)
   cargo.deliveryStatus = 'da-giao';
-  cargo.codCollected = Number(cargo.codAmount || 0);
+  cargo.codCollected = collectCod ? Number(cargo.codAmount || 0) : 0;
+  cargo.codCancelled = !collectCod && Number(cargo.codAmount || 0) > 0;
   cargo.deliveredAt = nowStr();
   cargo.status = 'delivered';
   cargo.statusText = 'Đã giao';
@@ -942,12 +950,15 @@ window.confirmDeliveryScanItem = function (cargoId, quiet) {
     cargo.deliveredByCode = activeStaff.code;
     cargo.deliveredAtTimestamp = Date.now();
   }
-  addCodReverse(allCargos, cargo);
+  if (collectCod) addCodReverse(allCargos, cargo);
 
   saveCargos(allCargos);
   renderTable();
   if (quiet) return;
   showDeliveryToast(`Đã xác nhận giao thành công đơn ${cargo.code}!`);
+  // Giao xong → tự mở biên lai và bật hộp thoại in.
+  openDeliveryReceiptModal(cargo.id);
+  setTimeout(() => window.printReceiptNow(), 250);
 
   const container = document.getElementById('deliveryScanResultArea');
   if (container) {

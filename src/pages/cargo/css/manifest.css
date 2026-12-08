@@ -190,6 +190,15 @@ table {
   background: #dbeafe;
 }
 
+.action-group .btn-load {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+}
+.action-group .btn-load:hover:not(:disabled) {
+  background: #ffedd5;
+}
+
 .action-group .btn-receive-all {
   background: #f0fdf4;
   color: #15803d;
@@ -452,15 +461,113 @@ table {
 .plate-group .pg-chevron { display: inline-flex; vertical-align: middle; margin-right: 8px; color: var(--primary); transition: transform .2s ease; }
 .plate-group.open .pg-chevron { transform: rotate(90deg); }
 .plate-group .pg-plate { font-size: 16px; color: #0f172a; }
+.plate-group .pg-sub { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0 26px; font-size: 12.5px; font-weight: 600; color: #475569; }
+.plate-group .pg-sub b { color: #0f172a; }
+.plate-group .pg-sub .pg-route { font-weight: 800; color: #b91c1c; }
 .plate-group .pg-count { margin-left: 10px; padding: 2px 10px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; }
 .plate-group .pg-routes { margin-left: 12px; font-size: 12.5px; color: #64748b; font-weight: 600; }
 .plate-child[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .plate-group .pg-chevron { transition: none; } }
 
 .plate-group .pg-del { margin-left: 10px; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid #fca5a5; border-radius: 999px; background: #fff; color: #b91c1c; font-size: 12px; font-weight: 700; cursor: pointer; vertical-align: middle; transition: background .15s, color .15s; }
+.plate-group .pg-add { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 12px; border: 1px solid #86efac; border-radius: 999px; background: #fff; color: #15803d; font-size: 12px; font-weight: 700; cursor: pointer; vertical-align: middle; transition: background .15s, color .15s; }
+.plate-group .pg-add:hover { background: #15803d; color: #fff; }
 .plate-group .pg-del:hover { background: #b91c1c; color: #fff; }
 .plate-group .pg-del:focus-visible { outline: 2px solid #b91c1c; outline-offset: 2px; }
 
 /* Thông tin chung của nhóm xe (tài xế, loại xe, phụ xe, giờ, nhân viên) hiển thị trên dòng biển số */
 .plate-group .pg-meta-group { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-left: 12px; vertical-align: middle; }
 .plate-group .pg-meta-item { display: inline-flex; align-items: center; font-size: 12px; color: #4b5563; font-weight: 600; padding: 2px 8px; background: #f1f5f9; border-radius: 999px; white-space: nowrap; gap: 2px; }
+
+/* ===== Danh sách chuyến xe đi — làm mượt (ui-ux-pro-max: bảng dày, nhóm theo xe rõ, trạng thái có chấm + chữ) ===== */
+.rd-page:has(#manifestTableBody) { --mf-red: #C20D08; }
+.rd-page:has(#manifestTableBody) .table-scroll thead th { background: #f6f7f9; color: #4b5565; font-weight: 800; letter-spacing: .04em; border-bottom: 1.5px solid #e1e5ea; }
+
+/* Dòng nhóm theo biển số */
+#manifestTableBody .plate-group td { background: #fbf6f5; padding-top: 12px; padding-bottom: 12px; border-top: 1px solid #f0e2e0; vertical-align: middle; }
+#manifestTableBody .plate-group:first-child td { border-top: 0; }
+#manifestTableBody .plate-group.open td { background: #fff1ef; }
+#manifestTableBody .plate-group.open td:first-child { box-shadow: inset 3px 0 0 var(--mf-red); }
+#manifestTableBody .plate-group { cursor: pointer; transition: background-color .15s ease; }
+#manifestTableBody .plate-group:hover td { background: #fff1ef; }
+#manifestTableBody .plate-group .pg-plate { font-size: 16px; font-weight: 800; }
+#manifestTableBody .plate-group .pg-count { white-space: nowrap; margin-left: 8px; }
+#manifestTableBody .plate-group .pg-sub { margin-top: 3px; }
+#manifestTableBody .plate-group .pg-income { margin-top: 3px; font-size: 13px; font-weight: 800; color: #166534; font-variant-numeric: tabular-nums; }
+#manifestTableBody .plate-group .order-count { white-space: nowrap; }
+
+/* Dòng phơi con */
+#manifestTableBody .plate-child td { padding-top: 11px; padding-bottom: 11px; border-bottom: 1px solid #eef0f3; transition: background-color .15s ease; }
+#manifestTableBody .plate-child:hover td { background: #fff9f8; }
+#manifestTableBody .plate-child:has(.row-select:checked) td { background: #fff3f2; }
+
+/* Trạng thái phơi: màu + chấm + chữ */
+#manifestTableBody .status-pill { font-weight: 700; border: 1px solid transparent; white-space: nowrap; }
+#manifestTableBody .status-pill.status-enroute { background: #fff7e6; color: #9a5b00; border-color: #ffe2a8; }
+#manifestTableBody .status-pill.status-delivered { background: #e9f9ef; color: #15803d; border-color: #bbf0cf; }
+
+/* Nút thao tác & ô chọn */
+#manifestTableBody .action-group { gap: 3px; flex-wrap: nowrap; }
+#manifestTableBody .action-group button { transition: background-color .15s ease, color .15s ease; }
+#manifestTableBody .action-group button:disabled { opacity: .35; cursor: not-allowed; }
+.rd-page:has(#manifestTableBody) input[type="checkbox"] { accent-color: var(--mf-red); cursor: pointer; }
+.rd-page:has(#manifestTableBody) :is(button, a, input, select, [tabindex]):focus-visible { outline: 2px solid var(--mf-red); outline-offset: 2px; }
+
+@media (max-width: 1700px) {
+  .rd-page:has(#manifestTableBody) .table-scroll { overflow-x: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-page:has(#manifestTableBody) * { transition: none !important; }
+}
+#manifestTableBody .plate-group .pg-plate { white-space: nowrap; }
+#manifestTableBody .plate-group .pg-count { display: inline-block; margin: 3px 0 0 24px; }
+
+/* ===== Danh sách chuyến xe đến — làm mượt (đồng bộ với danh sách chuyến xe đi) ===== */
+.rd-page:has(#receiveTableBody) { --rc-red: #C20D08; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th { background: #f6f7f9; color: #4b5565; font-weight: 800; letter-spacing: .04em; border-bottom: 1.5px solid #e1e5ea; }
+.rd-page:has(#receiveTableBody) .table-scroll table { table-layout: fixed; width: 100%; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(1) { width: 36px; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(2) { width: 42px; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(3) { width: 150px; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(4) { width: 130px; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(5) { width: 200px; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(6) { width: 120px; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(7) { width: 112px; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(8) { width: 124px; }
+
+/* Dòng nhóm theo biển số */
+#receiveTableBody .plate-group { cursor: pointer; transition: background-color .15s ease; }
+#receiveTableBody .plate-group td { background: #fbf6f5; padding-top: 12px; padding-bottom: 12px; border-top: 1px solid #f0e2e0; vertical-align: middle; }
+#receiveTableBody .plate-group:first-child td { border-top: 0; }
+#receiveTableBody .plate-group.open td, #receiveTableBody .plate-group:hover td { background: #fff1ef; }
+#receiveTableBody .plate-group.open td:first-child { box-shadow: inset 3px 0 0 var(--rc-red); }
+#receiveTableBody .plate-group .pg-plate { font-size: 16px; font-weight: 800; white-space: nowrap; }
+#receiveTableBody .plate-group .pg-count { display: inline-block; white-space: nowrap; margin: 3px 0 0 24px; }
+#receiveTableBody .plate-group .pg-sub { margin-top: 3px; }
+#receiveTableBody .plate-group .pg-income { margin-top: 3px; font-size: 13px; font-weight: 800; color: #166534; font-variant-numeric: tabular-nums; }
+#receiveTableBody .plate-group .order-count { white-space: nowrap; }
+
+/* Dòng phơi con */
+#receiveTableBody .plate-child td { padding-top: 11px; padding-bottom: 11px; border-bottom: 1px solid #eef0f3; transition: background-color .15s ease; }
+#receiveTableBody .plate-child:hover td { background: #fff9f8; }
+#receiveTableBody .plate-child:has(.row-select:checked) td { background: #fff3f2; }
+
+/* Tên tuyến to + đậm (tài xế/phụ xe giữ chữ thường); số điện thoại xuống dòng không đè lên cột giờ */
+#receiveTableBody .rd-route strong { font-size: 14px !important; font-weight: 800 !important; color: #000; }
+#receiveTableBody .rd-route-arrow { color: #000; font-weight: 800; }
+#receiveTableBody .rd-plate strong, #receiveTableBody .rd-plate { font-weight: 800; }
+#receiveTableBody .rd-people { max-width: none; }
+#receiveTableBody .rd-people span { flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; }
+#receiveTableBody .rd-people strong { font-size: 13px; font-weight: 500; color: #303a49; white-space: normal; }
+#receiveTableBody td { overflow-wrap: anywhere; }
+
+/* Trạng thái + nút */
+#receiveTableBody .status-pill { font-weight: 700; border: 1px solid transparent; white-space: nowrap; }
+#receiveTableBody .status-pill.status-enroute { background: #fff7e6; color: #9a5b00; border-color: #ffe2a8; }
+#receiveTableBody .status-pill.status-delivered { background: #e9f9ef; color: #15803d; border-color: #bbf0cf; }
+#receiveTableBody .action-group { gap: 3px; flex-wrap: nowrap; justify-content: center; }
+#receiveTableBody .action-group button { transition: background-color .15s ease, color .15s ease; }
+.rd-page:has(#receiveTableBody) input[type="checkbox"] { accent-color: var(--rc-red); cursor: pointer; }
+.rd-page:has(#receiveTableBody) :is(button, a, input, select, [tabindex]):focus-visible { outline: 2px solid var(--rc-red); outline-offset: 2px; }
+@media (max-width: 1700px) { .rd-page:has(#receiveTableBody) .table-scroll { overflow-x: hidden; } }
+@media (prefers-reduced-motion: reduce) { .rd-page:has(#receiveTableBody) * { transition: none !important; } }

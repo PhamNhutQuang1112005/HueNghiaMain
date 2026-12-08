@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css" />
-  <link rel="stylesheet" href="css/manifest.css" />
-  <link rel="stylesheet" href="css/redesign.css" />
+  <link rel="stylesheet" href="css/manifest.css?v=8" />
+  <link rel="stylesheet" href="css/redesign.css?v=10" />
   <link rel="stylesheet" href="css/responsive.css" />
 <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
@@ -844,7 +844,7 @@
   <script src="../../shared/js/storage-keys.js"></script>
   <script src="../../shared/js/fleet-store.js"></script>
   <script src="js/stations.js?v=2"></script>
-  <script src="js/cod-reverse.js"></script>
+  <script src="js/cod-reverse.js?v=2"></script>
   <script src="../../auth/session.js"></script>
   <script src="js/auth-bridge.js"></script>
   <script src="js/responsive.js"></script>
@@ -2024,6 +2024,9 @@
             </td>
             <td>
               <div class="action-group">
+                <button class="btn-load" data-action="load" data-id="${row.id}" title="Chuyển hàng lên phơi (chọn từ danh sách nhận hàng khớp xe này)" ${isVehicleReceived ? 'disabled style="opacity:.35; cursor:not-allowed;"' : ''}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
                 <button class="btn-scan" data-action="scan" data-id="${row.id}" title="Quét QR / Kiểm từng món trong phơi">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
                 </button>
@@ -2062,6 +2065,7 @@
                 <span class="pg-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
                 <strong class="pg-plate">${key}</strong>
                 <span class="pg-count">${list.length} phơi</span>
+                ${plateSummaryHtml(list, allCargos)}
               </td>
               <td>${di.name || '—'}</td>
               <td>
@@ -2072,9 +2076,10 @@
                 <span>${rep.time || '—'}</span><br>
                 <small style="color:var(--text-muted);">NV: ${rep.staff || '—'}</small>
               </td>
+              <td style="text-align:center;">${plateStatsHtml(list, allCargos)}</td>
               <td></td>
-              <td></td>
-              <td style="text-align:center;">
+              <td style="text-align:center; white-space:nowrap;">
+                <button type="button" class="pg-add" data-add-plate="${key}" title="Thêm phơi mới cho xe ${key} trong ngày">+ Thêm phơi</button>
                 <button type="button" class="pg-del" data-del-plate="${key}" title="Xóa tất cả phơi của xe ${key}" aria-label="Xóa tất cả phơi của xe ${key}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Xóa hết</button>
               </td>`;
             })()}
@@ -2275,7 +2280,44 @@
       const head = e.target.closest('.plate-group');
       if (head && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); togglePlateGroup(head); }
     });
+    // Tóm tắt 1 xe (gom theo biển số): trạm đi đầu → trạm đến cuối (theo thời gian tạo phơi), đơn đã lên xe / tổng, tổng cước.
+    function plateGroupMeta(list, cargos) {
+      const chrono = [...list].sort((a, b) => a.id - b.id);
+      const ids = new Set(list.map(m => m.id));
+      const mine = cargos.filter(c => ids.has(Number(c.manifestId)));
+      return { chrono, mine, loaded: mine.filter(c => c.isScanned).length, fee: mine.reduce((sum, c) => sum + Number(c.fee || 0), 0) };
+    }
+    // Dưới biển số: trạm đi đầu ➔ trạm đến cuối của xe (theo thời gian tạo phơi).
+    function plateSummaryHtml(list, cargos) {
+      const { chrono } = plateGroupMeta(list, cargos);
+      return `<div class="pg-sub"><span class="pg-route">${shortStationName(chrono[0].from)} ➔ ${shortStationName(chrono[chrono.length - 1].to)}</span></div>`;
+    }
+    // Cột "Số đơn hàng": đã lên xe / tổng + tổng cước (thu nhập) của xe.
+    function plateStatsHtml(list, cargos) {
+      const { mine, loaded, fee } = plateGroupMeta(list, cargos);
+      return `<span class="order-count" title="Đã lên xe ${loaded} trên tổng ${mine.length} đơn hàng">${loaded}/${mine.length} đơn hàng</span><div class="pg-income" title="Tổng cước các đơn của xe">${fee.toLocaleString('vi-VN')}đ</div>`;
+    }
+
+    // Thêm phơi mới cho xe đã có: mở form tạo phơi, điền sẵn biển số + tài xế/phụ xe/loại xe/giờ/NV của phơi gần nhất của xe đó.
+    function addManifestToPlate(plateKey) {
+      const rep = manifestData.find(m => ((m.plate || '').trim().toUpperCase() || '—') === plateKey);
+      openManifestModal();
+      if (!rep) return;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      const di = parseDriverDetails(rep.driver);
+      set('manifestPlate', rep.plate);
+      set('manifestDriverName', di.name === '—' ? '' : di.name);
+      set('manifestDriverPhone', di.phone || '');
+      set('manifestHelper', rep.helper);
+      set('manifestTime', rep.time);
+      if (rep.staff) set('manifestStaff', rep.staff);
+      const vs = document.getElementById('manifestVehicleType');
+      if (window.HueNghiaStations && vs) window.HueNghiaStations.populateVehicleDropdowns(vs, di.vehicle);
+    }
+
     manifestTableBody.addEventListener('click', (event) => {
+      const addBtn = event.target.closest('.pg-add');
+      if (addBtn) return addManifestToPlate(addBtn.dataset.addPlate);
       const delBtn = event.target.closest('.pg-del');
       if (delBtn) return promptDeletePlate(delBtn.dataset.delPlate);
       const head = event.target.closest('.plate-group');
@@ -2287,6 +2329,8 @@
 
       if (action === 'detail') {
         openDetailModal(targetId);
+      } else if (action === 'load') {
+        if (!button.disabled) window.location.href = `cargo.html?forManifest=${targetId}`;
       } else if (action === 'scan') {
         openReceiveScanModal(targetId);
       } else if (action === 'receive-all') {
@@ -2305,7 +2349,7 @@
 
     manifestTableBody.addEventListener('keydown', (e) => {
       const head = e.target.closest('.plate-group');
-      if (head && !e.target.closest('.pg-del') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); togglePlateGroup(head); }
+      if (head && !e.target.closest('.pg-del, .pg-add') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); togglePlateGroup(head); }
     });
 
     window.confirmScanReceiveAllFromDetail = function() {
@@ -2526,6 +2570,7 @@
               <span class="pg-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
               <strong class="pg-plate">${key}</strong>
               <span class="pg-count">${list.length} phơi</span>
+              ${plateSummaryHtml(list, cargos)}
             </td>
             <td></td>
             <td>
@@ -2535,7 +2580,7 @@
               </div>
             </td>
             <td><b>${rep.departTime || rep.time || '—'}</b></td>
-            <td></td>
+            <td style="text-align:center;">${plateStatsHtml(list, cargos)}</td>
             <td></td>
             <td style="text-align:center;">
               <button type="button" class="pg-del" data-del-plate="${key}" title="Xóa tất cả phơi của xe ${key}" aria-label="Xóa tất cả phơi của xe ${key}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Xóa hết</button>
@@ -3082,9 +3127,16 @@
     };
 
     window.deliverCargoAndPrintReceipt = function(cargoId) {
+      const cargo = loadCargos().find(c => Number(c.id) === Number(cargoId));
+      if (!cargo) return;
+      // Đơn có thu hộ: hỏi "Có thu hộ" / "Hủy thu hộ" (hủy = chỉ giao, không đánh ngược).
+      if (Number(cargo.codAmount) > 0) return askCodChoice(cargo, (collectCod) => finishDeliverCargo(cargoId, collectCod));
+      finishDeliverCargo(cargoId, true);
+    };
+
+    function finishDeliverCargo(cargoId, collectCod) {
       const cargos = loadCargos();
       const cargo = cargos.find(c => Number(c.id) === Number(cargoId));
-
       if (!cargo) return;
 
       cargo.status = 'delivered';
@@ -3092,7 +3144,8 @@
       cargo.deliveryStatus = 'da-giao';
       cargo.deliveredAt = `${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})} ${new Date().toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'})}`;
 
-      addCodReverse(cargos, cargo);
+      cargo.codCancelled = !collectCod && Number(cargo.codAmount || 0) > 0;
+      if (collectCod) addCodReverse(cargos, cargo);
       saveCargos(cargos);
       showToast(`🎉 Đã giao đơn hàng ${cargo.code} thành công!`);
 
@@ -3101,7 +3154,7 @@
 
       // Automatically open receipt printing modal
       openDeliveryReceiptModal(cargoId);
-    };
+    }
 
     let currentReceiptCargoId = null;
 

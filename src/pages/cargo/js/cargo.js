@@ -266,6 +266,8 @@ function saveCargos(cargos) {
 
 const urlParams = new URLSearchParams(window.location.search);
 const urlFilter = urlParams.get('filter');
+// Từ trang Phơi xe bấm "Chuyển hàng lên phơi": cargo.html?forManifest=<id> → chỉ hiện hàng chưa chuyển khớp phơi đó.
+const forManifestId = urlParams.get('forManifest');
 // cargo.js dùng chung cho cả cargo.html VÀ delivery.html (không có delivery.js riêng), nhưng sidebar
 // có CẢ 2 nhóm bộ lọc (Nhận hàng + Giao hàng) trên mọi trang. Phải tách riêng key lưu trạng thái +
 // scope input theo đúng nhóm của trang đang mở, nếu không 2 nhóm sẽ đọc/ghi đè lẫn nhau.
@@ -903,6 +905,11 @@ function getFilteredData() {
       (dm && selParts.length === 3 && rowDay === +selParts[2] && rowMon === +selParts[1]) ||
       (isTodaySelected && rowTime.includes('Vừa tạo'));
 
+    if (forManifestId) {
+      const fm = (state.manifests || []).find(m => String(m.id) === String(forManifestId));
+      if (!fm || row.manifestId != null || row.status === 'in-transit' || row.status === 'delivered' || row.status === 'returned' || isMoneyCargo(row) || !manifestMatchesCargo(fm, row)) return false;
+      return matchesSearch && matchesPhone && matchesSender && matchesReceiver && matchesDate;
+    }
     return matchesCategory && matchesDirection && matchesSearch && matchesPhone && matchesSender && matchesReceiver && matchesFrom && matchesTo && matchesDate;
   });
 }
@@ -924,8 +931,20 @@ const CATEGORY_TITLES = {
 };
 
 /* Render bang gop 8 cot thong tin tinh te & sach se */
+function renderForManifestBar() {
+  const bar = document.getElementById('forManifestBar');
+  if (!bar || !forManifestId) return;
+  state.manifests = loadManifests();
+  const m = state.manifests.find(x => String(x.id) === String(forManifestId));
+  bar.style.display = 'flex';
+  bar.innerHTML = m
+    ? `<div><strong>Chuyển hàng lên phơi: ${m.name || 'Phơi hàng'}</strong> (${m.plate || ''})<br><span>Đã chọn sẵn các hàng khớp phơi này — bỏ tích hàng nào chưa đi, rồi bấm nút bên phải.</span></div><div style="display:flex; gap:8px; align-items:center;"><button type="button" class="primary-btn" id="forManifestGoBtn">Chuyển 0 hàng lên phơi</button><a class="ghost-btn" href="cargo.html">Thoát</a></div>`
+    : `<div><strong>Không tìm thấy phơi này.</strong></div><a class="ghost-btn" href="cargo.html">Thoát</a>`;
+}
+
 function renderTable() {
   if (!cargoTableBody) return;
+  renderForManifestBar();
 
   const newBagaBtn = document.getElementById('newBagaBtn');
   const newOrderBtn = document.getElementById('newOrderBtn');
@@ -978,7 +997,7 @@ function renderTable() {
         return `
           <tr>
             <td style="text-align:center;">
-              <input type="checkbox" class="row-checkbox" data-id="${row.id}" />
+              <input type="checkbox" class="row-checkbox" data-id="${row.id}" ${forManifestId ? 'checked' : ''} />
             </td>
             <td style="text-align:center; font-weight:700; font-size:13px; color:#0f172a;">${index + 1}</td>
             <td style="text-align:center;">
@@ -1068,6 +1087,8 @@ function renderTable() {
 function updateBatchTransferButton() {
   const checkedBoxes = Array.from(document.querySelectorAll('.row-checkbox:checked'));
   const count = checkedBoxes.length;
+  const fmBtn = document.getElementById('forManifestGoBtn');
+  if (fmBtn) fmBtn.textContent = `Chuyển ${count} hàng lên phơi`;
   if (selectedCountEl) selectedCountEl.textContent = count;
   const selectedPrintCountEl = document.getElementById('selectedPrintCount');
   if (selectedPrintCountEl) selectedPrintCountEl.textContent = count;
@@ -1517,6 +1538,14 @@ function openTransferModal(cargoIds) {
     }).join('');
   }
 
+  if (forManifestId && hiddenInput) {
+    const pm = (state.manifests || []).find(m => String(m.id) === String(forManifestId));
+    if (pm && manifestMatchesTargets(pm)) {
+      hiddenInput.value = String(pm.id);
+      if (searchInput) searchInput.value = pm.name || 'Phơi hàng';
+    }
+  }
+
   transferModal.classList.add('open');
 }
 
@@ -1531,6 +1560,7 @@ if (bundleForm) {
     const formData = new FormData(bundleForm);
     const idVal = formData.get('id');
     const stFrom = formData.get('stationFrom') || 'Sài Gòn';
+    let newCargoIdToPrint = null;
     const stTo = formData.get('stationTo') || 'Châu Đốc';
     if (stFrom === stTo) {
       showToast('Trạm gửi và trạm nhận không được trùng nhau');
@@ -1668,11 +1698,13 @@ if (bundleForm) {
       state.selectedCategory = 'all';
       localStorage.setItem(categoryStorageKey, 'all');
       showToast('Đã tạo hàng hóa mới');
+      newCargoIdToPrint = newRecord.id;
     }
 
     saveCargos(state.data);
     renderTable();
     closeModal();
+    if (newCargoIdToPrint != null) autoPrintNewCargo(newCargoIdToPrint);
   });
 }
 
@@ -1991,6 +2023,21 @@ function buildStickerHtml(cargo) {
       </div>
     </div>
   `;
+}
+
+// Tạo hàng mới xong → in luôn 1 lượt: tem dán (trang 1) + biên lai (trang 2).
+function autoPrintNewCargo(cargoId) {
+  const cargo = state.data.find(c => String(c.id) === String(cargoId));
+  const printArea = document.getElementById('printableStickerArea');
+  if (!cargo || !printArea) return;
+  state.manifests = loadManifests();
+  openDeliveryReceiptModal(cargoId);
+  const receiptHtml = document.getElementById('printableReceiptArea')?.innerHTML || '';
+  closeDeliveryReceiptModal();
+  printArea.innerHTML = `${buildStickerHtml(cargo)}
+    <div style="max-width:580px; margin:0 auto; padding:20px; background:white; page-break-before:always; break-before:page;">${receiptHtml}</div>`;
+  printArea.style.display = 'block';
+  setTimeout(() => { window.print(); closeCargoStickerModal(); }, 300);
 }
 
 function openPrintStickerModal(cargoId) {
@@ -2534,6 +2581,16 @@ if (selectAllCheckbox) {
     updateBatchTransferButton();
   });
 }
+
+// Nút "Chuyển n hàng lên phơi" trên thanh xanh: mở hộp chuyển phơi (đã chọn sẵn phơi + đủ số lượng) rồi xác nhận luôn.
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#forManifestGoBtn')) return;
+  const ids = Array.from(document.querySelectorAll('.row-checkbox:checked')).map(cb => Number(cb.dataset.id));
+  if (!ids.length) { showToast('Chưa chọn hàng nào để chuyển'); return; }
+  openTransferModal(ids);
+  if (!(document.getElementById('targetManifestSelect') || {}).value) return; // phơi không khớp → để hộp mở cho người dùng tự chọn
+  transferForm.requestSubmit();
+});
 
 if (batchTransferBtn) {
   batchTransferBtn.addEventListener('click', () => {
