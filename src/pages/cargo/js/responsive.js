@@ -270,6 +270,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (td.dataset.l) return;
         td.dataset.l = '1';
         td.setAttribute('data-label', heads[i]);
+        // Ô không có chữ/nút/ảnh nào (vd. dòng nhóm theo biển số): ẩn khi bảng thành thẻ để thẻ không có dòng nhãn trống
+        if (!td.textContent.trim() && !td.querySelector('button, a, input, select, img, svg')) td.classList.add('td-empty');
         var v = document.createElement('div');
         v.className = 'td-val';
         while (td.firstChild) v.appendChild(td.firstChild);
@@ -282,6 +284,45 @@ document.addEventListener('DOMContentLoaded', () => {
       label(t);
       var body = t.querySelector('tbody');
       if (body) new MutationObserver(function () { label(t); }).observe(body, { childList: true });
+    });
+    // Trang Đối soát: các bảng .ntx-table được vẽ lại nguyên khối (innerHTML) nên theo dõi cả khung #nettingPanel
+    var panel = document.getElementById('nettingPanel');
+    if (panel) {
+      var run = function () { panel.querySelectorAll('.ntx-table').forEach(label); };
+      run();
+      new MutationObserver(run).observe(panel, { childList: true, subtree: true });
+    }
+  });
+})();
+
+/* Bộ lọc gập được ở <=768px: nút "Bộ lọc" bấm mở/đóng khung lọc (chiếm cả màn hình điện thoại nếu để mở sẵn).
+   Chấm đỏ trên nút báo đang có điều kiện lọc. Trên máy tính nút ẩn, khung lọc luôn hiện (css/responsive.css). */
+(function () {
+  function hasValue(grid) {
+    return Array.prototype.some.call(grid.querySelectorAll('input, select'), function (el) {
+      if (el.type === 'checkbox' || el.type === 'button' || el.type === 'submit') return false;
+      var v = (el.value || '').trim();
+      return v !== '' && v !== 'all';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.filter-grid').forEach(function (grid, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rsp-filter-toggle';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Bộ lọc</span><i class="rsp-dot" hidden></i><svg class="rsp-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      grid.classList.add('rsp-collapsed');
+      grid.parentNode.insertBefore(btn, grid);
+      var sync = function () { btn.querySelector('.rsp-dot').hidden = !hasValue(grid); };
+      btn.addEventListener('click', function () {
+        var open = grid.classList.toggle('rsp-collapsed') === false;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.classList.toggle('open', open);
+      });
+      grid.addEventListener('input', sync);
+      grid.addEventListener('change', sync);
+      sync();
     });
   });
 })();
