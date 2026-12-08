@@ -102,7 +102,9 @@
   function columnChart(days, val, fmt, tip) {
     val = val || function (x) { return x.n; }; fmt = fmt || String; tip = tip || function (v) { return v + ' đơn'; };
     var max = Math.max.apply(null, days.map(val).concat([1]));
-    return '<div class="bars">' + days.map(function (x) {
+    if (!days.some(function (x) { return val(x) > 0; })) return '<div class="dash-empty dash-empty--chart">Chưa có dữ liệu trong 7 ngày qua</div>';
+    var summary = days.map(function (x) { return x.key + ': ' + tip(val(x)); }).join('; ');
+    return '<div class="bars" role="img" aria-label="' + summary + '">' + days.map(function (x) {
       return '<div class="bar-col' + (x.today ? ' is-today' : '') + '" title="' + x.key + ': ' + tip(val(x)) + '">' +
         '<b>' + (val(x) ? fmt(val(x)) : '') + '</b><i style="height:' + Math.round(val(x) / max * 100) + '%"></i><span>' + x.key.slice(0, 5) + '</span></div>';
     }).join('') + '</div>';
@@ -141,7 +143,7 @@
     $('dashTodo').innerHTML = listRows(todo.slice(0, 6).map(function (t) {
       return '<a class="dash-row" href="' + t.href + '"><div><strong>' + esc(t.c.code) + ' · ' + esc((t.c.name || '').replace(/🧳/g, '').trim()) + '</strong>' +
         '<small>' + esc(t.c.stationFrom || '—') + ' ➔ ' + esc(t.c.stationTo || '—') + '</small></div><span class="dash-tag ' + t.cls + '">' + esc(t.tag) + '</span></a>';
-    }), 'Không có đơn nào cần xử lý. 🎉');
+    }), 'Không có đơn nào cần xử lý.');
 
     var week = weekSeries(d.outgoing);
     $('dashWeek').innerHTML = columnChart(week);

@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css" />
   <link rel="stylesheet" href="css/cargo.css" />
-  <link rel="stylesheet" href="css/redesign.css" />
+  <link rel="stylesheet" href="css/redesign.css?v=20" />
   <link rel="stylesheet" href="css/responsive.css" />
   <style>
     .returned-badge {
@@ -429,17 +429,17 @@
           <table id="returnedCargoTable" class="returned-table">
             <colgroup>
               <col style="width:3%" />
-              <col style="width:3%" />
-              <col style="width:9%" />
-              <col style="width:7%" />
+              <col style="width:4%" />
+              <col style="width:12%" />
+              <col style="width:8%" />
+              <col style="width:5%" />
+              <col style="width:16%" />
+              <col style="width:6%" />
               <col style="width:6%" />
               <col style="width:15%" />
-              <col style="width:6%" />
-              <col style="width:6%" />
-              <col style="width:18%" />
-              <col style="width:11%" />
               <col style="width:8%" />
-              <col style="width:8%" />
+              <col style="width:10%" />
+              <col style="width:7%" />
             </colgroup>
             <thead>
               <tr>
@@ -574,19 +574,19 @@
         ? filtered.map((row, index) => {
             const manifest = manifests.find(m => String(m.id) === String(row.manifestId));
             const manifestText = manifest
-              ? `📦 ${window.HueNghiaStations?.abbreviateRoute
+              ? `${window.HueNghiaStations?.abbreviateRoute
                   ? window.HueNghiaStations.abbreviateRoute(`${manifest.from || ''} -> ${manifest.to || ''}`)
                   : manifest.name}`
               : 'Chưa gán phơi';
             return `
-              <tr style="background:#fff1f2;">
+              <tr class="returned-row">
                 <td data-label="" style="text-align:center;"><input type="checkbox" class="row-checkbox" data-id="${row.id}" /></td>
                 <td data-label="STT" style="text-align:center;"><strong>${index + 1}</strong></td>
                 <td data-label="Thông tin hàng hóa">
                   <div class="rd-item">
                     <span class="rd-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-9 5-9-5"/><path d="m3.3 7 8.7-5 8.7 5v10L12 22l-8.7-5Z"/><path d="M12 13v9"/></svg></span>
                     <div class="rd-item-body returned-item-info">
-                      <strong class="cargo-name" style="color:#9f1239;">${row.name}</strong>
+                      <strong class="cargo-name">${row.name}</strong>
                     </div>
                   </div>
                 </td>
@@ -603,11 +603,11 @@
                 <td data-label="Lý do & Thời gian trả">
                   <div class="reason-box">
                     <strong>Lý do:</strong> ${row.returnReason || 'Có vấn đề khi vận chuyển'}<br>
-                    <small style="color:#881337; font-weight:600;">⏱ ${row.returnedAt || row.transferTime || 'Vừa cập nhật'}</small>
+                    <small style="color:#881337; font-weight:600;"><svg class="rt-ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ${row.returnedAt || row.transferTime || 'Vừa cập nhật'}</small>
                   </div>
                 </td>
                 <td data-label="Phơi xe trả về"><small class="returned-manifest" style="color:#1d4ed8; font-weight:700;">${manifestText}</small></td>
-                <td data-label="Trạng thái"><span class="returned-badge">⚠️ Hàng trả về</span></td>
+                <td data-label="Trạng thái"><span class="returned-badge"><svg class="rt-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h12"/><path d="m9 6-6 6 6 6"/><path d="M21 4v16"/></svg>Hàng trả về</span></td>
                 <td data-label="Hành động">
                   <div class="action-group returned-action-group">
                     <button type="button" class="rowicon-btn" onclick="restoreReturnedCargo(${row.id})" title="Gỡ khỏi hàng trả về và đưa về danh sách nhận hàng" aria-label="Gỡ về danh sách nhận hàng" style="color:#15803d;">

@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css" />
   <link rel="stylesheet" href="css/cargo.css" />
-  <link rel="stylesheet" href="css/redesign.css" />
+  <link rel="stylesheet" href="css/redesign.css?v=20" />
   <link rel="stylesheet" href="css/responsive.css" />
   <style>
     /* Kết ca — bảng màu trung tính (slate) + 1 màu nhấn duy nhất (--primary) cho nút chính / focus.
@@ -365,7 +365,7 @@
           <div class="report-filter-card">
             <div class="filter-grid">
               <div class="filter-item"><label for="filterStation">Trạm thu ngân</label><select id="filterStation" class="filter-control"><option value="all" selected>Tất cả</option><option value="Sai Gon">Sài Gòn</option><option value="An Giang">An Giang</option><option value="Chau Doc">Châu Đốc</option><option value="Long Xuyen">Long Xuyên</option><option value="Binh Duong">Bình Dương</option></select></div>
-              <div class="filter-item"><label for="filterDate">Ngày báo cáo</label><div style="display:flex;gap:6px;"><input type="date" id="filterDate" class="filter-control" style="flex:1;min-width:0;" /><button type="button" onclick="document.getElementById('filterDate').value=''" style="height:36px;padding:0 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;color:#64748b;cursor:pointer;" aria-label="Xóa ngày">X</button></div></div>
+              <div class="filter-item"><label for="filterDate">Ngày báo cáo</label><div style="display:flex;gap:6px;"><input type="date" id="filterDate" class="filter-control" style="flex:1;min-width:0;" /><button type="button" onclick="document.getElementById('filterDate').value=''" style="height:36px;padding:0 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;color:#64748b;cursor:pointer;" aria-label="Xóa ngày"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
               <div class="filter-item"><label for="filterStatus">Trạng thái</label><select id="filterStatus" class="filter-control"><option value="all">Tất cả</option><option value="handed">Đã giao ca</option><option value="unhanded">Chưa giao ca</option><option value="checked">Đã kiểm tra</option></select></div>
               <div class="filter-item"><button type="button" class="primary-btn" id="btnApplyFilter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Lọc</span></button></div>
             </div>
@@ -396,7 +396,7 @@
           <div class="report-filter-card">
             <div class="filter-grid">
               <div class="filter-item"><label for="dlvFilterStation">Trạm giao hàng</label><select id="dlvFilterStation" class="filter-control"><option value="all" selected>Tất cả</option><option value="Sai Gon">Sài Gòn</option><option value="An Giang">An Giang</option><option value="Chau Doc">Châu Đốc</option><option value="Long Xuyen">Long Xuyên</option><option value="Binh Duong">Bình Dương</option></select></div>
-              <div class="filter-item"><label for="dlvFilterDate">Ngày báo cáo</label><div style="display:flex;gap:6px;"><input type="date" id="dlvFilterDate" class="filter-control" style="flex:1;min-width:0;" /><button type="button" onclick="document.getElementById('dlvFilterDate').value=''" style="height:36px;padding:0 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;color:#64748b;cursor:pointer;" aria-label="Xóa ngày">X</button></div></div>
+              <div class="filter-item"><label for="dlvFilterDate">Ngày báo cáo</label><div style="display:flex;gap:6px;"><input type="date" id="dlvFilterDate" class="filter-control" style="flex:1;min-width:0;" /><button type="button" onclick="document.getElementById('dlvFilterDate').value=''" style="height:36px;padding:0 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;color:#64748b;cursor:pointer;" aria-label="Xóa ngày"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
               <div class="filter-item"><label for="dlvFilterStatus">Trạng thái</label><select id="dlvFilterStatus" class="filter-control"><option value="all">Tất cả</option><option value="handed">Đã giao ca</option><option value="unhanded">Chưa giao ca</option><option value="checked">Đã kiểm tra</option></select></div>
               <div class="filter-item"><button type="button" class="primary-btn" id="dlvBtnApplyFilter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Lọc</span></button></div>
             </div>
