@@ -280,6 +280,7 @@ function buildRow(cargo, index) {
       </td>
       <td data-label="Thời gian" style="vertical-align:middle;">
         <div style="font-size:11.5px; color:#475569; white-space:nowrap;">Nhận: <strong style="color:#0f172a;">${cargo.transferTime || '—'}</strong></div>
+        ${cargo.transferredAt ? `<div style="font-size:11.5px; color:#475569; margin-top:4px; white-space:nowrap;">Lên xe: <strong style="color:#1d4ed8;">${new Date(cargo.transferredAt).toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})} ${new Date(cargo.transferredAt).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'})}</strong></div>` : ''}
         <div style="font-size:11.5px; color:#475569; margin-top:4px; white-space:nowrap;">Giao: <strong style="color:#0f172a;">${cargo.deliveredAt || cargo.pickedUpAt || '—'}</strong></div>
       </td>
       <td data-label="Trạng thái" style="text-align:center;">
@@ -653,7 +654,7 @@ window.openDeliveryReceiptModal = function (id) {
 
   // Khung/padding nằm trong chính nội dung để bản in (chép innerHTML) không bị mất.
   const row = (label, value, strong) => `
-    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:7px 0; border-bottom:1px dashed #cbd5e1; font-size:13px;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:7px 0; border-bottom:1px dashed #cbd5e1; font-size:15px;">
       <span style="flex:none; color:#475569;">${label}</span>
       <span style="text-align:right; word-break:break-word; ${strong ? 'font-weight:800;' : 'font-weight:500;'}">${value}</span>
     </div>`;
@@ -661,18 +662,19 @@ window.openDeliveryReceiptModal = function (id) {
   document.getElementById('printableReceiptArea').innerHTML = `
     <div style="box-sizing:border-box; max-width:440px; margin:0 auto; padding:24px 28px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;">
       <div style="text-align:center; padding-bottom:12px; border-bottom:2px solid #0f172a; margin-bottom:6px;">
-        <h2 class="receipt-brand-title" style="margin:0; font-size:20px; font-weight:800; letter-spacing:.3px;">HUỆ NGHĨA EXPRESS</h2>
-        <div style="font-size:13px; font-weight:800; margin-top:6px;">BIÊN LAI XÁC NHẬN ĐÃ GIAO HÀNG</div>
-        <div style="font-size:11.5px; margin-top:2px;">(Phiếu xác nhận đã giao hàng thành công cho người nhận)</div>
+        <h2 class="receipt-brand-title" style="margin:0; font-size:22px; font-weight:800; letter-spacing:.3px;">HUỆ NGHĨA EXPRESS</h2>
+        <div style="font-size:15px; font-weight:800; margin-top:6px;">BIÊN LAI XÁC NHẬN ĐÃ GIAO HÀNG</div>
+        <div style="font-size:13.5px; margin-top:2px;">(Phiếu xác nhận đã giao hàng thành công cho người nhận)</div>
       </div>
       ${row('Mã hàng', cargo.code, true)}
       ${row('Tên hàng', (cargo.name || '').replace(/🧳/g, '').trim(), true)}
+      ${cargo.note ? row('Ghi chú', String(cargo.note).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), true) : ''}
       ${row('Người nhận', `${cargo.receiver || '—'}${cargo.receiverPhone ? ' - ' + cargo.receiverPhone : ''}`, true)}
       ${row('Cước phí', Number(cargo.fee || 0).toLocaleString('vi-VN') + 'đ')}
       ${row('Đã thu', collect.toLocaleString('vi-VN') + 'đ', true)}
       ${row('Nhân viên giao', cargo.deliveryStaff || '—')}
       ${row('Thời gian giao', cargo.deliveredAt || '—')}
-      <div style="display:flex; gap:16px; margin-top:22px; font-size:12px; text-align:center;">
+      <div style="display:flex; gap:16px; margin-top:22px; font-size:14px; text-align:center;">
         <div style="flex:1;"><div style="font-weight:800;">NGƯỜI NHẬN HÀNG</div><div style="margin-bottom:56px;">(Ký, ghi rõ họ tên)</div></div>
         <div style="flex:1;"><div style="font-weight:800;">NHÂN VIÊN GIAO HÀNG</div><div style="margin-bottom:56px;">(Ký, ghi rõ họ tên)</div></div>
       </div>

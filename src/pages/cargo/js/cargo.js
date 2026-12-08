@@ -16,6 +16,19 @@ function shortManifestDisplay(manifest) {
   return manifest.name || '';
 }
 
+function formatLoadedAt(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  return `${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} ${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}`;
+}
+
+function noteBlock(cargo, size = 14) {
+  const n = String((cargo && cargo.note) || '').trim();
+  if (!n) return '';
+  const safe = n.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  return `<div style="border:1.5px solid #000; border-radius:6px; padding:5px 10px; margin-bottom:10px; font-size:${size}px; font-weight:700; color:#000; overflow-wrap:anywhere;">GHI CHÚ: ${safe}</div>`;
+}
+
 function shortStationDisplay(value) {
   if (window.HueNghiaStations && typeof window.HueNghiaStations.abbreviateStationName === 'function') {
     return window.HueNghiaStations.abbreviateStationName(String(value || '').trim());
@@ -698,6 +711,38 @@ function populateCargoStationSelects(selectedFrom = 'Sài Gòn', selectedTo = 'C
   const st = cargoStationsForRoute(routeEl ? routeEl.value : '');
   fromEl.innerHTML = opts(st.from, selectedFrom);
   toEl.innerHTML = opts(st.to, selectedTo);
+  cargoRouteAuto = false;
+  cargoEnforceDistinctStations();
+}
+
+// Trạm gửi ≠ Trạm nhận: ẩn trạm đang chọn ở ô kia; nếu đang trùng thì đổi ô vừa KHÔNG được bấm sang trạm khác.
+function cargoEnforceDistinctStations(changedEl) {
+  const f = document.getElementById('stationFrom');
+  const t = document.getElementById('stationTo');
+  if (!f || !t) return;
+  if (f.value && f.value === t.value) {
+    const target = changedEl === t ? f : t;
+    const keep = changedEl === t ? t.value : f.value;
+    const alt = [...target.options].find(o => o.value !== keep);
+    if (alt) target.value = alt.value;
+  }
+  const hide = (sel, other) => [...sel.options].forEach(o => { const same = !!o.value && o.value === other.value; o.disabled = same; o.hidden = same; });
+  hide(f, t);
+  hide(t, f);
+}
+
+// Chưa tự chọn hướng mà đã chọn trạm gửi + trạm nhận → tự nhảy sang hướng có đủ cả hai trạm
+// (chỉ đặt ô Hướng, KHÔNG thu hẹp danh sách trạm để còn đổi trạm tự do; không khớp hướng nào → trả ô Hướng về trống).
+let cargoRouteAuto = false;
+function cargoInferDirection() {
+  const r = document.getElementById('cargoRoute');
+  const f = document.getElementById('stationFrom');
+  const t = document.getElementById('stationTo');
+  if (!r || !f || !t || (r.value && !cargoRouteAuto)) return;
+  const cfg = cargoRouteCfg();
+  const id = Object.keys(cfg).find(k => (cfg[k].fromStations || []).includes(f.value) && (cfg[k].toStations || []).includes(t.value));
+  r.value = id || '';
+  cargoRouteAuto = !!id;
 }
 
 // Từ dữ liệu form → hướng + nhãn tuyến để lưu vào đơn (dùng khi lọc phơi)
@@ -959,6 +1004,7 @@ function renderTable() {
             <td style="vertical-align:middle;">
               <div style="font-size:13px; color:#0f172a; font-weight:600;">${row.transferTime || 'Vừa tạo'}</div>
               <div style="font-size:11.5px; color:#64748b; margin-top:3px;">NV: ${row.staff || 'Nhiên'}</div>
+              ${row.transferredAt ? `<div style="font-size:11.5px; color:#1d4ed8; font-weight:700; margin-top:3px;">Lên xe: ${formatLoadedAt(row.transferredAt)}</div>` : ''}
             </td>
             <td>
               <div class="rd-people">
@@ -1486,6 +1532,10 @@ if (bundleForm) {
     const idVal = formData.get('id');
     const stFrom = formData.get('stationFrom') || 'Sài Gòn';
     const stTo = formData.get('stationTo') || 'Châu Đốc';
+    if (stFrom === stTo) {
+      showToast('Trạm gửi và trạm nhận không được trùng nhau');
+      return;
+    }
 
     const catVal = formData.get('cargoCategory') || 'goods';
     const isMoneyCat = catVal === 'cash' || catVal === 'hot' || catVal === 'partner_cash';
@@ -1665,10 +1715,10 @@ if (transferForm) {
         item.status = 'in-transit';
         item.statusText = 'Đã chuyển';
         item.scanned = true;
+        item.transferredAt = Date.now();
         if (activeStaff) {
           item.transferredBy = activeStaff.name;
           item.transferredByCode = activeStaff.code;
-          item.transferredAt = Date.now();
           if (!item.receivedBy) {
             item.receivedBy = activeStaff.name;
             item.receivedByCode = activeStaff.code;
@@ -1888,6 +1938,7 @@ function buildStickerHtml(cargo) {
         <span class="sticker-label">Tên hàng hóa</span>
         <div class="sticker-hero-name">${(cargo.name || '').replace(/🧳/g, '').trim()}</div>
       </div>
+      ${noteBlock(cargo, 13)}
 
       <div class="sticker-info-strip">
         <div><span class="sticker-label">Số lượng</span><div class="sticker-val">${formatCargoQuantity(cargo)}</div></div>
@@ -2016,6 +2067,10 @@ if (cargoRouteSelect) {
     populateCargoStationSelects('', '', cargoRouteSelect.value);
   });
 }
+['stationFrom', 'stationTo'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', () => { cargoEnforceDistinctStations(el); cargoInferDirection(); });
+});
 
 const cargoUnitSelect = document.getElementById('cargoUnitSelect');
 const cargoUnitCustomWrap = document.getElementById('cargoUnitCustomWrap');
@@ -3111,38 +3166,39 @@ function openDeliveryReceiptModal(cargoId) {
     area.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px dashed #000000; padding-bottom:12px; margin-bottom:14px;">
         <div>
-          <h2 class="receipt-brand-title" style="margin:0; font-size:19px; font-weight:800; color:#C20D08 !important; font-family:'Segoe UI', Arial, sans-serif !important;">HUỆ NGHĨA EXPRESS</h2>
-          <span style="font-size:12px; color:#000000;">Dịch vụ vận tải & Giao nhận hàng hóa tận nơi</span>
+          <h2 class="receipt-brand-title" style="margin:0; font-size:21px; font-weight:800; color:#C20D08 !important; font-family:'Segoe UI', Arial, sans-serif !important;">HUỆ NGHĨA EXPRESS</h2>
+          <span style="font-size:14px; color:#000000;">Dịch vụ vận tải & Giao nhận hàng hóa tận nơi</span>
         </div>
         <div style="text-align:right;">
-          <code style="font-size:16px; font-weight:800; background:#f1f5f9; padding:2px 8px; border-radius:4px; color:#000000;">${cargo.code}</code>
-          <div style="font-size:11.5px; color:#000000; margin-top:2px;">Ngày: ${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})}</div>
+          <code style="font-size:18px; font-weight:800; background:#f1f5f9; padding:2px 8px; border-radius:4px; color:#000000;">${cargo.code}</code>
+          <div style="font-size:13.5px; color:#000000; margin-top:2px;">Ngày: ${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})}</div>
         </div>
       </div>
 
       <div style="text-align:center; margin-bottom:14px;">
-        <h3 style="margin:0; font-size:16px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#000000;">${receiptTitle}</h3>
-        <span style="font-size:11.5px; color:#000000;">${receiptSubtext}</span>
+        <h3 style="margin:0; font-size:18px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#000000;">${receiptTitle}</h3>
+        <span style="font-size:13.5px; color:#000000;">${receiptSubtext}</span>
       </div>
 
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #000000; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:12.5px;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #000000; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14.5px;">
         <div>
-          <div style="color:#000000; font-size:10.5px; font-weight:700; text-transform:uppercase;">NGƯỜI GỬI:</div>
-          <strong style="color:#000000; font-size:13.5px;">${cargo.sender}</strong>
+          <div style="color:#000000; font-size:12.5px; font-weight:700; text-transform:uppercase;">NGƯỜI GỬI:</div>
+          <strong style="color:#000000; font-size:15.5px;">${cargo.sender}</strong>
           <div style="color:#000000;">SĐT: ${cargo.senderPhone}</div>
-          <div style="color:#000000; font-size:11.5px;">Trạm đi: ${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</div>
+          <div style="color:#000000; font-size:13.5px;">Trạm đi: ${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</div>
         </div>
         <div>
-          <div style="color:#000000; font-size:10.5px; font-weight:700; text-transform:uppercase;">NGƯỜI NHẬN:</div>
-          <strong style="color:#000000; font-size:13.5px;">${cargo.receiver}</strong>
+          <div style="color:#000000; font-size:12.5px; font-weight:700; text-transform:uppercase;">NGƯỜI NHẬN:</div>
+          <strong style="color:#000000; font-size:15.5px;">${cargo.receiver}</strong>
           <div style="color:#000000;">SĐT: ${cargo.receiverPhone}</div>
-          <div style="color:#000000; font-size:11.5px;">Địa chỉ/Trạm: ${cargo.deliveryAddress || cargo.stationTo || (manifest ? manifest.to : 'An Giang')}</div>
+          <div style="color:#000000; font-size:13.5px;">Địa chỉ/Trạm: ${cargo.deliveryAddress || cargo.stationTo || (manifest ? manifest.to : 'An Giang')}</div>
         </div>
       </div>
 
-      <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:12.5px;">
+      ${noteBlock(cargo, 14.5)}
+      <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:14.5px;">
         <thead>
-          <tr style="background:#f1f5f9; border-bottom:1.5px solid #000000; text-align:left; font-size:11px; text-transform:uppercase; color:#000000;">
+          <tr style="background:#f1f5f9; border-bottom:1.5px solid #000000; text-align:left; font-size:13px; text-transform:uppercase; color:#000000;">
             <th style="padding:7px 10px; color:#000000;">TÊN HÀNG HÓA</th>
             <th style="padding:7px 10px; text-align:center; color:#000000;">SỐ LƯỢNG</th>
             <th style="padding:7px 10px; text-align:right; color:#000000;">PHÍ CƯỚC</th>
@@ -3161,24 +3217,24 @@ function openDeliveryReceiptModal(cargoId) {
 
       <div style="background:#f8fafc; border:1.5px solid #000000; padding:10px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
         <div>
-          <span style="font-size:11px; color:#000000; font-weight:700; display:block;">TRẠNG THÁI CƯỚC:</span>
-          <strong style="font-size:12.5px; color:#000000;">${payStatusStr}</strong>
+          <span style="font-size:13px; color:#000000; font-weight:700; display:block;">TRẠNG THÁI CƯỚC:</span>
+          <strong style="font-size:14.5px; color:#000000;">${payStatusStr}</strong>
         </div>
         <div style="text-align:right;">
-          <span style="font-size:11px; color:#000000; font-weight:700; display:block;">TỔNG CẦN THU CỦA KHÁCH:</span>
-          <strong style="font-size:18px; color:#000000;">${totalCollect.toLocaleString('vi-VN')} VNĐ</strong>
+          <span style="font-size:13px; color:#000000; font-weight:700; display:block;">TỔNG CẦN THU CỦA KHÁCH:</span>
+          <strong style="font-size:20px; color:#000000;">${totalCollect.toLocaleString('vi-VN')} VNĐ</strong>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; text-align:center; font-size:12px; margin-top:14px; border-top:1px solid #000000; padding-top:12px;">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; text-align:center; font-size:14px; margin-top:14px; border-top:1px solid #000000; padding-top:12px;">
         <div>
           <strong style="display:block; margin-bottom:4px; color:#000000;">${leftSigLabel}</strong>
-          <span style="font-size:10.5px; color:#000000;">(Ký & ghi rõ họ tên)</span>
+          <span style="font-size:12.5px; color:#000000;">(Ký & ghi rõ họ tên)</span>
           <div style="height:45px;"></div>
         </div>
         <div>
           <strong style="display:block; margin-bottom:4px; color:#000000;">${rightSigLabel}</strong>
-          <span style="font-size:10.5px; color:#000000;">(Ký & ghi rõ họ tên)</span>
+          <span style="font-size:12.5px; color:#000000;">(Ký & ghi rõ họ tên)</span>
           <div style="height:45px;"></div>
         </div>
       </div>
@@ -3489,10 +3545,10 @@ window.processCargoScanTransferInput = function () {
   cargo.scanned = true;
 
   const activeStaff = window.HNAuth ? window.HNAuth.getCurrentStaff() : (typeof currentStaff !== 'undefined' ? currentStaff : null);
+  cargo.transferredAt = Date.now();
   if (activeStaff) {
     cargo.transferredBy = activeStaff.name;
     cargo.transferredByCode = activeStaff.code;
-    cargo.transferredAt = Date.now();
     if (!cargo.receivedBy) {
       cargo.receivedBy = activeStaff.name;
       cargo.receivedByCode = activeStaff.code;

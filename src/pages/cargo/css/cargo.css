@@ -714,8 +714,8 @@ button { cursor: pointer; border: none; background: none; }
 }
 .sticker-route-banner > div { flex: 1; min-width: 0; }
 .sticker-route-banner small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
-.sticker-route-banner b { display: block; font-size: 26px; line-height: 1.1; font-weight: 900; overflow-wrap: anywhere; }
-.sticker-route-banner > span { font-size: 28px; font-weight: 900; }
+.sticker-route-banner b { display: block; font-size: 22px; line-height: 1.1; font-weight: 900; overflow-wrap: anywhere; }
+.sticker-route-banner > span { font-size: 22px; font-weight: 900; }
 
 /* Tên hàng hóa: to, đậm, viền dày */
 .sticker-hero {
@@ -725,8 +725,8 @@ button { cursor: pointer; border: none; background: none; }
   margin-bottom: 10px;
   text-align: center;
 }
-.sticker-hero-name { font-size: 28px; line-height: 1.15; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
-.sticker-person { font-size: 20px; line-height: 1.2; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
+.sticker-hero-name { font-size: 23px; line-height: 1.15; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
+.sticker-person { font-size: 17px; line-height: 1.2; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
 
 .sticker-grid {
   display: grid;

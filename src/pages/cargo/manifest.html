@@ -854,6 +854,19 @@
       CARGOS: 'hueNghia_cargos'
     };
 
+    function formatLoadedAt(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      return `${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} ${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}`;
+    }
+
+    function noteBlock(cargo, size = 14) {
+      const n = String((cargo && cargo.note) || '').trim();
+      if (!n) return '';
+      const safe = n.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+      return `<div style="border:1.5px solid #000; border-radius:6px; padding:5px 10px; margin-bottom:10px; font-size:${size}px; font-weight:700; color:#000; overflow-wrap:anywhere;">GHI CHÚ: ${safe}</div>`;
+    }
+
     function shortStationName(value) {
       if (window.HueNghiaStations && typeof window.HueNghiaStations.abbreviateStationName === 'function') {
         return String(value || '').split(',').map(part => window.HueNghiaStations.abbreviateStationName(part.trim())).filter(Boolean).join(', ');
@@ -1432,6 +1445,7 @@
                 <td>
                   <strong>${cargo.name}</strong> 
                   <small style="color:#000000; font-weight:600;">(x${formatCargoQuantity(cargo)})</small>
+                  ${cargo.transferredAt ? `<br><small style="color:#1d4ed8; font-weight:700;">Lên xe: ${formatLoadedAt(cargo.transferredAt)}</small>` : ''}
                   ${isCargoReturned ? `<br><span style="font-size:11px; font-weight:800; color:#C20D08; background:#fff1f2; border:1px solid #fecdd3; padding:1px 6px; border-radius:4px; margin-top:2px; display:inline-block;">⚠️ Hàng trả về</span>` : ''}
                 </td>
                 <td><code>${cargo.code}</code></td>
@@ -1686,8 +1700,9 @@
             ${generateSVGBarcode(cargo.code)}
             <div style="font-family:ui-monospace, SFMono-Regular, monospace; font-weight:800; font-size:13px; letter-spacing:0.2em;">* ${cargo.code} *</div>
           </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; text-align:center; color:#000; border-bottom:2px solid #000; padding:4px 0 8px; margin-bottom:8px;"><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐI</small><b style="display:block; font-size:30px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</b></div><span style="font-size:28px; font-weight:900;">➔</span><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐẾN</small><b style="display:block; font-size:30px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationTo || (manifest ? manifest.to : 'AG')}</b></div></div>
-          <div style="border:3px solid #000; border-radius:8px; padding:6px 10px 8px; margin-bottom:8px; text-align:center;"><small style="display:block; font-size:11px; font-weight:800;">TÊN HÀNG HÓA</small><div style="font-size:28px; line-height:1.15; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${(cargo.name || '').replace(/🧳/g, '').trim()}</div></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; text-align:center; color:#000; border-bottom:2px solid #000; padding:4px 0 8px; margin-bottom:8px;"><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐI</small><b style="display:block; font-size:22px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</b></div><span style="font-size:22px; font-weight:900;">➔</span><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐẾN</small><b style="display:block; font-size:22px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationTo || (manifest ? manifest.to : 'AG')}</b></div></div>
+          <div style="border:3px solid #000; border-radius:8px; padding:6px 10px 8px; margin-bottom:8px; text-align:center;"><small style="display:block; font-size:11px; font-weight:800;">TÊN HÀNG HÓA</small><div style="font-size:23px; line-height:1.15; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${(cargo.name || '').replace(/🧳/g, '').trim()}</div></div>
+          ${noteBlock(cargo, 13)}
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; font-size:12px; margin-bottom:8px;">
             <div style="border:1px solid #e2e8f0; padding:6px; border-radius:6px; background:#f8fafc;">
               <small style="color:#64748b; font-weight:800; display:block;">CƯỚC PHÍ</small>
@@ -1695,11 +1710,11 @@
             </div>
             <div style="border:1px solid #e2e8f0; padding:6px; border-radius:6px; background:#f8fafc;">
               <small style="color:#64748b; font-weight:800; display:block;">GỬI</small>
-              <strong style="font-size:20px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.sender}</strong><br>${cargo.senderPhone}
+              <strong style="font-size:17px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.sender}</strong><br>${cargo.senderPhone}
             </div>
             <div style="border:1px solid #e2e8f0; padding:6px; border-radius:6px; background:#f8fafc;">
               <small style="color:#64748b; font-weight:800; display:block;">NHẬN</small>
-              <strong style="font-size:20px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.receiver}</strong><br>${cargo.receiverPhone}
+              <strong style="font-size:17px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.receiver}</strong><br>${cargo.receiverPhone}
             </div>
           </div>
           ${cargo.pickupAddress || cargo.deliveryAddress ? `
@@ -1747,16 +1762,16 @@
         <div class="manifest-print-sheet" style="font-family:sans-serif; padding:8px;">
           <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2.5px solid #000; padding-bottom:10px; margin-bottom:12px;">
             <div>
-              <h2 style="margin:0; font-size:22px; font-weight:700; color:#e53935;">HUỆ NGHĨA EXPRESS</h2>
-              <p style="margin:2px 0 0 0; font-size:13px; color:#475569;">Hệ thống vận tải & Giao nhận hàng hóa chuyên nghiệp</p>
+              <h2 style="margin:0; font-size:24px; font-weight:700; color:#e53935;">HUỆ NGHĨA EXPRESS</h2>
+              <p style="margin:2px 0 0 0; font-size:15px; color:#475569;">Hệ thống vận tải & Giao nhận hàng hóa chuyên nghiệp</p>
             </div>
             <div style="text-align:right;">
-              <h3 style="margin:0; font-size:18px; text-transform:uppercase;">PHƠI VẬN CHUYỂN HÀNG HÓA</h3>
-              <p style="margin:3px 0 0 0; font-size:12.5px; font-weight:700;">Ngày in: ${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})}</p>
+              <h3 style="margin:0; font-size:20px; text-transform:uppercase;">PHƠI VẬN CHUYỂN HÀNG HÓA</h3>
+              <p style="margin:3px 0 0 0; font-size:14.5px; font-weight:700;">Ngày in: ${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})}</p>
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:13.5px;">
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:15.5px;">
             <div>Tên phơi: <strong>${shortManifestName(manifest)}</strong></div>
             <div>Biển số xe: <strong style="color:#e53935;">${manifest.plate}</strong> (${driverInfo.vehicle})</div>
             <div>Hành trình: <strong>${manifest.from} ➔ ${manifest.to}</strong></div>
@@ -1765,7 +1780,7 @@
             <div>NV lập phơi: <strong>${manifest.staff}</strong> (${manifest.time})</div>
           </div>
 
-          <table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:14px;" border="1" cellpadding="6">
+          <table style="width:100%; border-collapse:collapse; font-size:15px; margin-bottom:14px;" border="1" cellpadding="6">
             <thead>
               <tr style="background:#f1f5f9; text-align:left;">
                 <th style="width:35px; text-align:center;">STT</th>
@@ -1798,16 +1813,16 @@
             </tbody>
           </table>
 
-          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:2px solid #000; padding-top:10px; margin-top:10px; font-size:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:2px solid #000; padding-top:10px; margin-top:10px; font-size:16px;">
             <div>
-              Tổng số lượng hàng hóa: <strong style="font-size:16px;">${manifestCargos.length} món</strong>
+              Tổng số lượng hàng hóa: <strong style="font-size:18px;">${manifestCargos.length} món</strong>
             </div>
             <div>
-              Tổng tiền cước phơi: <strong style="font-size:18px; color:#e53935;">${totalFee.toLocaleString('vi-VN')}đ</strong>
+              Tổng tiền cước phơi: <strong style="font-size:20px; color:#e53935;">${totalFee.toLocaleString('vi-VN')}đ</strong>
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-top:35px; text-align:center; font-size:13.5px;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-top:35px; text-align:center; font-size:15.5px;">
             <div>
               <strong>NHÂN VIÊN LẬP PHƠI</strong><br>
               <small style="color:#64748b;">(Ký và ghi rõ họ tên)</small>
@@ -1883,8 +1898,9 @@
                 <div style="font-family:monospace; font-weight:800; font-size:12.5px; letter-spacing:0.2em;">* ${cargo.code} *</div>
               </div>
 
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; text-align:center; color:#000; border-bottom:2px solid #000; padding:4px 0 8px; margin-bottom:8px;"><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐI</small><b style="display:block; font-size:30px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationFrom}</b></div><span style="font-size:28px; font-weight:900;">➔</span><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐẾN</small><b style="display:block; font-size:30px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationTo}</b></div></div>
-              <div style="border:3px solid #000; border-radius:8px; padding:6px 10px 8px; margin-bottom:8px; text-align:center;"><small style="display:block; font-size:11px; font-weight:800;">TÊN HÀNG HÓA</small><div style="font-size:28px; line-height:1.15; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${(cargo.name || '').replace(/🧳/g, '').trim()}</div></div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; text-align:center; color:#000; border-bottom:2px solid #000; padding:4px 0 8px; margin-bottom:8px;"><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐI</small><b style="display:block; font-size:22px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationFrom}</b></div><span style="font-size:22px; font-weight:900;">➔</span><div style="flex:1; min-width:0;"><small style="display:block; font-size:11px; font-weight:800; letter-spacing:.08em;">TRẠM ĐẾN</small><b style="display:block; font-size:22px; line-height:1.1; font-weight:900; overflow-wrap:anywhere;">${cargo.stationTo}</b></div></div>
+              <div style="border:3px solid #000; border-radius:8px; padding:6px 10px 8px; margin-bottom:8px; text-align:center;"><small style="display:block; font-size:11px; font-weight:800;">TÊN HÀNG HÓA</small><div style="font-size:23px; line-height:1.15; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${(cargo.name || '').replace(/🧳/g, '').trim()}</div></div>
+              ${noteBlock(cargo, 13)}
 
               <div style="display:grid; grid-template-columns: 1fr 1.3fr 1fr; gap:6px; font-size:11.5px; margin-bottom:8px;">
                 <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
@@ -1909,11 +1925,11 @@
                 </div>
                 <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
                   <small style="color:#64748b; font-weight:800; display:block;">GỬI</small>
-                  <strong style="font-size:20px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.sender}</strong><br>${cargo.senderPhone}
+                  <strong style="font-size:17px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.sender}</strong><br>${cargo.senderPhone}
                 </div>
                 <div style="border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;">
                   <small style="color:#64748b; font-weight:800; display:block;">NHẬN</small>
-                  <strong style="font-size:20px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.receiver}</strong><br>${cargo.receiverPhone}
+                  <strong style="font-size:17px; line-height:1.2; font-weight:900; text-transform:uppercase; overflow-wrap:anywhere;">${cargo.receiver}</strong><br>${cargo.receiverPhone}
                 </div>
                 ${codText ? `<div style="grid-column:1 / -1; border:1px solid #e2e8f0; padding:5px; border-radius:6px; background:#f8fafc;"><small style="color:#64748b; font-weight:800; display:block;">COD THU HỘ NGƯỜI NHẬN</small><strong style="font-size:14px;">${codText}</strong></div>` : ''}
               </div>
@@ -3115,38 +3131,39 @@
         area.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px dashed #cbd5e1; padding-bottom:12px; margin-bottom:14px;">
             <div>
-              <h2 class="receipt-brand-title" style="margin:0; font-size:19px; font-weight:700; color:#C20D08 !important; font-family:'Segoe UI', Arial, sans-serif;">HUỆ NGHĨA EXPRESS</h2>
-              <span style="font-size:12px; color:#475569;">Dịch vụ vận tải & Giao nhận hàng hóa tận nơi</span>
+              <h2 class="receipt-brand-title" style="margin:0; font-size:21px; font-weight:700; color:#C20D08 !important; font-family:'Segoe UI', Arial, sans-serif;">HUỆ NGHĨA EXPRESS</h2>
+              <span style="font-size:14px; color:#475569;">Dịch vụ vận tải & Giao nhận hàng hóa tận nơi</span>
             </div>
             <div style="text-align:right;">
-              <code style="font-size:16px; font-weight:800; background:#f1f5f9; padding:2px 8px; border-radius:4px; color:#0f172a;">${cargo.code}</code>
-              <div style="font-size:11.5px; color:#64748b; margin-top:2px;">Ngày: ${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})}</div>
+              <code style="font-size:18px; font-weight:800; background:#f1f5f9; padding:2px 8px; border-radius:4px; color:#0f172a;">${cargo.code}</code>
+              <div style="font-size:13.5px; color:#64748b; margin-top:2px;">Ngày: ${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})}</div>
             </div>
           </div>
 
           <div style="text-align:center; margin-bottom:14px;">
-            <h3 style="margin:0; font-size:16px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#1e293b;">BIÊN LAI XÁC NHẬN ĐÃ GIAO HÀNG</h3>
-            <span style="font-size:11.5px; color:#64748b;">(Phiếu xác nhận đã giao hàng thành công cho người nhận)</span>
+            <h3 style="margin:0; font-size:18px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#1e293b;">BIÊN LAI XÁC NHẬN ĐÃ GIAO HÀNG</h3>
+            <span style="font-size:13.5px; color:#64748b;">(Phiếu xác nhận đã giao hàng thành công cho người nhận)</span>
           </div>
 
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:12.5px;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14.5px;">
             <div>
-              <div style="color:#64748b; font-size:10.5px; font-weight:700; text-transform:uppercase;">NGƯỜI GỬI:</div>
-              <strong style="color:#0f172a; font-size:13.5px;">${cargo.sender}</strong>
+              <div style="color:#64748b; font-size:12.5px; font-weight:700; text-transform:uppercase;">NGƯỜI GỬI:</div>
+              <strong style="color:#0f172a; font-size:15.5px;">${cargo.sender}</strong>
               <div style="color:#475569;">SĐT: ${cargo.senderPhone}</div>
-              <div style="color:#64748b; font-size:11.5px;">Trạm đi: ${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</div>
+              <div style="color:#64748b; font-size:13.5px;">Trạm đi: ${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</div>
             </div>
             <div>
-              <div style="color:#64748b; font-size:10.5px; font-weight:700; text-transform:uppercase;">NGƯỜI NHẬN:</div>
-              <strong style="color:#0f172a; font-size:13.5px;">${cargo.receiver}</strong>
+              <div style="color:#64748b; font-size:12.5px; font-weight:700; text-transform:uppercase;">NGƯỜI NHẬN:</div>
+              <strong style="color:#0f172a; font-size:15.5px;">${cargo.receiver}</strong>
               <div style="color:#475569;">SĐT: ${cargo.receiverPhone}</div>
-              <div style="color:#64748b; font-size:11.5px;">Địa chỉ/Trạm: ${cargo.deliveryAddress || cargo.stationTo || (manifest ? manifest.to : 'An Giang')}</div>
+              <div style="color:#64748b; font-size:13.5px;">Địa chỉ/Trạm: ${cargo.deliveryAddress || cargo.stationTo || (manifest ? manifest.to : 'An Giang')}</div>
             </div>
           </div>
 
-          <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:12.5px;">
+          ${noteBlock(cargo, 14.5)}
+          <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:14.5px;">
             <thead>
-              <tr style="background:#f1f5f9; border-bottom:1.5px solid #cbd5e1; text-align:left; font-size:11px; text-transform:uppercase;">
+              <tr style="background:#f1f5f9; border-bottom:1.5px solid #cbd5e1; text-align:left; font-size:13px; text-transform:uppercase;">
                 <th style="padding:7px 10px;">TÊN HÀNG HÓA</th>
                 <th style="padding:7px 10px; text-align:center;">SỐ LƯỢNG</th>
                 <th style="padding:7px 10px; text-align:right;">PHÍ CƯỚC</th>
@@ -3165,24 +3182,24 @@
 
           <div style="background:#fff1f2; border:1.5px solid #fecdd3; padding:10px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
             <div>
-              <span style="font-size:11px; color:#9f1239; font-weight:700; display:block;">TRẠNG THÁI CƯỚC:</span>
-              <strong style="font-size:12.5px; color:#be123c;">${payStatusStr}</strong>
+              <span style="font-size:13px; color:#9f1239; font-weight:700; display:block;">TRẠNG THÁI CƯỚC:</span>
+              <strong style="font-size:14.5px; color:#be123c;">${payStatusStr}</strong>
             </div>
             <div style="text-align:right;">
-              <span style="font-size:11px; color:#9f1239; font-weight:700; display:block;">TỔNG CẦN THU CỦA KHÁCH:</span>
-              <strong style="font-size:18px; color:#dc2626;">${totalCollect.toLocaleString('vi-VN')} VNĐ</strong>
+              <span style="font-size:13px; color:#9f1239; font-weight:700; display:block;">TỔNG CẦN THU CỦA KHÁCH:</span>
+              <strong style="font-size:20px; color:#dc2626;">${totalCollect.toLocaleString('vi-VN')} VNĐ</strong>
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; text-align:center; font-size:12px; margin-top:14px; border-top:1px solid #e2e8f0; padding-top:12px;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; text-align:center; font-size:14px; margin-top:14px; border-top:1px solid #e2e8f0; padding-top:12px;">
             <div>
               <strong style="display:block; margin-bottom:4px; color:#0f172a;">NGƯỜI NHẬN HÀNG</strong>
-              <span style="font-size:10.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
+              <span style="font-size:12.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
               <div style="height:45px;"></div>
             </div>
             <div>
               <strong style="display:block; margin-bottom:4px; color:#0f172a;">NHÂN VIÊN GIAO HÀNG</strong>
-              <span style="font-size:10.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
+              <span style="font-size:12.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
               <div style="height:45px;"></div>
             </div>
           </div>
@@ -3226,38 +3243,39 @@
           <div style="max-width:480px; margin:0 auto 30px auto; padding:16px; border:2px solid #000; background:white; font-family:'Segoe UI', Arial, 'Inter', sans-serif; page-break-after:always;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px dashed #cbd5e1; padding-bottom:12px; margin-bottom:14px;">
               <div>
-                <h2 class="receipt-brand-title" style="margin:0; font-size:19px; font-weight:700; color:#C20D08 !important; font-family:'Segoe UI', Arial, sans-serif;">HUỆ NGHĨA EXPRESS</h2>
-                <span style="font-size:12px; color:#475569;">Dịch vụ vận tải & Giao nhận hàng hóa</span>
+                <h2 class="receipt-brand-title" style="margin:0; font-size:21px; font-weight:700; color:#C20D08 !important; font-family:'Segoe UI', Arial, sans-serif;">HUỆ NGHĨA EXPRESS</h2>
+                <span style="font-size:14px; color:#475569;">Dịch vụ vận tải & Giao nhận hàng hóa</span>
               </div>
               <div style="text-align:right;">
-                <code style="font-size:16px; font-weight:800; background:#f1f5f9; padding:2px 8px; border-radius:4px; color:#0f172a;">${cargo.code}</code>
-                <div style="font-size:11.5px; color:#64748b; margin-top:2px;">Ngày: ${new Date().toLocaleDateString('vi-VN')}</div>
+                <code style="font-size:18px; font-weight:800; background:#f1f5f9; padding:2px 8px; border-radius:4px; color:#0f172a;">${cargo.code}</code>
+                <div style="font-size:13.5px; color:#64748b; margin-top:2px;">Ngày: ${new Date().toLocaleDateString('vi-VN')}</div>
               </div>
             </div>
 
             <div style="text-align:center; margin-bottom:14px;">
-              <h3 style="margin:0; font-size:16px; font-weight:800; text-transform:uppercase; color:#1e293b;">BIÊN LAI XÁC NHẬN ĐÃ GIAO HÀNG</h3>
-              <span style="font-size:11.5px; color:#64748b;">(Phiếu xác nhận đã giao hàng - Cục hàng #${idx + 1} - Phơi: ${manifest ? shortManifestName(manifest) : ''})</span>
+              <h3 style="margin:0; font-size:18px; font-weight:800; text-transform:uppercase; color:#1e293b;">BIÊN LAI XÁC NHẬN ĐÃ GIAO HÀNG</h3>
+              <span style="font-size:13.5px; color:#64748b;">(Phiếu xác nhận đã giao hàng - Cục hàng #${idx + 1} - Phơi: ${manifest ? shortManifestName(manifest) : ''})</span>
             </div>
 
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:12.5px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14.5px;">
               <div>
-                <div style="color:#64748b; font-size:10.5px; font-weight:700;">NGƯỜI GỬI:</div>
-                <strong style="color:#0f172a; font-size:13.5px;">${cargo.sender}</strong>
+                <div style="color:#64748b; font-size:12.5px; font-weight:700;">NGƯỜI GỬI:</div>
+                <strong style="color:#0f172a; font-size:15.5px;">${cargo.sender}</strong>
                 <div style="color:#475569;">SĐT: ${cargo.senderPhone}</div>
-                <div style="color:#64748b; font-size:11.5px;">Trạm đi: ${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</div>
+                <div style="color:#64748b; font-size:13.5px;">Trạm đi: ${cargo.stationFrom || (manifest ? manifest.from : 'Sài Gòn')}</div>
               </div>
               <div>
-                <div style="color:#64748b; font-size:10.5px; font-weight:700;">NGƯỜI NHẬN:</div>
-                <strong style="color:#0f172a; font-size:13.5px;">${cargo.receiver}</strong>
+                <div style="color:#64748b; font-size:12.5px; font-weight:700;">NGƯỜI NHẬN:</div>
+                <strong style="color:#0f172a; font-size:15.5px;">${cargo.receiver}</strong>
                 <div style="color:#475569;">SĐT: ${cargo.receiverPhone}</div>
-                <div style="color:#64748b; font-size:11.5px;">Trạm/ĐC: ${cargo.deliveryAddress || cargo.stationTo || (manifest ? manifest.to : 'An Giang')}</div>
+                <div style="color:#64748b; font-size:13.5px;">Trạm/ĐC: ${cargo.deliveryAddress || cargo.stationTo || (manifest ? manifest.to : 'An Giang')}</div>
               </div>
             </div>
 
-            <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:12.5px;">
+            ${noteBlock(cargo, 14.5)}
+            <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:14.5px;">
               <thead>
-                <tr style="background:#f1f5f9; border-bottom:1.5px solid #cbd5e1; text-align:left; font-size:11px;">
+                <tr style="background:#f1f5f9; border-bottom:1.5px solid #cbd5e1; text-align:left; font-size:13px;">
                   <th style="padding:7px 10px;">TÊN HÀNG HÓA</th>
                   <th style="padding:7px 10px; text-align:center;">SL</th>
                   <th style="padding:7px 10px; text-align:right;">CƯỚC</th>
@@ -3276,24 +3294,24 @@
 
             <div style="background:#fff1f2; border:1.5px solid #fecdd3; padding:10px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
               <div>
-                <span style="font-size:11px; color:#9f1239; font-weight:700;">TRẠNG THÁI CƯỚC:</span>
-                <strong style="font-size:12.5px; color:#be123c; display:block;">${payStatusStr}</strong>
+                <span style="font-size:13px; color:#9f1239; font-weight:700;">TRẠNG THÁI CƯỚC:</span>
+                <strong style="font-size:14.5px; color:#be123c; display:block;">${payStatusStr}</strong>
               </div>
               <div style="text-align:right;">
-                <span style="font-size:11px; color:#9f1239; font-weight:700;">TỔNG CẦN THU:</span>
-                <strong style="font-size:18px; color:#dc2626; display:block;">${totalCollect.toLocaleString('vi-VN')} VNĐ</strong>
+                <span style="font-size:13px; color:#9f1239; font-weight:700;">TỔNG CẦN THU:</span>
+                <strong style="font-size:20px; color:#dc2626; display:block;">${totalCollect.toLocaleString('vi-VN')} VNĐ</strong>
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; text-align:center; font-size:12px; margin-top:14px; border-top:1px solid #e2e8f0; padding-top:12px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; text-align:center; font-size:14px; margin-top:14px; border-top:1px solid #e2e8f0; padding-top:12px;">
               <div>
                 <strong style="display:block; margin-bottom:4px; color:#0f172a;">NGƯỜI NHẬN HÀNG</strong>
-                <span style="font-size:10.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
+                <span style="font-size:12.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
                 <div style="height:40px;"></div>
               </div>
               <div>
                 <strong style="display:block; margin-bottom:4px; color:#0f172a;">NHÂN VIÊN GIAO HÀNG</strong>
-                <span style="font-size:10.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
+                <span style="font-size:12.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
                 <div style="height:40px;"></div>
               </div>
             </div>
