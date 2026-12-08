@@ -18,7 +18,7 @@
 }
 
 /* 2 trạng thái giao hàng chưa có sẵn trong css/cargo.css (status-pending/in-transit/delivered đã có
-   sẵn và được tái dùng cho Chờ giao/Đang giao/Đã giao). */
+   sẵn và được tái dùng cho Chờ giao/Đã giao). */
 .status-fail {
   background: var(--red-light);
   color: var(--primary);

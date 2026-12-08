@@ -16,7 +16,6 @@ const STORAGE_KEYS = {
 
 const DELIVERY_STATUS_DEFS = {
   'cho-giao': { label: 'Chờ giao', cls: 'status-pending' },
-  'dang-giao': { label: 'Đang giao', cls: 'status-in-transit' },
   'da-giao': { label: 'Đã giao', cls: 'status-delivered' },
   'that-bai': { label: 'Giao không thành công', cls: 'status-fail' },
   'hen-lai': { label: 'Hẹn giao lại', cls: 'status-reschedule' },
@@ -116,6 +115,12 @@ function isEligibleForDelivery(cargo) {
 function ensureDeliveryDefaults() {
   let changed = false;
   allCargos.forEach(c => {
+    // Đã bỏ trạng thái "Đang giao": đơn cũ đang ở trạng thái này quay về "Chờ giao"
+    if (c.deliveryStatus === 'dang-giao') {
+      c.deliveryStatus = 'cho-giao';
+      delete c.pickedUpAt;
+      changed = true;
+    }
     if (isEligibleForDelivery(c)) {
       if (!c.deliveryStatus) {
         c.deliveryStatus = 'cho-giao';
@@ -281,7 +286,7 @@ function buildRow(cargo, index) {
       <td data-label="Thời gian" style="vertical-align:middle;">
         <div style="font-size:11.5px; color:#475569; white-space:nowrap;">Nhận: <strong style="color:#0f172a;">${cargo.transferTime || '—'}</strong></div>
         ${cargo.transferredAt ? `<div style="font-size:11.5px; color:#475569; margin-top:4px; white-space:nowrap;">Lên xe: <strong style="color:#1d4ed8;">${new Date(cargo.transferredAt).toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})} ${new Date(cargo.transferredAt).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'})}</strong></div>` : ''}
-        <div style="font-size:11.5px; color:#475569; margin-top:4px; white-space:nowrap;">Giao: <strong style="color:#0f172a;">${cargo.deliveredAt || cargo.pickedUpAt || '—'}</strong></div>
+        <div style="font-size:11.5px; color:#475569; margin-top:4px; white-space:nowrap;">Giao: <strong style="color:#0f172a;">${cargo.deliveredAt || '—'}</strong></div>
       </td>
       <td data-label="Trạng thái" style="text-align:center;">
         ${statusBadgeHtml(cargo)}
@@ -362,7 +367,6 @@ function timelineHtml(cargo, manifest) {
   const steps = [
     { key: 'arrived', label: 'Xe đến trạm', time: manifest.arrivedAt, done: true },
     { key: 'cho-giao', label: 'Chờ giao', time: '', done: true },
-    { key: 'dang-giao', label: 'Đã phân công / Đang giao', time: cargo.pickedUpAt, done: ['dang-giao', 'da-giao', 'that-bai', 'hen-lai', 'da-hoan'].includes(cargo.deliveryStatus) },
     { key: 'da-giao', label: cargo.deliveryStatus === 'that-bai' ? 'Giao không thành công' : (cargo.deliveryStatus === 'hen-lai' ? 'Hẹn giao lại' : 'Đã giao'), time: cargo.deliveredAt, done: ['da-giao', 'that-bai', 'hen-lai', 'da-hoan'].includes(cargo.deliveryStatus) }
   ];
   return `
@@ -441,9 +445,8 @@ window.openDeliveryDetailModal = function (id) {
 
       <div class="form-section">
         <div class="minimal-label">Giao hàng</div>
-        <div class="minimal-grid-4" style="margin-top:6px;">
+        <div class="minimal-grid-4" style="margin-top:6px; grid-template-columns:repeat(3, minmax(0, 1fr));">
           <div class="minimal-col"><div class="minimal-label">Nhân viên giao</div><div class="minimal-val">${cargo.deliveryStaff || 'Chưa phân công'}</div></div>
-          <div class="minimal-col"><div class="minimal-label">TG nhận hàng đi giao</div><div class="minimal-val">${cargo.pickedUpAt || '—'}</div></div>
           <div class="minimal-col"><div class="minimal-label">TG giao thành công</div><div class="minimal-val">${cargo.deliveredAt || '—'}</div></div>
           <div class="minimal-col"><div class="minimal-label">Trạng thái</div><div class="minimal-val">${DELIVERY_STATUS_DEFS[cargo.deliveryStatus] ? DELIVERY_STATUS_DEFS[cargo.deliveryStatus].label : '—'}</div></div>
         </div>
@@ -522,7 +525,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const cargo = allCargos.find(c => String(c.id) === String(id));
       if (!cargo) return;
 
-      const prevStatus = cargo.deliveryStatus;
       const newStatus = document.getElementById('assignStatus').value;
       const staffNameEl = document.getElementById('assignStaffName');
       if (staffNameEl && staffNameEl.value.trim()) {
@@ -534,9 +536,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (staffPhoneEl) cargo.deliveryStaffPhone = staffPhoneEl.value.trim();
       cargo.deliveryStatus = newStatus;
 
-      if (newStatus === 'dang-giao' && prevStatus !== 'dang-giao' && !cargo.pickedUpAt) {
-        cargo.pickedUpAt = nowStr();
-      }
       if (newStatus === 'da-giao') {
         cargo.deliveryScanned = true; cargo.arrivalScanned = true; // "Đã giao" = đã quét giao và đã kiểm tại trạm đến (ds chuyến xe đến đếm theo cờ này)
         cargo.codCollected = Number(document.getElementById('assignCodCollected').value || 0);
@@ -668,6 +667,7 @@ window.openDeliveryReceiptModal = function (id) {
       </div>
       ${row('Mã hàng', cargo.code, true)}
       ${row('Tên hàng', (cargo.name || '').replace(/🧳/g, '').trim(), true)}
+      ${!isMoneyCargo(cargo) ? row('Số lượng giao', formatCargoQuantity(cargo), true) : ''}
       ${cargo.note ? row('Ghi chú', String(cargo.note).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), true) : ''}
       ${row('Người nhận', `${cargo.receiver || '—'}${cargo.receiverPhone ? ' - ' + cargo.receiverPhone : ''}`, true)}
       ${row('Cước phí', Number(cargo.fee || 0).toLocaleString('vi-VN') + 'đ')}
@@ -924,12 +924,48 @@ window.processDeliveryQrScanInput = function () {
 window.confirmDeliveryScanItem = function (cargoId, quiet) {
   const cargo = allCargos.find(c => Number(c.id) === Number(cargoId));
   if (!isEligibleForDelivery(cargo) || cargo.deliveryStatus === 'da-giao') return;
-  // Đơn có thu hộ (bấm giao từng đơn): hỏi "Có thu hộ" / "Hủy thu hộ" trước. Giao hàng loạt (quiet) giữ mặc định có thu hộ.
+  // Giao từng đơn có nhiều món: hỏi số lượng giao lần này (giao thiếu thì tách phần đã giao ra, phần còn lại vẫn chờ giao).
+  if (!quiet && !isMoneyCargo(cargo) && Number(cargo.quantity) > 1) {
+    return askDeliveryQty(cargo, (qty) => {
+      if (qty < Number(cargo.quantity)) return deliverPartialQuantity(cargo, qty);
+      deliverWhole(cargo, quiet);
+    });
+  }
+  deliverWhole(cargo, quiet);
+};
+
+// Giao đủ số còn lại. Đơn có thu hộ (bấm giao từng đơn): hỏi "Có thu hộ" / "Hủy thu hộ" trước. Giao hàng loạt (quiet) giữ mặc định có thu hộ.
+function deliverWhole(cargo, quiet) {
   if (!quiet && Number(cargo.codAmount) > 0) {
     return askCodChoice(cargo, (collectCod) => finishDeliveryScanItem(cargo, quiet, collectCod));
   }
   finishDeliveryScanItem(cargo, quiet, true);
-};
+}
+
+// Giao một phần: đơn gốc giữ phần còn lại (còn nguyên cước + thu hộ, vẫn chờ giao); phần đã giao tách thành đơn mới
+// (cước 0đ, không thu hộ — giống cách tách khi chuyển phơi theo số lượng) và đánh dấu Đã giao.
+function deliverPartialQuantity(cargo, qty) {
+  const total = Number(cargo.quantity) || 1;
+  const orig = Number(cargo.originalQuantity) || total;
+  const piece = {
+    ...cargo,
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    code: `${cargo.code}.${Math.floor(Math.random() * 90 + 10)}`,
+    quantity: qty,
+    originalQuantity: orig,
+    fee: 0,
+    codAmount: 0,
+    moneyAmount: 0,
+    paymentStatus: 'free'
+  };
+  cargo.quantity = total - qty;
+  cargo.originalQuantity = orig;
+  allCargos.unshift(piece);
+  finishDeliveryScanItem(piece, true, false);
+  showDeliveryToast(`Đã giao ${qty}/${orig} ${cargo.unit || 'cái'} của đơn ${cargo.code}, còn lại ${cargo.quantity}`);
+  openDeliveryReceiptModal(piece.id);
+  setTimeout(() => window.printReceiptNow(), 250);
+}
 
 function finishDeliveryScanItem(cargo, quiet, collectCod) {
   cargo.deliveryScanned = true; cargo.arrivalScanned = true; // "Đã giao" = đã quét giao và đã kiểm tại trạm đến (ds chuyến xe đến đếm theo cờ này)

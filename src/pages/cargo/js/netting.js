@@ -262,6 +262,64 @@
     render();
   }
 
+  /* Hộp xác nhận gán nợ qua trạm trung gian: sơ đồ nợ, số tiền, hệ quả, ô tích xác nhận bắt buộc.
+     cb(amount) chỉ chạy khi người dùng tích xác nhận + bấm "Xác nhận gán nợ". */
+  function confirmReroute(info, cb) {
+    if (typeof hnDialog !== 'function') { var a = askAmount(info.max); if (a && confirm('Xác nhận gán nợ qua ' + info.via + '?')) cb(a); return; }
+    var d = hnDialog({
+      icon: HN_ICO.cash,
+      title: 'Xác nhận gán nợ qua trạm trung gian',
+      subtitle: 'Thao tác này ghi vào sổ công nợ và <strong>không thể hoàn tác</strong>.',
+      body:
+        '<div class="hn-flow" aria-label="Sơ đồ gán nợ">' +
+          '<div class="hn-node"><small>Trạm nợ</small><b>' + escH(info.debtor) + '</b></div>' +
+          '<span class="hn-arrow" aria-hidden="true">➔</span>' +
+          '<div class="hn-node hn-node--via"><small>Trung gian</small><b>' + escH(info.via) + '</b></div>' +
+          '<span class="hn-arrow" aria-hidden="true">➔</span>' +
+          '<div class="hn-node"><small>Được nợ</small><b>' + escH(info.creditor) + '</b></div>' +
+        '</div>' +
+        '<label class="hn-label" for="ntAmt">Số tiền gán nợ (tối đa ' + fmt(info.max) + ')</label>' +
+        '<div class="hn-money"><input id="ntAmt" type="text" inputmode="numeric" autocomplete="off" value="' + info.max.toLocaleString('vi-VN') + '" aria-describedby="ntEffect" /><span>đ</span></div>' +
+        '<div class="hn-chips"><button type="button" class="hn-chip" data-all="1">Toàn bộ ' + fmt(info.max) + '</button></div>' +
+        '<ul class="hn-effect" id="ntEffect" aria-live="polite"></ul>' +
+        '<p class="hn-err" id="ntErr" role="alert" hidden>Nhập số tiền từ 1 đến ' + fmt(info.max) + '.</p>' +
+        '<label class="hn-check"><input type="checkbox" id="ntOk" /><span>Tôi xác nhận đã thống nhất với <b>' + escH(info.via) + '</b> và đồng ý gán nợ như trên.</span></label>' +
+        '<div class="hn-dlg-actions"><button type="button" class="hn-btn hn-btn--ghost" data-opt="back">Hủy</button>' +
+        '<button type="button" class="hn-btn hn-btn--primary" data-opt="ok" disabled>Xác nhận gán nợ</button></div>'
+    });
+    var w = d.wrap, input = w.querySelector('#ntAmt'), okBox = w.querySelector('#ntOk'), btn = w.querySelector('[data-opt="ok"]'),
+        eff = w.querySelector('#ntEffect'), err = w.querySelector('#ntErr');
+    var read = function () { var r = input.value.replace(/\D/g, ''); return r === '' ? NaN : Number(r); };
+    var refresh = function () {
+      var v = read(), valid = v >= 1 && v <= info.max;
+      err.hidden = valid || input.value === '';
+      btn.disabled = !(valid && okBox.checked);
+      eff.innerHTML = valid
+        ? '<li><b>' + escH(info.debtor) + '</b> nợ <b>' + escH(info.via) + '</b> ' + fmt(v) + '</li>' +
+          '<li><b>' + escH(info.via) + '</b> nợ <b>' + escH(info.creditor) + '</b> ' + fmt(v) + '</li>' +
+          '<li>Nợ trực tiếp <b>' + escH(info.debtor) + '</b> – <b>' + escH(info.creditor) + '</b> giảm ' + fmt(v) + ' (còn ' + fmt(info.max - v) + ')</li>'
+        : '';
+    };
+    input.addEventListener('input', function () {
+      var n = input.value.replace(/\D/g, '');
+      input.value = n ? Number(n).toLocaleString('vi-VN') : '';
+      refresh();
+    });
+    okBox.addEventListener('change', refresh);
+    w.addEventListener('click', function (e) {
+      if (e.target.closest('[data-all]')) { input.value = info.max.toLocaleString('vi-VN'); refresh(); return; }
+      var b = e.target.closest('button[data-opt]');
+      if (!b) return;
+      if (b.dataset.opt === 'back') return d.close();
+      var v = read();
+      if (!(v >= 1 && v <= info.max) || !okBox.checked) return refresh();
+      d.close();
+      cb(v);
+    });
+    refresh();
+    input.focus(); input.select();
+  }
+
   function askAmount(max) {
     var v = Number(String(prompt('Số tiền (tối đa ' + fmt(max) + '):', max) || '').replace(/\D/g, ''));
     return v > 0 && v <= max ? v : (v ? (alert('Số tiền không hợp lệ.'), 0) : 0);
@@ -289,8 +347,10 @@
         if (amt) addEntry({ kind: 'pay', from: debtor, to: creditor, amount: amt });
       } else {
         if (!ui.via) return alert('Chọn trạm trung gian trước.');
-        var amt2 = askAmount(max);
-        if (amt2) addEntry({ kind: 'reroute', from: debtor, to: creditor, via: ui.via, amount: amt2 });
+        // Gán nợ qua trạm trung gian phải được xác nhận rõ ràng trên hệ thống (không còn hộp nhập nhanh của trình duyệt)
+        confirmReroute({ debtor: debtor, creditor: creditor, via: ui.via, max: max }, function (amt2) {
+          addEntry({ kind: 'reroute', from: debtor, to: creditor, via: ui.via, amount: amt2 });
+        });
       }
     });
     render();
