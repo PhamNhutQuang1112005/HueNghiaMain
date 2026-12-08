@@ -78,6 +78,97 @@ function addCustomStation(stationName) {
   }
 }
 
+const STATION_DISPLAY_ABBREVIATIONS = {
+  '508 Kinh Dương Vương': '508 KDV',
+  '58 Lê Đại Hành': '58 LDH',
+  '4 Tống Văn Trân': '4 TVT',
+  'Bến xe miền Tây quầy 29': 'BXMT Q29',
+  'Bến xe Miền Tây': 'BXMT',
+  'Sài Gòn': 'SG',
+  'Tiền Giang': 'TG',
+  'Vĩnh Long': 'VL',
+  'Đồng Tháp': 'ĐT',
+  'Châu Đốc': 'CĐ',
+  'Trạm Châu Đốc': 'CĐ',
+  'Tân Châu': 'TChâu',
+  'Trạm Tân Châu': 'TChâu',
+  'Tân An - Tân Châu': 'TA-TChâu',
+  'Trạm Tân An - Tân Châu': 'TA-TChâu',
+  'Tri Tôn': 'TT',
+  'Trạm Tri Tôn': 'TT',
+  'Chợ Mới': 'CM',
+  'Long Xuyên': 'LX',
+  'Trạm Long Xuyên': 'LX',
+  'Hà Tiên': 'HT',
+  'Trạm Hà Tiên': 'HT',
+  'Tịnh Biên': 'TB',
+  'Trạm Tịnh Biên': 'TB',
+  'An Giang': 'AG',
+  'Trạm An Giang': 'AG',
+  'Châu Thành': 'CT',
+  'Trạm Châu Thành': 'CT',
+  'Núi Sập': 'NS',
+  'Trạm Núi Sập': 'NS',
+  'Nhà Bàng': 'NB',
+  'Trạm Nhà Bàng': 'NB',
+  'Vĩnh Hội Đông': 'VHĐ',
+  'Trạm Vĩnh Hội Đông': 'VHĐ',
+  'Cái Dầu': 'CĐầu',
+  'Cần Thảo': 'CThảo',
+  'Cần Đăng': 'CĐăng',
+  'Năng Gù': 'NG',
+  'Bình Hòa': 'BH',
+  'Phú Hòa': 'PH',
+  'Óc Eo': 'OE',
+  'An Hòa': 'AH',
+  'Cựu Hội': 'CH',
+  'Ba Chúc': 'BChúc',
+  'Lạc Quới': 'LQ',
+  'Giang Thành': 'GT',
+  'An Phú': 'AP',
+  'Trạm An Phú': 'AP',
+  'Bến An Phú': 'BAP',
+  'An Tây': 'AT',
+  'Trạm An Tây': 'AT',
+  'Bến Cát': 'BCat',
+  'Trạm Bến Cát': 'BCat',
+  'Phú Chánh': 'PC',
+  'Trạm Phú Chánh': 'PC',
+  'Tân Uyên': 'TU',
+  'Trạm Tân Uyên': 'TU',
+  'Bình Phước': 'BP',
+  'Trạm Bình Phước': 'BP',
+  'An Sương': 'AS',
+  'Trạm An Sương': 'AS',
+  'Bình Dương': 'BD',
+  'Trạm Bình Dương': 'BD'
+};
+
+function abbreviateStationName(stationName) {
+  const raw = String(stationName || '').trim();
+  if (!raw) return '';
+  if (STATION_DISPLAY_ABBREVIATIONS[raw]) return STATION_DISPLAY_ABBREVIATIONS[raw];
+
+  const normalized = raw
+    .replace(/^Trạm\s+/i, '')
+    .replace(/^Bến xe\s+/i, '')
+    .replace(/^Bến\s+/i, '')
+    .trim();
+  if (STATION_DISPLAY_ABBREVIATIONS[normalized]) return STATION_DISPLAY_ABBREVIATIONS[normalized];
+
+  const words = normalized.split(/\s+/).filter(Boolean);
+  if (words.length === 1) return normalized;
+  return words.map(word => word.charAt(0).toUpperCase()).join('');
+}
+
+function abbreviateRoute(routeText) {
+  return String(routeText || '')
+    .split(/->|→|➔|,/)
+    .map(part => abbreviateStationName(part.trim()))
+    .filter(Boolean)
+    .join(' ➔ ');
+}
+
 /**
  * Populate standard <select> elements with station options
  */
@@ -132,6 +223,8 @@ if (typeof window !== 'undefined') {
     addCustomStation,
     populateStationDropdowns,
     populateVehicleDropdowns,
+    abbreviateStationName,
+    abbreviateRoute,
     DEFAULT_STATIONS,
     VEHICLE_TYPES
   };

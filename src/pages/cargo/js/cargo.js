@@ -7,6 +7,22 @@ const defaultManifests = [];
 
 const DEFAULT_UNITS = ['cái', 'kg', 'bao', 'túi', 'thùng', 'hộp', 'cuộn', 'lô'];
 
+function shortManifestDisplay(manifest) {
+  if (!manifest) return '';
+  if (window.HueNghiaStations && typeof window.HueNghiaStations.abbreviateRoute === 'function') {
+    const route = window.HueNghiaStations.abbreviateRoute(`${manifest.from || ''} -> ${manifest.to || ''}`);
+    return `Xe : ${manifest.plate || ''} ${route} ${manifest.time || ''}`.replace(/\s+/g, ' ').trim();
+  }
+  return manifest.name || '';
+}
+
+function shortStationDisplay(value) {
+  if (window.HueNghiaStations && typeof window.HueNghiaStations.abbreviateStationName === 'function') {
+    return window.HueNghiaStations.abbreviateStationName(String(value || '').trim());
+  }
+  return String(value || '');
+}
+
 function loadCustomUnits() {
   const saved = localStorage.getItem('hueNghia_customUnits');
   if (saved) {
@@ -891,7 +907,7 @@ function renderTable() {
     ? rows.map((row, index) => {
         const manifest = state.manifests.find(m => String(m.id) === String(row.manifestId));
         const manifestInfo = manifest
-          ? `<div style="font-size:13px; color:#475569; font-weight:600; margin-top:3px;">${manifest.name}</div>`
+          ? `<div style="font-size:13px; color:#475569; font-weight:600; margin-top:3px;">${typeof window.HueNghiaStations?.abbreviateRoute === 'function' ? window.HueNghiaStations.abbreviateRoute(`${manifest.from || ''} -> ${manifest.to || ''}`) : manifest.name}</div>`
           : `<div style="font-size:13px; color:#94a3b8; margin-top:3px;">Chưa gán phơi</div>`;
 
         const fromSt = row.stationFrom || (manifest ? manifest.from : 'Sài Gòn');
@@ -1061,8 +1077,8 @@ function openCargoDetailModal(cargoId) {
       <!-- Route & Manifest -->
       <div class="minimal-section">
         <div class="minimal-label">Hành trình vận chuyển</div>
-        <div class="minimal-route-text"><span class="route-badge">${fromSt}</span> ➔ <span class="route-badge">${toSt}</span></div>
-        <div class="minimal-subtext">${manifest ? `Phơi xe: ${manifest.name} (${manifest.plate || 'Chưa biển số'})` : 'Chưa gán phơi xe'}</div>
+        <div class="minimal-route-text"><span class="route-badge">${shortStationDisplay(fromSt)}</span> ➔ <span class="route-badge">${shortStationDisplay(toSt)}</span></div>
+        <div class="minimal-subtext">${manifest ? `Phơi xe: ${typeof window.HueNghiaStations?.abbreviateRoute === 'function' ? window.HueNghiaStations.abbreviateRoute(`${manifest.from || ''} -> ${manifest.to || ''}`) : manifest.name} (${manifest.plate || 'Chưa biển số'})` : 'Chưa gán phơi xe'}</div>
       </div>
 
       <!-- Sender & Receiver -->
@@ -1198,7 +1214,7 @@ function openModal(editId = null) {
       if (eyebrowEl) eyebrowEl.textContent = isLocked ? 'Đã vào phơi hàng' : 'Cập nhật đơn hàng';
       if (submitBtn) submitBtn.textContent = 'Lưu thay đổi';
 
-      setFormLockedState(isLocked, manifest ? manifest.name : '', isMoneyLockedOnly);
+      setFormLockedState(isLocked, manifest ? shortManifestDisplay(manifest) : '', isMoneyLockedOnly);
 
       document.getElementById('bundleId').value = String(item.id);
       document.getElementById('cargoName').value = item.name || '';
@@ -1862,7 +1878,7 @@ function openPrintStickerModal(cargoId) {
       </div>
 
       <div class="sticker-route-banner">
-        ${manifest ? manifest.from : (cargo.stationFrom || 'Chưa gán')} ➔ ${manifest ? manifest.to : (cargo.stationTo || 'Chưa gán')}
+        ${shortStationDisplay(manifest ? manifest.from : (cargo.stationFrom || 'Chưa gán'))} ➔ ${shortStationDisplay(manifest ? manifest.to : (cargo.stationTo || 'Chưa gán'))}
       </div>
 
       <div class="sticker-info-strip">
@@ -1911,7 +1927,7 @@ function openPrintStickerModal(cargoId) {
       ` : ''}
 
       <div class="sticker-footer">
-        <span>Phơi: <strong>${manifest ? manifest.name + ' (' + manifest.plate + ')' : 'Chưa gán phơi'}</strong></span>
+        <span>Phơi: <strong>${manifest ? shortManifestDisplay(manifest) + ' (' + manifest.plate + ')' : 'Chưa gán phơi'}</strong></span>
         <span>In ngày: ${new Date().toLocaleDateString('vi-VN')}</span>
       </div>
       <div class="sticker-footer sticker-footer-sub">
@@ -2526,7 +2542,7 @@ if (batchPrintCargoStickersBtn) {
               ` : ''}
 
               <div style="display:flex; justify-content:space-between; font-size:10.5px; color:#475569; border-top:1.5px solid #000; padding-top:5px;">
-                <span>Phơi: <strong>${manifest ? manifest.name + ' (' + manifest.plate + ')' : 'Chưa gán phơi'}</strong></span>
+                <span>Phơi: <strong>${manifest ? shortManifestDisplay(manifest) + ' (' + manifest.plate + ')' : 'Chưa gán phơi'}</strong></span>
                 <span>In ngày: ${new Date().toLocaleDateString('vi-VN')}</span>
               </div>
             </div>

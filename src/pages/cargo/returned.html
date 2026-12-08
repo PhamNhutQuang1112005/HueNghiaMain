@@ -573,7 +573,11 @@
       tableBody.innerHTML = filtered.length
         ? filtered.map((row, index) => {
             const manifest = manifests.find(m => String(m.id) === String(row.manifestId));
-            const manifestText = manifest ? `📦 ${manifest.name}` : 'Chưa gán phơi';
+            const manifestText = manifest
+              ? `📦 ${window.HueNghiaStations?.abbreviateRoute
+                  ? window.HueNghiaStations.abbreviateRoute(`${manifest.from || ''} -> ${manifest.to || ''}`)
+                  : manifest.name}`
+              : 'Chưa gán phơi';
             return `
               <tr style="background:#fff1f2;">
                 <td data-label="" style="text-align:center;"><input type="checkbox" class="row-checkbox" data-id="${row.id}" /></td>

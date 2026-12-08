@@ -732,11 +732,83 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
   gap: 1px;
 }
 
+/* Danh sach nhan hang: cac nut thao tac xep doc trong cot Hanh dong. */
+.rd-cargo-page #cargoTableBody .action-group {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
 .rd-page:has(#cargoTableBody) #cargoTableBody .rowicon-btn {
   width: 23px;
   height: 23px;
   min-width: 23px;
   padding: 0;
+}
+
+.rd-cargo-page #cargoTableBody .action-group .rowicon-btn {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+}
+
+.rd-cargo-page .table-scroll th:last-child,
+.rd-cargo-page .table-scroll td:last-child {
+  width: 40px;
+  min-width: 40px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(1),
+.rd-cargo-page .table-scroll td:nth-child(1) {
+  width: 36px;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(2),
+.rd-cargo-page .table-scroll td:nth-child(2) {
+  width: 36px;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(3),
+.rd-cargo-page .table-scroll td:nth-child(3) {
+  width: 82px;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(4),
+.rd-cargo-page .table-scroll td:nth-child(4) {
+  width: 24%;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(5),
+.rd-cargo-page .table-scroll td:nth-child(5) {
+  width: 66px;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(6),
+.rd-cargo-page .table-scroll td:nth-child(6) {
+  width: 9%;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(7),
+.rd-cargo-page .table-scroll td:nth-child(7) {
+  width: 9%;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(8),
+.rd-cargo-page .table-scroll td:nth-child(8) {
+  width: 15%;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(9),
+.rd-cargo-page .table-scroll td:nth-child(9) {
+  width: 9%;
+}
+
+.rd-cargo-page .table-scroll th:nth-child(10),
+.rd-cargo-page .table-scroll td:nth-child(10) {
+  width: 82px;
 }
 
 .rd-page:has(#cargoTableBody) .table-scroll th:nth-child(10),

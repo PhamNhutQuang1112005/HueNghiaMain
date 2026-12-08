@@ -263,7 +263,7 @@ function buildRow(cargo, index) {
             ? `<a href="manifest.html?tab=manifests&manifestId=${manifest.id}" title="Xem danh sách phơi chuyến xe này" class="delivery-trip-link"><span>Xe: ${manifest.plate || manifest.name || '—'}</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`
             : `<div class="delivery-trip-link delivery-trip-link--plain">Xe: —</div>`
           }
-          <div class="rd-route"><strong>${cargo.stationFrom || manifest.from || '—'}</strong><span class="rd-route-arrow">➔</span><strong>${cargo.stationTo || manifest.to || '—'}</strong></div>
+          <div class="rd-route"><strong>${window.HueNghiaStations?.abbreviateStationName ? window.HueNghiaStations.abbreviateStationName(cargo.stationFrom || manifest.from || '—') : (cargo.stationFrom || manifest.from || '—')}</strong><span class="rd-route-arrow">➔</span><strong>${window.HueNghiaStations?.abbreviateStationName ? window.HueNghiaStations.abbreviateStationName(cargo.stationTo || manifest.to || '—') : (cargo.stationTo || manifest.to || '—')}</strong></div>
         </div>
       </td>
       <td data-label="Người gửi / nhận">
@@ -409,11 +409,11 @@ window.openDeliveryDetailModal = function (id) {
 
       <div class="form-section">
         <div class="minimal-label">Hành trình</div>
-        <div class="minimal-route-text" style="margin-top:6px;"><span class="route-badge">${cargo.stationFrom || manifest.from || '—'}</span> ➔ <span class="route-badge">${cargo.stationTo || manifest.to || '—'}</span></div>
+        <div class="minimal-route-text" style="margin-top:6px;"><span class="route-badge">${window.HueNghiaStations?.abbreviateStationName ? window.HueNghiaStations.abbreviateStationName(cargo.stationFrom || manifest.from || '—') : (cargo.stationFrom || manifest.from || '—')}</span> ➔ <span class="route-badge">${window.HueNghiaStations?.abbreviateStationName ? window.HueNghiaStations.abbreviateStationName(cargo.stationTo || manifest.to || '—') : (cargo.stationTo || manifest.to || '—')}</span></div>
         <div class="minimal-grid-2" style="margin-top:10px;">
-          <div class="minimal-col"><div class="minimal-label">Chuyến xe đi</div><div class="minimal-val">Xe: ${manifest.plate || '—'} • ${manifest.route || ''}</div></div>
+          <div class="minimal-col"><div class="minimal-label">Chuyến xe đi</div><div class="minimal-val">Xe: ${manifest.plate || '—'} • ${window.HueNghiaStations?.abbreviateRoute ? window.HueNghiaStations.abbreviateRoute(manifest.route || `${manifest.from || ''} -> ${manifest.to || ''}`) : (manifest.route || '')}</div></div>
           <div class="minimal-col"><div class="minimal-label">TG xuất bến</div><div class="minimal-val">${manifest.departTime || manifest.time || '—'}</div></div>
-          <div class="minimal-col"><div class="minimal-label">Trạm nhận</div><div class="minimal-val">${cargo.stationTo || manifest.to || '—'}</div></div>
+          <div class="minimal-col"><div class="minimal-label">Trạm nhận</div><div class="minimal-val">${window.HueNghiaStations?.abbreviateStationName ? window.HueNghiaStations.abbreviateStationName(cargo.stationTo || manifest.to || '—') : (cargo.stationTo || manifest.to || '—')}</div></div>
           <div class="minimal-col"><div class="minimal-label">TG xe đến</div><div class="minimal-val">${manifest.arrivedAt || '—'}</div></div>
         </div>
       </div>
