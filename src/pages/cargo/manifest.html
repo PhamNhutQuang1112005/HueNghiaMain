@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css" />
   <link rel="stylesheet" href="css/manifest.css?v=9" />
-  <link rel="stylesheet" href="css/redesign.css?v=23" />
+  <link rel="stylesheet" href="css/redesign.css?v=24" />
   <link rel="stylesheet" href="css/responsive.css?v=17" />
 <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
@@ -2063,7 +2063,7 @@
             <td style="text-align:center;"><input type="checkbox" class="row-select" data-id="${row.id}" ${selectedManifestIds.has(row.id) ? 'checked' : ''} /></td>
             <td style="text-align:center;"><strong>${index + 1}</strong></td>
             <td>
-              <strong style="font-size:15px; color:#0f172a;">${shortStationName(row.from)} - ${shortStationName(row.to)} (${row.plate})</strong>
+              <strong style="font-size:15px; color:#0f172a;">(${row.plate}) ${shortStationName(row.from)} - ${shortStationName(row.to)}</strong>
             </td>
             <td>
               <strong>${driverInfo.name}</strong><br>

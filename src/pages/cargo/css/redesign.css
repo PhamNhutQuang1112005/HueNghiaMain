@@ -1293,3 +1293,8 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
   .hn-flow { grid-template-columns: minmax(0, 1fr); }
   .hn-arrow { transform: rotate(90deg); justify-self: center; }
 }
+
+/* Lưới phân cách giữa các cột trong danh sách (trang hàng) cho dễ nhìn */
+.rd-page .table-scroll table { border-collapse: collapse; }
+.rd-page .table-scroll table th:not(:last-child),
+.rd-page .table-scroll table td:not(:last-child) { border-right: 1px solid #e7e9ec; }
