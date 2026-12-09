@@ -3205,7 +3205,7 @@ function openDeliveryReceiptModal(cargoId) {
           <button type="button" class="icon-btn" onclick="closeDeliveryReceiptModal()">✕</button>
         </div>
         <div style="padding:16px; max-height:75vh; overflow-y:auto;">
-          <div id="printableReceiptArea" style="background:white; border:1px solid #cbd5e1; border-radius:8px; padding:20px; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#0f172a;"></div>
+          <div id="printableReceiptArea" style="box-sizing:border-box; max-width:440px; margin:0 auto; background:white; border:1px solid #cbd5e1; border-radius:8px; padding:24px 28px; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#0f172a;"></div>
         </div>
         <div class="modal-actions" style="padding:12px 18px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; background:#f8fafc;">
           <button type="button" class="ghost-btn" onclick="closeDeliveryReceiptModal()">Đóng</button>
@@ -3252,7 +3252,6 @@ function openDeliveryReceiptModal(cargoId) {
         </div>
       </div>
 
-      ${noteBlock(cargo, 14.5)}
       <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:14.5px;">
         <thead>
           <tr style="background:#f1f5f9; border-bottom:1.5px solid #000000; text-align:left; font-size:13px; text-transform:uppercase; color:#000000;">
@@ -3271,6 +3270,7 @@ function openDeliveryReceiptModal(cargoId) {
           </tr>
         </tbody>
       </table>
+      ${noteBlock(cargo, 14.5)}
 
       <div style="background:#f8fafc; border:1.5px solid #000000; padding:10px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
         <div>

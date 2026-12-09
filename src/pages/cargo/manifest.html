@@ -626,14 +626,14 @@
     <div class="modal-card" style="width:90%; max-width:650px; margin:auto;">
       <div class="modal-head">
         <div>
-          <h2 style="font-size:16px; font-weight:800; margin:0; color:#0f172a;">Biên lai xác nhận đã giao hàng</h2>
-          <span style="font-size:12px; color:#64748b;">Xem trước & In phiếu xác nhận đã giao hàng thành công</span>
+          <h2 style="font-size:16px; font-weight:800; margin:0; color:#0f172a;">Biên lai xác nhận đã nhận hàng</h2>
+          <span style="font-size:12px; color:#64748b;">Xem trước & In phiếu xác nhận đã nhận hàng thành công</span>
         </div>
         <button type="button" class="icon-btn" onclick="closeDeliveryReceiptModal()">✕</button>
       </div>
 
       <div style="padding:16px; max-height:75vh; overflow-y:auto;">
-        <div id="printableReceiptArea" style="background:white; border:1px solid #cbd5e1; border-radius:8px; padding:20px; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#0f172a;">
+        <div id="printableReceiptArea" style="box-sizing:border-box; max-width:440px; margin:0 auto; background:white; border:1px solid #cbd5e1; border-radius:8px; padding:24px 28px; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#0f172a;">
           <!-- Content populated dynamically by JS -->
         </div>
       </div>
@@ -643,6 +643,29 @@
         <button type="button" class="primary-btn" onclick="printReceiptNow()" style=" display:flex; align-items:center; gap:6px;">
           <span>In biên lai</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nhập lý do gỡ hàng khỏi phơi -->
+  <div class="modal-overlay" id="removeFromManifestModal">
+    <div class="modal-card" style="width:min(520px,94%); padding:22px 26px;">
+      <div class="modal-head" style="border-bottom:1px solid #fee2e2; padding-bottom:12px; margin-bottom:16px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:800; margin:0; color:#dc2626;">Gỡ hàng khỏi phơi</h2>
+          <span style="font-size:12.5px; color:#64748b;">Nhập lý do bắt buộc để lưu vào đơn hàng</span>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeRemoveFromManifestModal()">✕</button>
+      </div>
+      <div id="removeFromManifestInfo" style="background:#fef2f2; border:1px solid #fca5a5; padding:12px; border-radius:8px; margin-bottom:16px; font-size:13.5px; font-weight:700; color:#1e293b;"></div>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:18px;">
+        <label style="font-size:13.5px; font-weight:700; color:#1e293b;">Lý do gỡ <strong style="color:#dc2626;">*</strong></label>
+        <textarea id="removeFromManifestReason" rows="4" placeholder="Nhập lý do gỡ hàng khỏi phơi..." style="width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13.5px; outline:none; font-family:inherit; resize:vertical;"></textarea>
+        <small id="removeFromManifestError" style="color:#dc2626; font-weight:700; display:none;">Vui lòng nhập lý do gỡ hàng khỏi phơi.</small>
+      </div>
+      <div class="modal-actions" style="margin-top:0; padding-top:0; border-top:none;">
+        <button type="button" class="ghost-btn" onclick="closeRemoveFromManifestModal()">Hủy</button>
+        <button type="button" class="primary-btn" onclick="confirmRemoveFromManifest()">Xác nhận gỡ</button>
       </div>
     </div>
   </div>
@@ -858,6 +881,12 @@
       if (!ts) return '';
       const d = new Date(ts);
       return `${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} ${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}`;
+    }
+
+    function noteLine(cargo) {
+      const n = String((cargo && cargo.note) || '').trim();
+      if (!n) return '';
+      return `<div style="font-size:12px; font-weight:700; color:#b45309; overflow-wrap:anywhere;">Ghi chú: ${n.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</div>`;
     }
 
     function noteBlock(cargo, size = 14) {
@@ -1445,6 +1474,7 @@
                 <td>
                   <strong>${cargo.name}</strong> 
                   <small style="color:#000000; font-weight:600;">(x${formatCargoQuantity(cargo)})</small>
+                  ${noteLine(cargo)}
                   ${cargo.transferredAt ? `<br><small style="color:#1d4ed8; font-weight:700;">Lên xe: ${formatLoadedAt(cargo.transferredAt)}</small>` : ''}
                   ${isCargoReturned ? `<br><span style="font-size:11px; font-weight:800; color:#C20D08; background:#fff1f2; border:1px solid #fecdd3; padding:1px 6px; border-radius:4px; margin-top:2px; display:inline-block;">⚠️ Hàng trả về</span>` : ''}
                 </td>
@@ -1619,9 +1649,35 @@
       window.location.href = `cargo.html?editId=${cargoId}`;
     };
 
+    let pendingRemoveFromManifestId = null;
+
     window.removeFromManifest = function(cargoId) {
+      const target = loadCargos().find(c => Number(c.id) === Number(cargoId));
+      if (!target) return;
+      pendingRemoveFromManifestId = Number(cargoId);
+      document.getElementById('removeFromManifestInfo').textContent = `${target.code || ''} — ${target.name || 'Hàng hóa'}`;
+      const input = document.getElementById('removeFromManifestReason');
+      input.value = '';
+      document.getElementById('removeFromManifestError').style.display = 'none';
+      document.getElementById('removeFromManifestModal').classList.add('open');
+      setTimeout(() => input.focus(), 50);
+    };
+
+    window.closeRemoveFromManifestModal = function() {
+      pendingRemoveFromManifestId = null;
+      document.getElementById('removeFromManifestModal')?.classList.remove('open');
+    };
+
+    window.confirmRemoveFromManifest = function() {
+      const input = document.getElementById('removeFromManifestReason');
+      const reason = input.value.trim();
+      if (!reason) {
+        document.getElementById('removeFromManifestError').style.display = 'block';
+        input.focus();
+        return;
+      }
       const cargos = loadCargos();
-      const target = cargos.find(c => c.id === cargoId);
+      const target = cargos.find(c => Number(c.id) === pendingRemoveFromManifestId);
       if (target) {
         target.manifestId = null;
         if (Number(target.codAmount) > 0) {
@@ -1633,10 +1689,13 @@
         }
         target.status = 'pending';
         target.statusText = 'Chờ xử lý';
+        target.manifestRemovalReason = reason;
+        target.manifestRemovedAt = Date.now();
         saveCargos(cargos);
         if (currentDetailManifestId) renderDetailCargos(currentDetailManifestId);
         showToast('Đã gỡ hàng hóa khỏi phơi');
       }
+      closeRemoveFromManifestModal();
     };
 
     function openPrintWindow(title, htmlBody, customCss = '') {
@@ -1798,7 +1857,7 @@
                 <tr>
                   <td style="text-align:center;"><strong>${i + 1}</strong></td>
                   <td><code>${c.code}</code></td>
-                  <td><strong>${c.name}</strong> <small style="color:#1d4ed8; font-weight:700;">(x${formatCargoQuantity(c)})</small></td>
+                  <td><strong>${c.name}</strong> <small style="color:#1d4ed8; font-weight:700;">(x${formatCargoQuantity(c)})</small>${noteLine(c)}</td>
                   <td>${c.sender}<br><small style="color:#64748b;">${c.senderPhone}</small></td>
                   <td>${c.receiver}<br><small style="color:#64748b;">${c.receiverPhone}</small></td>
                   <td>
@@ -2935,7 +2994,7 @@
           <tr>
             <td style="text-align:center;"><strong>${index + 1}</strong></td>
             <td style="text-align:center;"><code>${cargo.code || ''}</code></td>
-            <td><strong class="cargo-name">${cargo.name || 'Hàng hóa'}</strong></td>
+            <td><strong class="cargo-name">${cargo.name || 'Hàng hóa'}</strong>${noteLine(cargo)}</td>
             <td>
               <div style="font-weight:600; color:#1e293b;">${cargo.sender || ''} <small style="color:var(--text-muted);">(${cargo.senderPhone || ''})</small></div>
               <div style="font-weight:700; color:#0f172a;">➔ ${cargo.receiver || ''} <small style="color:var(--text-muted);">(${cargo.receiverPhone || ''})</small></div>
@@ -3097,7 +3156,7 @@
           <tr style="${isDelivered ? 'background:#f8fafc;' : ''}">
             <td style="text-align:center;"><strong>${index + 1}</strong></td>
             <td>
-              <strong class="cargo-name">${cargo.name}</strong><br>
+              <strong class="cargo-name">${cargo.name}</strong>${noteLine(cargo)}<br>
               <code>${cargo.code}</code>
             </td>
             <td>
@@ -3196,8 +3255,8 @@
           </div>
 
           <div style="text-align:center; margin-bottom:14px;">
-            <h3 style="margin:0; font-size:18px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#1e293b;">BIÊN LAI XÁC NHẬN ĐÃ GIAO HÀNG</h3>
-            <span style="font-size:13.5px; color:#64748b;">(Phiếu xác nhận đã giao hàng thành công cho người nhận)</span>
+            <h3 style="margin:0; font-size:18px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:#1e293b;">BIÊN LAI XÁC NHẬN ĐÃ NHẬN HÀNG</h3>
+            <span style="font-size:13.5px; color:#64748b;">(Phiếu xác nhận đã nhận hàng thành công cho người nhận)</span>
           </div>
 
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14.5px;">
@@ -3215,7 +3274,6 @@
             </div>
           </div>
 
-          ${noteBlock(cargo, 14.5)}
           <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:14.5px;">
             <thead>
               <tr style="background:#f1f5f9; border-bottom:1.5px solid #cbd5e1; text-align:left; font-size:13px; text-transform:uppercase;">
@@ -3234,6 +3292,7 @@
               </tr>
             </tbody>
           </table>
+          ${noteBlock(cargo, 14.5)}
 
           <div style="background:#fff1f2; border:1.5px solid #fecdd3; padding:10px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
             <div>
@@ -3253,7 +3312,7 @@
               <div style="height:45px;"></div>
             </div>
             <div>
-              <strong style="display:block; margin-bottom:4px; color:#0f172a;">NHÂN VIÊN GIAO HÀNG</strong>
+              <strong style="display:block; margin-bottom:4px; color:#0f172a;">NHÂN VIÊN NHẬN HÀNG</strong>
               <span style="font-size:12.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
               <div style="height:45px;"></div>
             </div>
@@ -3278,7 +3337,7 @@
             ${receiptContent}
           </div>
         `;
-        openPrintWindow('Biên lai giao hàng', receiptHtml);
+        openPrintWindow('Biên lai nhận hàng', receiptHtml);
       }
     };
 
@@ -3308,8 +3367,8 @@
             </div>
 
             <div style="text-align:center; margin-bottom:14px;">
-              <h3 style="margin:0; font-size:18px; font-weight:800; text-transform:uppercase; color:#1e293b;">BIÊN LAI XÁC NHẬN ĐÃ GIAO HÀNG</h3>
-              <span style="font-size:13.5px; color:#64748b;">(Phiếu xác nhận đã giao hàng - Cục hàng #${idx + 1} - Phơi: ${manifest ? shortManifestName(manifest) : ''})</span>
+              <h3 style="margin:0; font-size:18px; font-weight:800; text-transform:uppercase; color:#1e293b;">BIÊN LAI XÁC NHẬN ĐÃ NHẬN HÀNG</h3>
+              <span style="font-size:13.5px; color:#64748b;">(Phiếu xác nhận đã nhận hàng - Cục hàng #${idx + 1} - Phơi: ${manifest ? shortManifestName(manifest) : ''})</span>
             </div>
 
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14.5px;">
@@ -3327,7 +3386,6 @@
               </div>
             </div>
 
-            ${noteBlock(cargo, 14.5)}
             <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:14.5px;">
               <thead>
                 <tr style="background:#f1f5f9; border-bottom:1.5px solid #cbd5e1; text-align:left; font-size:13px;">
@@ -3346,6 +3404,7 @@
                 </tr>
               </tbody>
             </table>
+            ${noteBlock(cargo, 14.5)}
 
             <div style="background:#fff1f2; border:1.5px solid #fecdd3; padding:10px 14px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
               <div>
@@ -3365,7 +3424,7 @@
                 <div style="height:40px;"></div>
               </div>
               <div>
-                <strong style="display:block; margin-bottom:4px; color:#0f172a;">NHÂN VIÊN GIAO HÀNG</strong>
+                <strong style="display:block; margin-bottom:4px; color:#0f172a;">NHÂN VIÊN NHẬN HÀNG</strong>
                 <span style="font-size:12.5px; color:#64748b;">(Ký & ghi rõ họ tên)</span>
                 <div style="height:40px;"></div>
               </div>
