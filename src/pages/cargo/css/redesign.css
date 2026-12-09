@@ -1337,3 +1337,10 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 .rd-page:has(#manifestTableBody) #manifestTableBody tr.plate-child .action-group button svg { width: 18px; height: 18px; }
 .rd-page:has(#manifestTableBody) .table-scroll thead th:nth-child(8) { width: 232px; }
 .rd-page:has(#manifestTableBody) .table-scroll thead th:nth-child(8), .rd-page:has(#manifestTableBody) #manifestTableBody td:nth-child(8) { padding-left: 2px; padding-right: 2px; width: 220px; }
+/* Thu hẹp thêm khoảng cách ngang cột Số lượng và Hành động (hàng hóa, giao hàng) */
+.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(4), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(4),
+.rd-page:has(#deliveryTableBody) .table-scroll th:nth-child(4), .rd-page:has(#deliveryTableBody) .table-scroll td:nth-child(4) { padding-left: 2px; padding-right: 2px; }
+.rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(4) { width: 66px !important; }
+.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(10), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(10) { padding-left: 2px; padding-right: 2px; width: 112px; min-width: 112px; }
+.rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(10) { width: 112px !important; }
+.rd-page:has(#cargoTableBody) #cargoTableBody .action-group { gap: 2px; grid-template-columns: repeat(3, 32px); }
