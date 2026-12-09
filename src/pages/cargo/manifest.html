@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css?v=100" />
   <link rel="stylesheet" href="css/manifest.css?v=110" />
-  <link rel="stylesheet" href="css/redesign.css?v=142" />
+  <link rel="stylesheet" href="css/redesign.css?v=343" />
   <link rel="stylesheet" href="css/responsive.css?v=118" />
 <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
@@ -2079,7 +2079,7 @@
               <span>${row.time}</span><br>
               <small style="color:var(--text-muted);">NV: ${row.staff}</small>
             </td>
-            <td style="text-align:center;"><span class="order-count" title="Đã nhận ${scannedCount} trên tổng ${orderCount} đơn hàng">${scannedCount}/${orderCount} đơn hàng</span></td>
+            <td style="text-align:center;"><span class="order-count" title="Đã nhận ${scannedCount} trên tổng ${orderCount} đơn hàng">${scannedCount}/${orderCount} đơn hàng</span><div class="pg-income" title="Tổng cước các đơn của phơi">${manifestCargos.reduce((sum, c) => sum + Number(c.fee || 0), 0).toLocaleString('vi-VN')}đ</div>${bagaLine(manifestCargos)}</td>
             <td style="text-align:center;">
               <span class="status-pill ${isVehicleReceived || isGoodsLoaded ? 'status-delivered' : 'status-enroute'}">${manifestStatusText}</span>
             </td>
@@ -2340,6 +2340,13 @@
       if (head && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); togglePlateGroup(head); }
     });
     // Tóm tắt 1 xe (gom theo biển số): trạm đi đầu → trạm đến cuối (theo thời gian tạo phơi), đơn đã lên xe / tổng, tổng cước.
+    // Tổng số baga (xe máy, hàng cồng kềnh gửi kèm xe khách) trong danh sách hàng.
+    function bagaTotal(items) {
+      return items.filter(c => c.cargoCategory === 'baga' || c.baga).reduce((sum, c) => sum + (Number(c.quantity) || 1), 0);
+    }
+    function bagaLine(items) {
+      return `<div class="pg-baga" title="Tổng số baga">Baga: ${bagaTotal(items)}</div>`;
+    }
     function plateGroupMeta(list, cargos) {
       const chrono = [...list].sort((a, b) => a.id - b.id);
       const ids = new Set(list.map(m => m.id));
@@ -2354,7 +2361,7 @@
     // Cột "Số đơn hàng": đã lên xe / tổng + tổng cước (thu nhập) của xe.
     function plateStatsHtml(list, cargos) {
       const { mine, loaded, fee } = plateGroupMeta(list, cargos);
-      return `<span class="order-count" title="Đã lên xe ${loaded} trên tổng ${mine.length} đơn hàng">${loaded}/${mine.length} đơn hàng</span><div class="pg-income" title="Tổng cước các đơn của xe">${fee.toLocaleString('vi-VN')}đ</div>`;
+      return `<span class="order-count" title="Đã lên xe ${loaded} trên tổng ${mine.length} đơn hàng">${loaded}/${mine.length} đơn hàng</span><div class="pg-income" title="Tổng cước các đơn của xe">${fee.toLocaleString('vi-VN')}đ</div>${bagaLine(mine)}`;
     }
 
     // Thêm phơi mới cho xe đã có: mở form tạo phơi, điền sẵn biển số + tài xế/phụ xe/loại xe/giờ/NV của phơi gần nhất của xe đó.
@@ -2599,6 +2606,8 @@
             </td>
             <td style="text-align:center;">
               <span class="order-count" title="Đã kiểm ${scannedCount} trên tổng ${manifestCargos.length} đơn hàng">${scannedCount}/${manifestCargos.length} đơn hàng</span>
+              <div class="pg-income" title="Tổng cước các đơn của phơi">${manifestCargos.reduce((sum, c) => sum + Number(c.fee || 0), 0).toLocaleString('vi-VN')}đ</div>
+              ${bagaLine(manifestCargos)}
             </td>
             <td style="text-align:center;">
               <span class="status-pill ${isReceived ? 'status-delivered' : 'status-enroute'}">${isReceived ? 'Đã nhận xe' : 'Đang chuyển'}</span>

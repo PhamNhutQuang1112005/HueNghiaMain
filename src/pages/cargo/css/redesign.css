@@ -1334,3 +1334,7 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #000000; --rd-muted: #000000; --rd-l
 /* Chi tiết phơi: hàng chưa lên xe (thiếu) nổi bật */
 #detailCargoTableBody tr.detail-row-missing td { background: #fff4d6; }
 #detailCargoTableBody tr.detail-row-missing td:first-child { box-shadow: inset 4px 0 0 #f59e0b; }
+
+/* Phơi: tổng cước từng phơi dưới số đơn hàng */
+#manifestTableBody .plate-child .pg-income, #receiveTableBody .plate-child .pg-income { margin-top: 3px; font-size: 13px; font-weight: 800; color: #166534; font-variant-numeric: tabular-nums; }
+#manifestTableBody .pg-baga, #receiveTableBody .pg-baga { margin-top: 2px; font-size: 12.5px; font-weight: 700; color: #000000; }
