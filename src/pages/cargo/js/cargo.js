@@ -999,6 +999,22 @@ function renderTable() {
             <td style="text-align:center; font-weight:700; font-size:13px; color:#000000;">${index + 1}</td>
             <td style="text-align:center;">
               <code>${row.code}</code>
+              <div style="margin-top:6px;">
+              ${window.location.pathname.includes('delivery.html') ? `
+                <select class="cargo-status-select-inline" onchange="updateCargoStatusFromTable('${row.id}', this.value)" style="padding:4px 8px; border-radius:6px; font-weight:600; font-size:13px; border:1.5px solid #cbd5e1; cursor:pointer; background:white; color:#000000; width:100%; height:32px; box-sizing:border-box;" title="Đổi trạng thái giao hàng">
+                  <option value="undelivered" ${row.status === 'undelivered' || row.status === 'pending' || !row.status ? 'selected' : ''}>Chưa giao</option>
+                  <option value="delivered" ${row.status === 'delivered' ? 'selected' : ''}>Đã giao</option>
+                </select>
+              ` : (row.manifestId != null || row.status === 'in-transit' ? `
+                <span class="minimal-status-badge st-transit" title="Hàng đã được chuyển vào phơi xe">
+                  <span class="status-dot"></span>Đã chuyển
+                </span>
+              ` : `
+                <span class="minimal-status-badge st-pending" title="Hàng chưa chuyển vào phơi xe (Vui lòng chọn hàng và bấm 'Chuyển hàng vào phơi xe')">
+                  <span class="status-dot"></span>Chưa chuyển
+                </span>
+              `)}
+              </div>
             </td>
             <td>
               <div class="rd-item">
@@ -1036,22 +1052,6 @@ function renderTable() {
               ${row.baga && row.baga.code && !row.code.includes(row.baga.code) ? `<div class="mini-tag-row" style="margin-top:3px;"><span class="mini-tag" style="font-size:12px;">Baga: ${row.baga.code}</span></div>` : ''}
             </td>
             <td style="text-align:center;">
-              ${window.location.pathname.includes('delivery.html') ? `
-                <select class="cargo-status-select-inline" onchange="updateCargoStatusFromTable('${row.id}', this.value)" style="padding:4px 8px; border-radius:6px; font-weight:600; font-size:13px; border:1.5px solid #cbd5e1; cursor:pointer; background:white; color:#000000; width:100%; height:32px; box-sizing:border-box;" title="Đổi trạng thái giao hàng">
-                  <option value="undelivered" ${row.status === 'undelivered' || row.status === 'pending' || !row.status ? 'selected' : ''}>Chưa giao</option>
-                  <option value="delivered" ${row.status === 'delivered' ? 'selected' : ''}>Đã giao</option>
-                </select>
-              ` : (row.manifestId != null || row.status === 'in-transit' ? `
-                <span class="minimal-status-badge st-transit" title="Hàng đã được chuyển vào phơi xe">
-                  <span class="status-dot"></span>Đã chuyển
-                </span>
-              ` : `
-                <span class="minimal-status-badge st-pending" title="Hàng chưa chuyển vào phơi xe (Vui lòng chọn hàng và bấm 'Chuyển hàng vào phơi xe')">
-                  <span class="status-dot"></span>Chưa chuyển
-                </span>
-              `)}
-            </td>
-            <td style="text-align:center;">
               <div class="action-group">
                 ${isMoneyCargo(row) && row.status !== 'in-transit' && !window.location.pathname.includes('delivery.html') ? `
                 <button class="rowicon-btn" data-action="transfer" data-id="${row.id}" onclick="handleCargoRowAction(event, '${row.id}', 'transfer')" title="Chuyển tiền">
@@ -1080,7 +1080,7 @@ function renderTable() {
           </tr>
         `;
       }).join('')
-    : '<tr><td colspan="10" style="text-align:center;padding:24px;color:#000000;">Không có dữ liệu phù hợp.</td></tr>';
+    : '<tr><td colspan="9" style="text-align:center;padding:24px;color:#000000;">Không có dữ liệu phù hợp.</td></tr>';
 
   updateBatchTransferButton();
 }
