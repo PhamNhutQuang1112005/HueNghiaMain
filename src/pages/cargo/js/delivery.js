@@ -247,7 +247,6 @@ function buildRow(cargo, index) {
 
   return `
     <tr>
-      <td data-label="" style="text-align:center;"><input type="checkbox" class="row-checkbox" data-id="${cargo.id}" /></td>
       <td data-label="STT" style="text-align:center;"><strong>${index + 1}</strong></td>
       <td data-label="Mã đơn" style="text-align:center;"><code>${cargo.code}</code></td>
       <td data-label="Hàng hóa">
@@ -256,11 +255,12 @@ function buildRow(cargo, index) {
           <div class="rd-item-body">
             <strong class="cargo-name">${(cargo.name || '').replace(/🧳/g, '').trim()}</strong>
             ${catLabel ? `<div style="font-size:11px; color:#94a3b8; margin-top:2px;">${catLabel}</div>` : ''}
+            ${isMoneyCargo(cargo) ? `<div style="font-size:12px; color:#87909e; margin-top:2px;">Số tiền: <strong style="color:#252e3b;">${getCargoMoneyText(cargo)}</strong></div>` : ''}
           </div>
         </div>
       </td>
       <td data-label="Số lượng" style="text-align:center; vertical-align:middle;">
-        <span class="cargo-quantity-badge">${formatCargoQuantity(cargo)}</span>
+        <span class="cargo-quantity-badge">${isMoneyCargo(cargo) ? '1' : formatCargoQuantity(cargo)}</span>
       </td>
       <td data-label="Chuyến xe">
         <div class="delivery-trip-info">
@@ -311,6 +311,7 @@ function buildRow(cargo, index) {
           </button>
         </div>
       </td>
+      <td data-label="" style="text-align:center;"><input type="checkbox" class="row-checkbox" data-id="${cargo.id}" /></td>
     </tr>
   `;
 }

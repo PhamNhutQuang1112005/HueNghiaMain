@@ -996,9 +996,6 @@ function renderTable() {
 
         return `
           <tr>
-            <td style="text-align:center;">
-              <input type="checkbox" class="row-checkbox" data-id="${row.id}" ${forManifestId ? 'checked' : ''} />
-            </td>
             <td style="text-align:center; font-weight:700; font-size:13px; color:#0f172a;">${index + 1}</td>
             <td style="text-align:center;">
               <code>${row.code}</code>
@@ -1008,6 +1005,7 @@ function renderTable() {
                 <span class="rd-item-icon">${RD_BOX_ICON}</span>
                 <div class="rd-item-body">
                   <strong class="cargo-name">${(row.name || '').replace(/🧳/g, '').trim()}</strong>
+                  ${isMoneyCargo(row) ? `<div style="font-size:12px; color:#87909e; margin-top:2px;">Số tiền: <strong style="color:#252e3b;">${getCargoMoneyText(row)}</strong></div>` : ''}
                   ${manifestInfo}
                   ${dimBadge}
                   ${row.delayReason ? `<div style="margin-top:3px;"><span style="display:inline-block; font-size:13px; color:#be123c; font-weight:600; background:#fff1f2; border:1px solid #fecdd3; padding:2px 7px; border-radius:4px;" title="${row.delayReason}">Lý do hoãn: ${row.delayReason}</span></div>` : ''}
@@ -1015,7 +1013,7 @@ function renderTable() {
               </div>
             </td>
             <td style="text-align:center; vertical-align:middle;">
-              <span class="cargo-quantity-badge">${formatCargoQuantity(row)}</span>
+              <span class="cargo-quantity-badge">${isMoneyCargo(row) ? '1' : formatCargoQuantity(row)}</span>
             </td>
             <td>
               <div class="rd-route"><strong>${fromSt}</strong><span class="rd-route-arrow">➔</span><strong>${toSt}</strong></div>
@@ -1075,6 +1073,9 @@ function renderTable() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                 </button>
               </div>
+            </td>
+            <td style="text-align:center;">
+              <input type="checkbox" class="row-checkbox" data-id="${row.id}" ${forManifestId ? 'checked' : ''} />
             </td>
           </tr>
         `;

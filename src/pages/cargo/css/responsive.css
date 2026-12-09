@@ -1240,8 +1240,8 @@ body {
   .table-scroll tbody td[data-label="Mã đơn"], .table-scroll tbody td[data-label="Số lượng"], .table-scroll tbody td[data-label="Thời gian nhận"], .table-scroll tbody td[data-label="Thời gian"],
   .table-scroll tbody td[data-label="Trạng thái"], .table-scroll tbody td[data-label="Trạng thái phơi"], .table-scroll tbody td[data-label="Điểm đi"], .table-scroll tbody td[data-label="Điểm đến"],
   .table-scroll tbody td[data-label="Số đơn hàng"] { grid-column: auto; }
-  .table-scroll tbody td[data-label=""]:first-child { position: absolute; top: 8px; right: 8px; width: auto; padding: 0 !important; border: 0 !important; z-index: 1; }
-  .table-scroll tbody td[data-label=""]:first-child input[type="checkbox"] { width: 22px; height: 22px; }
+  .table-scroll tbody td[data-label=""]:is(:first-child, :last-child) { position: absolute; top: 8px; right: 8px; width: auto; padding: 0 !important; border: 0 !important; z-index: 1; }
+  .table-scroll tbody td[data-label=""]:is(:first-child, :last-child) input[type="checkbox"] { width: 22px; height: 22px; }
 
   /* Hành động: nút đủ lớn cho ngón tay, xếp đều */
   .table-scroll tbody td .action-group { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start !important; }
@@ -1254,8 +1254,8 @@ body {
   .table-scroll tbody, table.cargo-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .table-scroll tbody tr:has(td[colspan]), table.cargo-table tbody tr:has(td[colspan]) { grid-column: 1 / -1; }
   .table-scroll tbody tr { position: relative; }
-  .table-scroll tbody td[data-label=""]:first-child { position: absolute; top: 6px; right: 8px; width: auto; padding: 0 !important; border: 0 !important; z-index: 1; }
-  .table-scroll tbody td[data-label=""]:first-child input[type="checkbox"] { width: 20px; height: 20px; }
+  .table-scroll tbody td[data-label=""]:is(:first-child, :last-child) { position: absolute; top: 6px; right: 8px; width: auto; padding: 0 !important; border: 0 !important; z-index: 1; }
+  .table-scroll tbody td[data-label=""]:is(:first-child, :last-child) input[type="checkbox"] { width: 20px; height: 20px; }
   .table-scroll tbody td .action-group button, .table-scroll tbody td .rowicon-btn { width: 36px !important; height: 36px !important; }
 }
 @media (min-width: 561px) and (max-width: 1280px) {
@@ -1269,7 +1269,7 @@ body {
 /* ===== Bảng nhóm theo biển số (chuyến xe đi/đến) và thẻ: gọn gàng khi thành thẻ ===== */
 @media (max-width: 1280px) {
   .table-scroll tbody td.td-empty { display: none !important; }
-  .table-scroll tbody tr:has(> td[data-label=""]:first-child) > td:nth-child(3) { padding-right: 32px !important; }
+  .table-scroll tbody tr:has(> td[data-label=""]:is(:first-child, :last-child)) > td:nth-child(3) { padding-right: 32px !important; }
 }
 @media (max-width: 999px) {
   #manifestTableBody, #receiveTableBody, #unreceivedTableBody { grid-template-columns: minmax(0, 1fr) !important; }
