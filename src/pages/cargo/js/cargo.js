@@ -976,9 +976,10 @@ function renderTable() {
   cargoTableBody.innerHTML = rows.length
     ? rows.map((row, index) => {
         const manifest = state.manifests.find(m => String(m.id) === String(row.manifestId));
+        const abbrSt = (v) => (window.HueNghiaStations?.abbreviateStationName ? window.HueNghiaStations.abbreviateStationName(v || '') : (v || ''));
         const manifestInfo = manifest
-          ? `<div style="font-size:13px; color:#000000; font-weight:600; margin-top:3px;">${typeof window.HueNghiaStations?.abbreviateRoute === 'function' ? window.HueNghiaStations.abbreviateRoute(`${manifest.from || ''} -> ${manifest.to || ''}`) : manifest.name}</div>`
-          : `<div style="font-size:13px; color:#000000; margin-top:3px;">Chưa gán phơi</div>`;
+          ? `<div style="font-size:13px; color:#000000; font-weight:600; margin-top:4px;">Phơi: (${manifest.plate || ''}) ${abbrSt(manifest.from)} - ${abbrSt(manifest.to)}</div>`
+          : `<div style="font-size:13px; color:#000000; margin-top:4px;">Phơi: chưa gán</div>`;
 
         const fromSt = row.stationFrom || (manifest ? manifest.from : 'Sài Gòn');
         const toSt = row.stationTo || (manifest ? manifest.to : 'AG');
@@ -1022,7 +1023,6 @@ function renderTable() {
                 <div class="rd-item-body">
                   <strong class="cargo-name">${(row.name || '').replace(/🧳/g, '').trim()}</strong>
                   ${isMoneyCargo(row) ? `<div style="font-size:12px; color:#000000; margin-top:2px;">Số tiền: <strong style="color:#000000;">${getCargoMoneyText(row)}</strong></div>` : ''}
-                  ${manifestInfo}
                   ${dimBadge}
                   ${row.delayReason ? `<div style="margin-top:3px;"><span style="display:inline-block; font-size:13px; color:#be123c; font-weight:600; background:#fff1f2; border:1px solid #fecdd3; padding:2px 7px; border-radius:4px;" title="${row.delayReason}">Lý do hoãn: ${row.delayReason}</span></div>` : ''}
                 </div>
@@ -1033,6 +1033,7 @@ function renderTable() {
             </td>
             <td>
               <div class="rd-route"><strong>${fromSt}</strong><span class="rd-route-arrow">➔</span><strong>${toSt}</strong></div>
+              ${manifestInfo}
             </td>
             <td>
               <div class="rd-people">
@@ -1047,7 +1048,7 @@ function renderTable() {
             </td>
             <td>
               <div class="rd-fee">${Number(row.fee || 0).toLocaleString('vi-VN')}đ</div>
-              <div class="rd-fee-sub">COD: ${Number(row.codAmount || 0).toLocaleString('vi-VN')}đ</div>
+              ${Number(row.codAmount || 0) > 0 ? `<div class="rd-fee-sub">COD: ${Number(row.codAmount).toLocaleString('vi-VN')}đ</div>` : ''}
               <div class="rd-fee-sub">${row.paymentStatus === 'free' ? 'Không thu phí' : (row.paymentStatus === 'paid' ? `Tiền rồi (${row.paidMethod === 'transfer' ? (row.transferCode || 'CK') : 'Tiền mặt'})` : '<span style="color:#C20D08;">Chưa tiền</span>')}</div>
               ${row.baga && row.baga.code && !row.code.includes(row.baga.code) ? `<div class="mini-tag-row" style="margin-top:3px;"><span class="mini-tag" style="font-size:12px;">Baga: ${row.baga.code}</span></div>` : ''}
             </td>
