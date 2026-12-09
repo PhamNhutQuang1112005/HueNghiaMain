@@ -3319,11 +3319,14 @@ function printReceiptNow() {
     document.body.appendChild(container);
   }
   container.innerHTML = `
-    <div style="max-width:580px; margin:0 auto; padding:20px; background:white; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#0f172a;">
+    <div style="box-sizing:border-box; max-width:440px; margin:0 auto; padding:24px 28px; border:1px solid #cbd5e1; border-radius:8px; background:white; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#0f172a;">
       ${receiptContent}
     </div>
   `;
 
+  // Ẩn toàn bộ giao diện khi in để không sinh thêm trang trống.
+  document.body.classList.add('printing-receipt');
+  window.addEventListener('afterprint', () => document.body.classList.remove('printing-receipt'), { once: true });
   window.print();
 }
 window.printReceiptNow = printReceiptNow;

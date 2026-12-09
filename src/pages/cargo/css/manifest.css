@@ -571,3 +571,8 @@ table {
 .rd-page:has(#receiveTableBody) :is(button, a, input, select, [tabindex]):focus-visible { outline: 2px solid var(--rc-red); outline-offset: 2px; }
 @media (max-width: 1700px) { .rd-page:has(#receiveTableBody) .table-scroll { overflow-x: hidden; } }
 @media (prefers-reduced-motion: reduce) { .rd-page:has(#receiveTableBody) * { transition: none !important; } }
+
+/* Biên lai nhận hàng: cùng font/màu chữ với trang Hàng hóa (cargo.css) */
+#deliveryReceiptModal, #deliveryReceiptModal * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important; color: #000000 !important; }
+#deliveryReceiptModal code { font-family: 'Roboto Mono', monospace !important; }
+#deliveryReceiptModal .receipt-brand-title { color: #C20D08 !important; }
