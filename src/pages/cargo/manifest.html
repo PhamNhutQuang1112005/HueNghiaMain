@@ -9,8 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css?v=100" />
   <link rel="stylesheet" href="css/manifest.css?v=110" />
-  <link rel="stylesheet" href="css/redesign.css?v=343" />
-  <link rel="stylesheet" href="css/responsive.css?v=118" />
+  <link rel="stylesheet" href="css/redesign.css?v=344" />
+  <link rel="stylesheet" href="css/responsive.css?v=119" />
 <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
 <body class="rd-page">
@@ -331,8 +331,7 @@
                 <tr>
                   <th style="width: 45px; text-align: center;">STT</th>
                   <th>Biển số xe & Phơi</th>
-                  <th style="min-width: 110px; white-space: nowrap;">Tài xế lái xe</th>
-                  <th>Xe & Phụ xe</th>
+                  <th>Tài xế / Phụ xe</th>
                   <th>Nhân viên & Thời gian</th>
                   <th style="width: 120px; text-align: center;">Số đơn hàng</th>
                   <th style="width: 145px; text-align: center;">Trạng thái phơi</th>
@@ -2069,11 +2068,9 @@
               <strong style="font-size:15px; color:#000000;">(${row.plate}) ${shortStationName(row.from)} - ${shortStationName(row.to)}</strong>
             </td>
             <td>
-              <strong>${driverInfo.name}</strong><br>
-              ${driverInfo.phone ? `<small style="color:var(--text-muted);">SĐT: ${driverInfo.phone}</small>` : ''}
-            </td>
-            <td>
-              ${row.helper ? `<small style="color:var(--text-muted);">Phụ xe: ${row.helper}</small>` : ''}
+              <strong>${driverInfo.name}</strong>
+              ${driverInfo.phone ? `<br><small style="color:var(--text-muted);">SĐT: ${driverInfo.phone}</small>` : ''}
+              ${row.helper ? `<br><small style="color:var(--text-muted);">Phụ xe: ${row.helper}</small>` : ''}
             </td>
             <td>
               <span>${row.time}</span><br>
@@ -2128,9 +2125,9 @@
                 <span class="pg-count">${list.length} phơi</span>
                 ${plateSummaryHtml(list, allCargos)}
               </td>
-              <td>${di.name || '—'}</td>
               <td>
-                <span class="vehicle-pill" style="font-size:12px; padding:2px 8px; font-weight:700;">${di.vehicle || '—'}</span>
+                ${di.name || '—'}
+                <br><span class="vehicle-pill" style="font-size:12px; padding:2px 8px; font-weight:700;">${di.vehicle || '—'}</span>
                 ${rep.helper ? `<br><small style="color:var(--text-muted);">Phụ: ${rep.helper}</small>` : ''}
               </td>
               <td></td>
@@ -2144,7 +2141,7 @@
             })()}
           </tr>` + list.map((r, i) => rowHtml(r, i, key, open)).join('');
         }).join('')
-        : '<tr><td colspan="9" style="text-align:center;padding:24px;color:#000000;">Không có dữ liệu phù hợp.</td></tr>';
+        : '<tr><td colspan="8" style="text-align:center;padding:24px;color:#000000;">Không có dữ liệu phù hợp.</td></tr>';
       syncRowSelection('manifestTableBody');
     }
 
