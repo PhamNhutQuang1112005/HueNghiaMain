@@ -358,7 +358,7 @@
     if (filtered.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" style="text-align: center; padding: 36px 12px; color: #64748b;">
+          <td colspan="7" style="text-align: center; padding: 36px 12px; color: #000000;">
             <svg style="width: 40px; height: 40px; margin-bottom: 8px; color: #cbd5e1;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
             </svg>
@@ -381,12 +381,12 @@
           <td style="text-align: center; vertical-align: middle;">
             <div style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
               <input type="checkbox" class="shift-checkbox" />
-              <span style="font-weight:700; color:#64748b;">${idx + 1}</span>
+              <span style="font-weight:700; color:#000000;">${idx + 1}</span>
             </div>
           </td>
           <td style="vertical-align: middle;">
             <div class="staff-cell">
-              <strong style="font-size:13.5px; color:#0f172a;">${shift.staffName}</strong>
+              <strong style="font-size:13.5px; color:#000000;">${shift.staffName}</strong>
               <div style="margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="code-badge" style="font-size:11px; padding:2px 6px;">Mã ca: ${shift.id}</span>
                 <span class="station-chip" style="font-size:11px; padding:2px 6px;">${shift.station}</span>
@@ -395,13 +395,13 @@
           </td>
           <td style="vertical-align: middle;">
             <div class="time-block">
-              <span style="font-size:13px; font-weight:700; color:#1e293b;">${startStr[1] || ''} ➔ ${endStr[1] || 'Đang mở'}</span>
-              <small style="color:#64748b; margin-top:3px; display:block; font-size:11.5px;">${startStr[0] || ''} • NV: ${shift.staffCode || shift.staffId}</small>
+              <span style="font-size:13px; font-weight:700; color:#000000;">${startStr[1] || ''} ➔ ${endStr[1] || 'Đang mở'}</span>
+              <small style="color:#000000; margin-top:3px; display:block; font-size:11.5px;">${startStr[0] || ''} • NV: ${shift.staffCode || shift.staffId}</small>
             </div>
           </td>
           <td style="vertical-align: middle;">
             <div class="amount-block" style="display:flex; flex-direction:column; gap:3px;">
-              <strong style="font-size:14px; color:#0f172a; font-weight:800;">${formatCurrency(stats.totalCollected)}</strong>
+              <strong style="font-size:14px; color:#000000; font-weight:800;">${formatCurrency(stats.totalCollected)}</strong>
               <div style="display:flex; gap:6px; align-items:center; font-size:11px; font-weight:700; flex-wrap:wrap;">
                 <span style="color:#16a34a; background:#f0fdf4; padding:1.5px 6px; border-radius:4px; border:1px solid #dcfce7; white-space:nowrap;">TR (Đã thu): ${formatCurrency(stats.totalCollected)} (${stats.paidItems.length})</span>
                 <span style="color:#b45309; background:#fffbeb; padding:1.5px 6px; border-radius:4px; border:1px solid #fde68a; white-space:nowrap;">CT (Chưa thu): ${formatCurrency(stats.unpaidAmount)} (${stats.unpaidItems.length})</span>
@@ -440,7 +440,7 @@
       summaryTbody.innerHTML = `
         <tr>
           <td style="text-align: center; font-weight: 600;">1</td>
-          <td style="font-weight: 700; color: #334155; text-align: center;">${shift.staffCode || shift.staffId}</td>
+          <td style="font-weight: 700; color: #000000; text-align: center;">${shift.staffCode || shift.staffId}</td>
           <td style="text-align: center; font-weight: 600;">${stats.unpaidItems.length} (món)</td>
           <td style="text-align: right; font-weight: 700; color: #b45309;">${formatCurrency(stats.unpaidAmount)}</td>
           <td style="text-align: center; font-weight: 600;">${stats.paidItems.length} (món)</td>
@@ -460,7 +460,7 @@
     const cargoTbody = document.getElementById('dlvModalCargoTbody');
     if (cargoTbody) {
       if (stats.items.length === 0) {
-        cargoTbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding: 20px; color:#94a3b8;">Chưa có đơn hàng nào phân công/giao trong ca này.</td></tr>`;
+        cargoTbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding: 20px; color:#000000;">Chưa có đơn hàng nào phân công/giao trong ca này.</td></tr>`;
       } else {
         cargoTbody.innerHTML = stats.items
           .map((item, idx) => {
@@ -486,25 +486,25 @@
 
             return `
           <tr>
-            <td style="text-align: center; font-weight: 600; color: #64748b; font-size: 11.5px;">${idx + 1}</td>
-            <td style="text-align: center;"><strong style="color:#0f172a; font-family:'Roboto Mono', monospace; font-size:12px;">${item.code || ''}</strong></td>
-            <td style="max-width: 240px; font-size: 11.5px; line-height:1.3; color:#1e293b;">${(item.name || '').replace(/🧳/g, '').trim()}</td>
+            <td style="text-align: center; font-weight: 600; color: #000000; font-size: 11.5px;">${idx + 1}</td>
+            <td style="text-align: center;"><strong style="color:#000000; font-family:'Roboto Mono', monospace; font-size:12px;">${item.code || ''}</strong></td>
+            <td style="max-width: 240px; font-size: 11.5px; line-height:1.3; color:#000000;">${(item.name || '').replace(/🧳/g, '').trim()}</td>
             <td>
-              <div style="font-weight:600; color:#0f172a; font-size:11.5px;">${item.sender || '—'}</div>
-              <div style="font-size:10.5px; color:#64748b;">${item.senderPhone || ''}</div>
+              <div style="font-weight:600; color:#000000; font-size:11.5px;">${item.sender || '—'}</div>
+              <div style="font-size:10.5px; color:#000000;">${item.senderPhone || ''}</div>
             </td>
             <td style="text-align: center;"><span class="branch-pill-from">${item.stationFrom || '—'}</span></td>
             <td style="text-align: center;"><span class="branch-pill-to">${item.stationTo || '—'}</span></td>
             <td>
-              <div style="font-weight:600; color:#0f172a; font-size:11.5px;">${item.receiver || '—'}</div>
-              <div style="font-size:10.5px; color:#64748b;">${item.receiverPhone || ''}</div>
+              <div style="font-weight:600; color:#000000; font-size:11.5px;">${item.receiver || '—'}</div>
+              <div style="font-size:10.5px; color:#000000;">${item.receiverPhone || ''}</div>
             </td>
-            <td style="text-align: center; font-weight: 600; font-size:11.5px; color:#475569;">${item.deliveryStaffCode || item.staffCode || shift.staffCode || ''}</td>
-            <td style="text-align: center; font-weight: 600; font-size:11.5px; color:#475569;">${item.deliveredByCode || item.deliveryStaffCode || shift.staffCode || ''}</td>
+            <td style="text-align: center; font-weight: 600; font-size:11.5px; color:#000000;">${item.deliveryStaffCode || item.staffCode || shift.staffCode || ''}</td>
+            <td style="text-align: center; font-weight: 600; font-size:11.5px; color:#000000;">${item.deliveredByCode || item.deliveryStaffCode || shift.staffCode || ''}</td>
             <td style="text-align: right;">${feeDisplayHtml}</td>
-            <td style="text-align: right; font-weight: 600; font-size:11.5px; color:#334155;">${item.codAmount ? formatCurrency(item.codAmount) : '—'}</td>
+            <td style="text-align: right; font-weight: 600; font-size:11.5px; color:#000000;">${item.codAmount ? formatCurrency(item.codAmount) : '—'}</td>
             <td style="text-align: center;">${badgeHtml}</td>
-            <td style="text-align: center;"><span style="font-size: 11px; color: #64748b; white-space: nowrap;">${formattedDate}</span></td>
+            <td style="text-align: center;"><span style="font-size: 11px; color: #000000; white-space: nowrap;">${formattedDate}</span></td>
           </tr>
         `;
           })

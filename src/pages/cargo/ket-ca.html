@@ -7,14 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/shell.css" />
-  <link rel="stylesheet" href="css/cargo.css" />
-  <link rel="stylesheet" href="css/redesign.css?v=41" />
-  <link rel="stylesheet" href="css/responsive.css?v=17" />
+  <link rel="stylesheet" href="css/shell.css?v=100" />
+  <link rel="stylesheet" href="css/cargo.css?v=200" />
+  <link rel="stylesheet" href="css/redesign.css?v=142" />
+  <link rel="stylesheet" href="css/responsive.css?v=117" />
   <style>
     /* Kết ca — bảng màu trung tính (slate) + 1 màu nhấn duy nhất (--primary) cho nút chính / focus.
        Trạng thái chỉ dùng chữ + viền, không tô nền màu. */
-    :root { --k-border:#e2e8f0; --k-text:#0f172a; --k-muted:#64748b; --k-soft:#f8fafc; }
+    :root { --k-border:#e2e8f0; --k-text:#000000; --k-muted:#000000; --k-soft:#f8fafc; }
     .app-main-content { flex:1 1 0; min-width:0; width:auto; max-width:1480px; margin:0 auto; box-sizing:border-box; font-variant-numeric:tabular-nums; }
     /* Mỗi phần (nhận hàng / giao hàng) là 1 khối riêng: tiêu đề → bộ lọc → thống kê → bảng */
     .ket-ca-panel { display:block; margin-bottom:20px; background:#fff; border:1px solid var(--k-border); border-radius:14px; padding:16px 18px 18px; }
@@ -45,8 +45,8 @@
     /* Bảng */
     .table-container-card { background:#fff; border:1px solid var(--k-border); border-radius:10px; overflow:hidden; }
     .table-header-bar { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; border-bottom:1px solid var(--k-border); }
-    .table-header-title { display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:#334155; letter-spacing:.3px; }
-    .count-chip { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:20px; padding:0 6px; background:#f1f5f9; color:#475569; font-size:11.5px; font-weight:700; border-radius:10px; }
+    .table-header-title { display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:#000000; letter-spacing:.3px; }
+    .count-chip { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:20px; padding:0 6px; background:#f1f5f9; color:#000000; font-size:11.5px; font-weight:700; border-radius:10px; }
     .table-header-bar button { background:#fff !important; color:var(--k-muted) !important; border:1px solid var(--k-border) !important; font-weight:600 !important; }
     .table-header-bar button:hover { color:#b91c1c !important; border-color:#fecaca !important; }
     .cargo-table { width:100%; border-collapse:collapse; }
@@ -55,13 +55,13 @@
     .cargo-table td.text-center, .cargo-table th.text-center { text-align:center; }
     .cargo-table tbody tr:hover { background:var(--k-soft); }
     .cargo-table tbody tr:last-child td { border-bottom:none; }
-    .code-badge, .station-chip { background:#f1f5f9; color:#475569; border-radius:4px; font-weight:600; }
-    .amount-block span { background:#f1f5f9 !important; color:#475569 !important; border-color:var(--k-border) !important; font-weight:600 !important; }
+    .code-badge, .station-chip { background:#f1f5f9; color:#000000; border-radius:4px; font-weight:600; }
+    .amount-block span { background:#f1f5f9 !important; color:#000000 !important; border-color:var(--k-border) !important; font-weight:600 !important; }
     .note-truncate { max-width:160px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:12.5px; color:var(--k-muted); }
     .time-block { display:flex; flex-direction:column; line-height:1.3; }
     .action-icons-row { display:flex; align-items:center; justify-content:center; gap:2px; }
     .status-select-box { height:28px; padding:0 6px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; background:#fff; border:1px solid #cbd5e1; }
-    .status-select-box.handed { color:#475569; }
+    .status-select-box.handed { color:#000000; }
     .status-select-box.unhanded { color:#b45309; border-color:#fcd34d; }
 
     /* Popup */
@@ -69,7 +69,7 @@
     .modal-backdrop-custom.open, .modal-backdrop-custom.show { display:flex; }
     .report-toast { position:fixed; bottom:24px; right:24px; background:#0f172a; color:#fff; padding:12px 20px; border-radius:10px; font-size:13.5px; font-weight:600; box-shadow:0 10px 25px rgba(0,0,0,.2); display:flex; align-items:center; gap:10px; z-index:2000; opacity:0; transform:translateY(10px); transition:opacity .25s ease, transform .25s ease; pointer-events:none; }
     .report-toast.show { opacity:1; transform:translateY(0); }
-    .branch-pill-from, .branch-pill-to { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px; white-space:nowrap; }
+    .branch-pill-from, .branch-pill-to { background:#f1f5f9; color:#000000; border:1px solid #cbd5e1; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px; white-space:nowrap; }
     .staff-cell { display:flex; flex-direction:column; }
     .modal-card-custom { background:#fff; border-radius:12px; width:min(1400px,96vw); max-height:92vh; overflow-y:auto; box-shadow:0 20px 50px rgba(15,23,42,.2); }
     .modal-header-custom { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--k-border); position:sticky; top:0; background:#fff; z-index:1; }
@@ -77,7 +77,7 @@
     .modal-title-text { font-size:15px; font-weight:800; color:var(--k-text); }
     .modal-status-tag { display:inline-flex; align-items:center; padding:2px 10px; border-radius:20px; font-size:11.5px; font-weight:600; }
     .tag-warning { background:#fff; color:#b45309; border:1px solid #fcd34d; }
-    .tag-success { background:#f1f5f9; color:#475569; border:1px solid var(--k-border); }
+    .tag-success { background:#f1f5f9; color:#000000; border:1px solid var(--k-border); }
     .modal-body-custom { padding:20px; }
     @media (max-width:560px){ .modal-body-custom { padding:14px; } .summary-form-card { padding:12px; } }
     .summary-form-card { background:var(--k-soft); border:1px solid var(--k-border); border-radius:10px; padding:16px 18px; margin-bottom:20px; }
@@ -91,7 +91,7 @@
     .section-box-sub { font-size:12.5px; color:var(--k-muted); margin-bottom:10px; }
     .modal-table { width:100%; border-collapse:collapse; font-size:12.5px; }
     .modal-table th, .modal-table td { padding:7px 10px; border:1px solid var(--k-border); }
-    .modal-table th { background:var(--k-soft); font-weight:700; color:#475569; font-size:11.5px; }
+    .modal-table th { background:var(--k-soft); font-weight:700; color:#000000; font-size:11.5px; }
     /* Danh sách ca: bỏ khung lồng khung — bảng nằm thẳng trong khối, ngăn bằng 1 đường kẻ */
     .ket-ca-panel .report-filter-card { padding:12px 14px; border-radius:12px; }
     .ket-ca-panel .table-container-card { border:0; border-radius:0; margin-top:4px; }
@@ -365,7 +365,7 @@
           <div class="report-filter-card">
             <div class="filter-grid">
               <div class="filter-item"><label for="filterStation">Trạm thu ngân</label><select id="filterStation" class="filter-control"><option value="all" selected>Tất cả</option><option value="Sai Gon">Sài Gòn</option><option value="An Giang">An Giang</option><option value="Chau Doc">Châu Đốc</option><option value="Long Xuyen">Long Xuyên</option><option value="Binh Duong">Bình Dương</option></select></div>
-              <div class="filter-item"><label for="filterDate">Ngày báo cáo</label><div style="display:flex;gap:6px;"><input type="date" id="filterDate" class="filter-control" style="flex:1;min-width:0;" /><button type="button" onclick="document.getElementById('filterDate').value=''" style="height:36px;padding:0 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;color:#64748b;cursor:pointer;" aria-label="Xóa ngày"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
+              <div class="filter-item"><label for="filterDate">Ngày báo cáo</label><div style="display:flex;gap:6px;"><input type="date" id="filterDate" class="filter-control" style="flex:1;min-width:0;" /><button type="button" onclick="document.getElementById('filterDate').value=''" style="height:36px;padding:0 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;color:#000000;cursor:pointer;" aria-label="Xóa ngày"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
               <div class="filter-item"><label for="filterStatus">Trạng thái</label><select id="filterStatus" class="filter-control"><option value="all">Tất cả</option><option value="handed">Đã giao ca</option><option value="unhanded">Chưa giao ca</option><option value="checked">Đã kiểm tra</option></select></div>
               <div class="filter-item"><button type="button" class="primary-btn" id="btnApplyFilter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Lọc</span></button></div>
             </div>
@@ -374,7 +374,7 @@
             <div class="stat-card"><div class="stat-icon-wrapper stat-icon-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="stat-info"><div class="stat-label">Tổng Tiền Thu Ca</div><div class="stat-val" id="statTotalCollected" style="color:var(--primary);">0 VNĐ</div></div></div>
             <div class="stat-card"><div class="stat-icon-wrapper stat-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></div><div class="stat-info"><div class="stat-label">Tổng Ca Thu Ngân</div><div class="stat-val" id="statTotalShifts">81 ca</div></div></div>
             <div class="stat-card"><div class="stat-icon-wrapper stat-icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stat-info"><div class="stat-label">Đã Giao Ca</div><div class="stat-val" id="statTotalHandover" style="color:#16a34a;">0 / 0 ca</div></div></div>
-            <div class="stat-card"><div class="stat-icon-wrapper stat-icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-info"><div class="stat-label">Tiền Thừa / Thiếu</div><div class="stat-val" style="color:#64748b;">0 VNĐ</div></div></div>
+            <div class="stat-card"><div class="stat-icon-wrapper stat-icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-info"><div class="stat-label">Tiền Thừa / Thiếu</div><div class="stat-val" style="color:#000000;">0 VNĐ</div></div></div>
           </div>
           <div class="table-container-card">
             <div class="table-header-bar">
@@ -396,7 +396,7 @@
           <div class="report-filter-card">
             <div class="filter-grid">
               <div class="filter-item"><label for="dlvFilterStation">Trạm giao hàng</label><select id="dlvFilterStation" class="filter-control"><option value="all" selected>Tất cả</option><option value="Sai Gon">Sài Gòn</option><option value="An Giang">An Giang</option><option value="Chau Doc">Châu Đốc</option><option value="Long Xuyen">Long Xuyên</option><option value="Binh Duong">Bình Dương</option></select></div>
-              <div class="filter-item"><label for="dlvFilterDate">Ngày báo cáo</label><div style="display:flex;gap:6px;"><input type="date" id="dlvFilterDate" class="filter-control" style="flex:1;min-width:0;" /><button type="button" onclick="document.getElementById('dlvFilterDate').value=''" style="height:36px;padding:0 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;color:#64748b;cursor:pointer;" aria-label="Xóa ngày"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
+              <div class="filter-item"><label for="dlvFilterDate">Ngày báo cáo</label><div style="display:flex;gap:6px;"><input type="date" id="dlvFilterDate" class="filter-control" style="flex:1;min-width:0;" /><button type="button" onclick="document.getElementById('dlvFilterDate').value=''" style="height:36px;padding:0 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;color:#000000;cursor:pointer;" aria-label="Xóa ngày"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
               <div class="filter-item"><label for="dlvFilterStatus">Trạng thái</label><select id="dlvFilterStatus" class="filter-control"><option value="all">Tất cả</option><option value="handed">Đã giao ca</option><option value="unhanded">Chưa giao ca</option><option value="checked">Đã kiểm tra</option></select></div>
               <div class="filter-item"><button type="button" class="primary-btn" id="dlvBtnApplyFilter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Lọc</span></button></div>
             </div>
@@ -405,7 +405,7 @@
             <div class="stat-card"><div class="stat-icon-wrapper stat-icon-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="stat-info"><div class="stat-label">Tổng Tiền Thu Ca Giao</div><div class="stat-val" id="dlvStatTotalCollected" style="color:var(--primary);">0 VNĐ</div></div></div>
             <div class="stat-card"><div class="stat-icon-wrapper stat-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></div><div class="stat-info"><div class="stat-label">Tổng Ca Giao Hàng</div><div class="stat-val" id="dlvStatTotalShifts">0 ca</div></div></div>
             <div class="stat-card"><div class="stat-icon-wrapper stat-icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stat-info"><div class="stat-label">Đã Giao Ca</div><div class="stat-val" id="dlvStatTotalHandover" style="color:#16a34a;">0 / 0 ca</div></div></div>
-            <div class="stat-card"><div class="stat-icon-wrapper stat-icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-info"><div class="stat-label">Tiền Thừa / Thiếu</div><div class="stat-val" style="color:#64748b;">0 VNĐ</div></div></div>
+            <div class="stat-card"><div class="stat-icon-wrapper stat-icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-info"><div class="stat-label">Tiền Thừa / Thiếu</div><div class="stat-val" style="color:#000000;">0 VNĐ</div></div></div>
           </div>
           <div class="table-container-card">
             <div class="table-header-bar">
@@ -439,7 +439,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <span>In Chi Tiết Báo Cáo</span>
           </button>
-          <button type="button" onclick="window.closeDetailReportModal()" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">
+          <button type="button" onclick="window.closeDetailReportModal()" style="background:#f1f5f9; color:#000000; border:1px solid #cbd5e1; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">
             ✕ Đóng
           </button>
         </div>
@@ -449,72 +449,72 @@
       <div class="modal-body-custom">
         <!-- 1. Interactive Handover Form Grid (Matching User Screenshot) -->
         <div class="summary-form-card">
-          <div style="font-weight:800; font-size:15px; color:#0f172a; margin-bottom:16px; text-transform:uppercase; display:flex; align-items:center; justify-content:space-between;">
+          <div style="font-weight:800; font-size:15px; color:#000000; margin-bottom:16px; text-transform:uppercase; display:flex; align-items:center; justify-content:space-between;">
             <span>THÔNG TIN GIAO CA & NỘP TIỀN</span>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Nhân Viên</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Nhân Viên</label>
               <input type="text" id="modalStaffName" class="form-control-input" readonly disabled style="font-weight:700; background:#f1f5f9;" />
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Từ</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Từ</label>
               <input type="text" id="modalTimeFrom" class="form-control-input" readonly disabled style="font-weight:600; background:#f1f5f9;" />
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Đến</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Đến</label>
               <input type="text" id="modalTimeTo" class="form-control-input" readonly disabled style="font-weight:600; background:#f1f5f9;" placeholder="Đang mở ca..." />
             </div>
 
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Tổng Thu (Tiền mặt + CK)</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Tổng Thu (Tiền mặt + CK)</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" id="modalTotalCollected" class="form-control-input format-currency-input" readonly disabled style="font-weight:800; color:var(--primary); padding-right:50px; background:#f1f5f9;" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Tiền Mặt (Cần Nộp)</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Tiền Mặt (Cần Nộp)</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" id="modalCashAmount" class="form-control-input format-currency-input" readonly disabled style="font-weight:800; color:#16a34a; padding-right:50px; background:#f1f5f9;" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Tiền CK (Đối Soát Kế Toán)</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Tiền CK (Đối Soát Kế Toán)</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" id="modalTransferAmount" class="form-control-input format-currency-input" readonly disabled style="font-weight:800; color:#2563eb; padding-right:50px; background:#f1f5f9;" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
 
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Chưa Thu (Chưa Tiền)</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Chưa Thu (Chưa Tiền)</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" id="modalUnpaidAmount" class="form-control-input format-currency-input" readonly disabled style="font-weight:700; color:#b45309; padding-right:50px; background:#f1f5f9;" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Số Tiền Nộp (Đếm Thực Tế)</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Số Tiền Nộp (Đếm Thực Tế)</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" inputmode="numeric" id="modalSubmittedAmount" class="form-control-input format-currency-input" placeholder="0" style="font-weight:700; padding-right:50px;" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Thừa Thiếu (So Với Tiền Mặt)</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Thừa Thiếu (So Với Tiền Mặt)</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" id="modalDiffAmount" class="form-control-input format-currency-input" readonly disabled style="font-weight:700; padding-right:50px; background:#f1f5f9;" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns: 1fr; gap:16px; margin-bottom:16px;">
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Ghi Chú</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Ghi Chú</label>
               <textarea id="modalNoteText" class="form-control-textarea" rows="2" placeholder="Nhập ghi chú ca thu ngân..."></textarea>
             </div>
           </div>
@@ -604,7 +604,7 @@
             XÁC NHẬN XÓA CA THU NGÂN
           </span>
         </div>
-        <button type="button" onclick="window.closeDeleteModal()" style="background:transparent; color:#64748b; border:none; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
+        <button type="button" onclick="window.closeDeleteModal()" style="background:transparent; color:#000000; border:none; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
       </div>
 
       <div class="modal-body-custom" style="padding:22px; text-align:center;">
@@ -612,13 +612,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" style="width:28px;height:28px;"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
         </div>
 
-        <h3 style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:8px;">Bạn có chắc chắn muốn xóa?</h3>
-        <p style="font-size:13.5px; color:#475569; margin-bottom:20px; line-height:1.5;">
-          Ca thu ngân của <strong id="deleteStaffName" style="color:#0f172a;">...</strong> (Mã ca: <span id="deleteShiftIdCode" style="color:#dc2626; font-weight:700;">...</span>) sẽ bị xóa hoàn toàn khỏi danh sách.
+        <h3 style="font-size:16px; font-weight:700; color:#000000; margin-bottom:8px;">Bạn có chắc chắn muốn xóa?</h3>
+        <p style="font-size:13.5px; color:#000000; margin-bottom:20px; line-height:1.5;">
+          Ca thu ngân của <strong id="deleteStaffName" style="color:#000000;">...</strong> (Mã ca: <span id="deleteShiftIdCode" style="color:#dc2626; font-weight:700;">...</span>) sẽ bị xóa hoàn toàn khỏi danh sách.
         </p>
 
         <div style="display:flex; gap:12px; justify-content:center;">
-          <button type="button" onclick="window.closeDeleteModal()" style="flex:1; height:40px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; cursor:pointer;">
+          <button type="button" onclick="window.closeDeleteModal()" style="flex:1; height:40px; background:#f1f5f9; color:#000000; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; cursor:pointer;">
             Hủy Bỏ
           </button>
           <button type="button" id="btnConfirmDeleteShift" onclick="window.confirmExecuteDeleteShift()" style="flex:1; height:40px; background:#dc2626; color:#ffffff; border:none; border-radius:8px; font-weight:700; cursor:pointer; box-shadow:0 3px 10px rgba(220, 38, 38, 0.25);">
@@ -644,7 +644,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <span>In Chi Tiết Báo Cáo</span>
           </button>
-          <button type="button" onclick="window.dlv_closeDetailReportModal()" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">
+          <button type="button" onclick="window.dlv_closeDetailReportModal()" style="background:#f1f5f9; color:#000000; border:1px solid #cbd5e1; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">
             ✕ Đóng
           </button>
         </div>
@@ -654,50 +654,50 @@
       <div class="modal-body-custom">
         <!-- 1. Interactive Handover Form Grid -->
         <div class="summary-form-card">
-          <div style="font-weight:800; font-size:15px; color:#0f172a; margin-bottom:16px; text-transform:uppercase; display:flex; align-items:center; justify-content:space-between;">
+          <div style="font-weight:800; font-size:15px; color:#000000; margin-bottom:16px; text-transform:uppercase; display:flex; align-items:center; justify-content:space-between;">
             <span>THÔNG TIN GIAO CA & NỘP TIỀN GIAO HÀNG</span>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Nhân Viên Giao Hàng</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Nhân Viên Giao Hàng</label>
               <input type="text" id="dlvModalStaffName" class="form-control-input" style="font-weight:700;" placeholder="Nhập tên nhân viên..." />
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Từ</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Từ</label>
               <input type="text" id="dlvModalTimeFrom" class="form-control-input" style="font-weight:600;" placeholder="Thời gian bắt đầu..." />
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Đến</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Đến</label>
               <input type="text" id="dlvModalTimeTo" class="form-control-input" style="font-weight:600;" placeholder="Thời gian kết thúc..." />
             </div>
 
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Tổng Thu</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Tổng Thu</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" inputmode="numeric" id="dlvModalTotalCollected" class="form-control-input format-currency-input" style="font-weight:800; color:var(--primary); padding-right:50px;" placeholder="0" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Số Tiền Nộp</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Số Tiền Nộp</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" inputmode="numeric" id="dlvModalSubmittedAmount" class="form-control-input format-currency-input" placeholder="0" style="font-weight:700; padding-right:50px;" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Thừa Thiếu</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Thừa Thiếu</label>
               <div style="position:relative; display:flex; align-items:center;">
                 <input type="text" inputmode="numeric" id="dlvModalDiffAmount" class="form-control-input format-currency-input" placeholder="Số tiền thừa thiếu..." style="font-weight:700; padding-right:50px;" />
-                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#64748b;">VNĐ</span>
+                <span style="position:absolute; right:12px; font-size:12px; font-weight:700; color:#000000;">VNĐ</span>
               </div>
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns: 1fr; gap:16px; margin-bottom:16px;">
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Ghi Chú</label>
+              <label style="display:block; font-size:12px; font-weight:700; color:#000000; margin-bottom:6px;">Ghi Chú</label>
               <textarea id="dlvModalNoteText" class="form-control-textarea" rows="2" placeholder="Nhập ghi chú ca giao hàng..."></textarea>
             </div>
           </div>
@@ -787,7 +787,7 @@
             XÁC NHẬN XÓA CA GIAO HÀNG
           </span>
         </div>
-        <button type="button" onclick="window.dlv_closeDeleteModal()" style="background:transparent; color:#64748b; border:none; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
+        <button type="button" onclick="window.dlv_closeDeleteModal()" style="background:transparent; color:#000000; border:none; font-size:16px; font-weight:700; cursor:pointer;">✕</button>
       </div>
 
       <div class="modal-body-custom" style="padding:22px; text-align:center;">
@@ -795,13 +795,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" style="width:28px;height:28px;"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
         </div>
 
-        <h3 style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:8px;">Bạn có chắc chắn muốn xóa?</h3>
-        <p style="font-size:13.5px; color:#475569; margin-bottom:20px; line-height:1.5;">
-          Ca giao hàng của <strong id="dlvDeleteStaffName" style="color:#0f172a;">...</strong> (Mã ca: <span id="dlvDeleteShiftIdCode" style="color:#dc2626; font-weight:700;">...</span>) sẽ bị xóa hoàn toàn khỏi danh sách.
+        <h3 style="font-size:16px; font-weight:700; color:#000000; margin-bottom:8px;">Bạn có chắc chắn muốn xóa?</h3>
+        <p style="font-size:13.5px; color:#000000; margin-bottom:20px; line-height:1.5;">
+          Ca giao hàng của <strong id="dlvDeleteStaffName" style="color:#000000;">...</strong> (Mã ca: <span id="dlvDeleteShiftIdCode" style="color:#dc2626; font-weight:700;">...</span>) sẽ bị xóa hoàn toàn khỏi danh sách.
         </p>
 
         <div style="display:flex; gap:12px; justify-content:center;">
-          <button type="button" onclick="window.dlv_closeDeleteModal()" style="flex:1; height:40px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; cursor:pointer;">
+          <button type="button" onclick="window.dlv_closeDeleteModal()" style="flex:1; height:40px; background:#f1f5f9; color:#000000; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; cursor:pointer;">
             Hủy Bỏ
           </button>
           <button type="button" id="dlvBtnConfirmDeleteShift" onclick="window.dlv_confirmExecuteDeleteShift()" style="flex:1; height:40px; background:#dc2626; color:#ffffff; border:none; border-radius:8px; font-weight:700; cursor:pointer; box-shadow:0 3px 10px rgba(220, 38, 38, 0.25);">
@@ -815,10 +815,10 @@
   <script src="../../shared/js/storage-keys.js"></script>
   <script src="../../auth/session.js"></script>
   <script src="../../shared/js/fleet-store.js"></script>
-  <script src="js/auth-bridge.js"></script>
+  <script src="js/auth-bridge.js?v=100"></script>
   <script src="js/responsive.js?v=4"></script>
-  <script src="js/ket-ca/receive-report.js"></script>
-  <script src="js/ket-ca/delivery-report.js"></script>
+  <script src="js/ket-ca/receive-report.js?v=2"></script>
+  <script src="js/ket-ca/delivery-report.js?v=2"></script>
   <script>
     document.querySelectorAll('.modal-backdrop-custom').forEach(function(el) {
       el.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });

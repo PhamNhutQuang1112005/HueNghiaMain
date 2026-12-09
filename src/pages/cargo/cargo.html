@@ -10,10 +10,10 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/shell.css" />
-  <link rel="stylesheet" href="css/cargo.css?v=8" />
-  <link rel="stylesheet" href="css/redesign.css?v=41" />
-  <link rel="stylesheet" href="css/responsive.css?v=18" />
+  <link rel="stylesheet" href="css/shell.css?v=100" />
+  <link rel="stylesheet" href="css/cargo.css?v=108" />
+  <link rel="stylesheet" href="css/redesign.css?v=142" />
+  <link rel="stylesheet" href="css/responsive.css?v=118" />
   <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
 
@@ -743,8 +743,8 @@
                   style="margin:0; display:inline-flex; align-items:center; cursor:pointer; user-select:none;">
                   <input type="checkbox" id="dimensionsCheckbox"
                     style="width:16px; height:16px; margin:0 8px 0 0; cursor:pointer; accent-color:var(--primary, #1d4ed8);" />
-                  <span class="toggle-title" style="font-size:13px; font-weight:700; color:#334155;">
-                    Nhập Kích thước & Trọng lượng <span style="font-size:11.5px; font-weight:500; color:#64748b;">(Tùy
+                  <span class="toggle-title" style="font-size:13px; font-weight:700; color:#000000;">
+                    Nhập Kích thước & Trọng lượng <span style="font-size:11.5px; font-weight:500; color:#000000;">(Tùy
                       chọn)</span>
                   </span>
                 </label>
@@ -754,28 +754,28 @@
                   <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap:10px;">
                     <div>
                       <span
-                        style="font-size:12px; font-weight:600; color:#475569; display:block; margin-bottom:4px;">Dài
+                        style="font-size:12px; font-weight:600; color:#000000; display:block; margin-bottom:4px;">Dài
                         (cm)</span>
                       <input type="number" step="any" min="0" name="cargoLength" id="cargoLength" placeholder="vd: 40"
                         style="width:100%; padding:6px 10px; font-size:13.5px; font-weight:600;" />
                     </div>
                     <div>
                       <span
-                        style="font-size:12px; font-weight:600; color:#475569; display:block; margin-bottom:4px;">Rộng
+                        style="font-size:12px; font-weight:600; color:#000000; display:block; margin-bottom:4px;">Rộng
                         (cm)</span>
                       <input type="number" step="any" min="0" name="cargoWidth" id="cargoWidth" placeholder="vd: 30"
                         style="width:100%; padding:6px 10px; font-size:13.5px; font-weight:600;" />
                     </div>
                     <div>
                       <span
-                        style="font-size:12px; font-weight:600; color:#475569; display:block; margin-bottom:4px;">Cao
+                        style="font-size:12px; font-weight:600; color:#000000; display:block; margin-bottom:4px;">Cao
                         (cm)</span>
                       <input type="number" step="any" min="0" name="cargoHeight" id="cargoHeight" placeholder="vd: 50"
                         style="width:100%; padding:6px 10px; font-size:13.5px; font-weight:600;" />
                     </div>
                     <div>
                       <span
-                        style="font-size:12px; font-weight:600; color:#475569; display:block; margin-bottom:4px;">Nặng
+                        style="font-size:12px; font-weight:600; color:#000000; display:block; margin-bottom:4px;">Nặng
                         (kg)</span>
                       <input type="number" step="any" min="0" name="cargoWeight" id="cargoWeight" placeholder="vd: 12.5"
                         style="width:100%; padding:6px 10px; font-size:13.5px; font-weight:600;" />
@@ -829,7 +829,7 @@
                       autocorrect="off" spellcheck="false" placeholder="vd: 5.000"
                       style="font-weight:700; width:100%; padding-right:60px; color:#1d4ed8;" />
                     <span
-                      style="position:absolute; right:12px; font-size:13px; font-weight:800; color:#64748b; pointer-events:none; white-space:nowrap;">.000đ</span>
+                      style="position:absolute; right:12px; font-size:13px; font-weight:800; color:#000000; pointer-events:none; white-space:nowrap;">.000đ</span>
                   </div>
                 </label>
 
@@ -839,7 +839,7 @@
                     <input name="fee" id="cargoFee" type="text" inputmode="numeric" autocomplete="off" value="150"
                       placeholder="150" style="font-weight:700; width:100%; padding-right:60px;" />
                     <span
-                      style="position:absolute; right:12px; font-size:13px; font-weight:800; color:#64748b; pointer-events:none; white-space:nowrap;">.000đ</span>
+                      style="position:absolute; right:12px; font-size:13px; font-weight:800; color:#000000; pointer-events:none; white-space:nowrap;">.000đ</span>
                   </div>
                 </label>
 
@@ -881,7 +881,7 @@
                   <input type="text" inputmode="numeric" autocomplete="off" name="codAmount" id="cargoCodAmount"
                     placeholder="500" style="font-weight:700; width:100%; padding-right:60px;" />
                   <span
-                    style="position:absolute; right:12px; font-size:13px; font-weight:800; color:#64748b; pointer-events:none; white-space:nowrap;">.000đ</span>
+                    style="position:absolute; right:12px; font-size:13px; font-weight:800; color:#000000; pointer-events:none; white-space:nowrap;">.000đ</span>
                 </div>
               </div>
             </div>
@@ -911,7 +911,7 @@
                     <div style="margin-top:10px; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                       <div>
                         <span class="field-label"
-                          style="font-size:12.5px; font-weight:700; color:#334155; display:block; margin-bottom:4px;">Hình
+                          style="font-size:12.5px; font-weight:700; color:#000000; display:block; margin-bottom:4px;">Hình
                           thức thanh toán</span>
                         <select id="pickupPaymentMethod" name="pickupPaymentMethod"
                           style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:600; background:white;">
@@ -922,19 +922,19 @@
                       </div>
                       <div id="pickupCashWrap" style="display:block;">
                         <span class="field-label"
-                          style="font-size:12.5px; font-weight:700; color:#334155; display:block; margin-bottom:4px;">Phí
+                          style="font-size:12.5px; font-weight:700; color:#000000; display:block; margin-bottom:4px;">Phí
                           nhận</span>
                         <div style="position:relative; width:100%; max-width:180px; display:flex; align-items:center;">
                           <input type="text" inputmode="numeric" autocomplete="off" id="pickupFee" name="pickupFee"
                             style="width:100%; padding:7px 58px 7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:600;"
                             placeholder="30" />
                           <span
-                            style="position:absolute; right:10px; font-size:12.5px; font-weight:800; color:#64748b; pointer-events:none; white-space:nowrap;">.000đ</span>
+                            style="position:absolute; right:10px; font-size:12.5px; font-weight:800; color:#000000; pointer-events:none; white-space:nowrap;">.000đ</span>
                         </div>
                       </div>
                       <div id="pickupTransferWrap" style="display:none;">
                         <span class="field-label"
-                          style="font-size:12.5px; font-weight:700; color:#334155; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                          style="font-size:12.5px; font-weight:700; color:#000000; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                           <span>Mã giao dịch CK</span>
                           <button type="button" id="pickupQrBtn"
                             style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:4px; padding:1px 6px; font-size:11px; font-weight:700; cursor:pointer;">Mã
@@ -967,7 +967,7 @@
                     <div style="margin-top:10px; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                       <div>
                         <span class="field-label"
-                          style="font-size:12.5px; font-weight:700; color:#334155; display:block; margin-bottom:4px;">Hình
+                          style="font-size:12.5px; font-weight:700; color:#000000; display:block; margin-bottom:4px;">Hình
                           thức thanh toán</span>
                         <select id="deliveryPaymentMethod" name="deliveryPaymentMethod"
                           style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:600; background:white;">
@@ -978,19 +978,19 @@
                       </div>
                       <div id="deliveryCashWrap" style="display:block;">
                         <span class="field-label"
-                          style="font-size:12.5px; font-weight:700; color:#334155; display:block; margin-bottom:4px;">Phí
+                          style="font-size:12.5px; font-weight:700; color:#000000; display:block; margin-bottom:4px;">Phí
                           giao</span>
                         <div style="position:relative; width:100%; max-width:180px; display:flex; align-items:center;">
                           <input type="text" inputmode="numeric" autocomplete="off" id="deliveryFee" name="deliveryFee"
                             style="width:100%; padding:7px 58px 7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-weight:600;"
                             placeholder="30" />
                           <span
-                            style="position:absolute; right:10px; font-size:12.5px; font-weight:800; color:#64748b; pointer-events:none; white-space:nowrap;">.000đ</span>
+                            style="position:absolute; right:10px; font-size:12.5px; font-weight:800; color:#000000; pointer-events:none; white-space:nowrap;">.000đ</span>
                         </div>
                       </div>
                       <div id="deliveryTransferWrap" style="display:none;">
                         <span class="field-label"
-                          style="font-size:12.5px; font-weight:700; color:#334155; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                          style="font-size:12.5px; font-weight:700; color:#000000; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                           <span>Mã giao dịch CK</span>
                           <button type="button" id="deliveryQrBtn"
                             style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:4px; padding:1px 6px; font-size:11px; font-weight:700; cursor:pointer;">Mã
@@ -1224,7 +1224,7 @@
             style="justify-content: space-between; align-items: center; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 14px;">
             <div>
               <p class="eyebrow" style="margin:0;">Thanh toán Chuyển khoản</p>
-              <h2 style="font-size:18px; margin:2px 0 0 0; color:#1e293b;">Mã QR Ngân hàng</h2>
+              <h2 style="font-size:18px; margin:2px 0 0 0; color:#000000;">Mã QR Ngân hàng</h2>
             </div>
             <button class="icon-btn" type="button" id="closeQrModalTopBtn">✕</button>
           </div>
@@ -1249,24 +1249,24 @@
               </svg>
             </div>
 
-            <div style="text-align:left; font-size:13px; line-height:1.6; color:#334155;">
+            <div style="text-align:left; font-size:13px; line-height:1.6; color:#000000;">
               <div
                 style="display:flex; justify-content:space-between; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:4px;">
-                <span style="color:#64748b;">Tên tài khoản:</span>
-                <strong style="color:#0f172a;">CTY VẬN TẢI HUỆ NGHĨA</strong>
+                <span style="color:#000000;">Tên tài khoản:</span>
+                <strong style="color:#000000;">CTY VẬN TẢI HUỆ NGHĨA</strong>
               </div>
               <div
                 style="display:flex; justify-content:space-between; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:4px;">
-                <span style="color:#64748b;">Số tài khoản:</span>
+                <span style="color:#000000;">Số tài khoản:</span>
                 <strong style="color:#1d4ed8; font-size:14.5px; font-family:monospace;">0908 888 999</strong>
               </div>
               <div
                 style="display:flex; justify-content:space-between; border-bottom:1px dashed #cbd5e1; padding-bottom:4px; margin-bottom:4px;">
-                <span style="color:#64748b;">Số tiền:</span>
+                <span style="color:#000000;">Số tiền:</span>
                 <strong style="color:#059669; font-size:15px;" id="qrAmountDisplay">150.000đ</strong>
               </div>
               <div style="display:flex; justify-content:space-between; padding-top:2px;">
-                <span style="color:#64748b;">Nội dung CK:</span>
+                <span style="color:#000000;">Nội dung CK:</span>
                 <strong style="color:#7c3aed; font-size:14px; font-family:monospace;"
                   id="qrCodeDisplay">CK-98214</strong>
               </div>
@@ -1289,8 +1289,8 @@
             <div style="display:flex; align-items:center; gap:8px;">
               <span style="font-size:22px;">⚠️</span>
               <div>
-                <h3 style="color:#0f172a; margin:0; font-size:16px; font-weight:800;">Xác nhận xóa hàng hóa</h3>
-                <span style="font-size:12px; color:#475569;" id="deleteCargoSubtitle">Bắt buộc nhập lý do mới được
+                <h3 style="color:#000000; margin:0; font-size:16px; font-weight:800;">Xác nhận xóa hàng hóa</h3>
+                <span style="font-size:12px; color:#000000;" id="deleteCargoSubtitle">Bắt buộc nhập lý do mới được
                   xóa</span>
               </div>
             </div>
@@ -1299,11 +1299,11 @@
 
           <div style="padding:18px;">
             <div id="deleteCargoTargetInfo"
-              style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; margin-bottom:14px; font-size:13px; color:#334155;">
+              style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; margin-bottom:14px; font-size:13px; color:#000000;">
               <!-- Thông tin đơn hàng xóa sẽ chèn tại đây -->
             </div>
 
-            <label style="display:block; margin-bottom:6px; font-weight:700; font-size:13px; color:#0f172a;">
+            <label style="display:block; margin-bottom:6px; font-weight:700; font-size:13px; color:#000000;">
               Lý do xóa <strong style="color:#dc2626;">*</strong>
             </label>
             <textarea id="deleteReasonInput" rows="3"
@@ -1329,7 +1329,7 @@
           <div class="modal-head">
             <div>
               <h2 style="font-size:17px; font-weight:800; margin:0;">Lịch sử xóa hàng hóa</h2>
-              <span style="font-size:12px; color:#64748b;">Danh sách các đơn hàng đã bị xóa & lý do</span>
+              <span style="font-size:12px; color:#000000;">Danh sách các đơn hàng đã bị xóa & lý do</span>
             </div>
             <button type="button" class="icon-btn" id="closeDeletionHistoryModalBtn">✕</button>
           </div>
@@ -1353,15 +1353,15 @@
           <div class="modal-head"
             style="padding:16px 20px; border-bottom:1px solid #e2e8f0; background:#f8fafc; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <h2 style="font-size:16px; font-weight:800; margin:0; color:#0f172a;">Biên lai xác nhận</h2>
-              <span style="font-size:12px; color:#64748b;">Xem trước & In phiếu biên lai xác nhận</span>
+              <h2 style="font-size:16px; font-weight:800; margin:0; color:#000000;">Biên lai xác nhận</h2>
+              <span style="font-size:12px; color:#000000;">Xem trước & In phiếu biên lai xác nhận</span>
             </div>
             <button type="button" class="icon-btn" onclick="closeDeliveryReceiptModal()">✕</button>
           </div>
 
           <div style="padding:16px; max-height:75vh; overflow-y:auto;">
             <div id="printableReceiptArea"
-              style="box-sizing:border-box; max-width:440px; margin:0 auto; background:white; border:1px solid #cbd5e1; border-radius:8px; padding:24px 28px; font-family:-apple-system, BlinkMacSystemFont, sans-serif; color:#0f172a;">
+              style="box-sizing:border-box; max-width:440px; margin:0 auto; background:white; border:1px solid #cbd5e1; border-radius:8px; padding:24px 28px; font-family:-apple-system, BlinkMacSystemFont, sans-serif; color:#000000;">
               <!-- Nạp động bằng JS -->
             </div>
           </div>
@@ -1394,7 +1394,7 @@
           </div>
 
           <div style="padding:20px; max-height:75vh; overflow-y:auto;">
-            <p style="margin-top:0; font-size:13px; color:#475569;">
+            <p style="margin-top:0; font-size:13px; color:#000000;">
               Các đơn hàng dưới đây đã được nhận quá 3 ngày nhưng chưa được xếp vào phơi vận chuyển. Vui lòng nhập lý do
               hoãn để lưu nhật ký và <strong>tắt thông báo cảnh báo</strong>.
             </p>
@@ -1406,7 +1406,7 @@
 
             <div
               style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:16px;">
-              <span style="font-size:12.5px; font-weight:700; color:#334155; display:block; margin-bottom:6px;">Chọn
+              <span style="font-size:12.5px; font-weight:700; color:#000000; display:block; margin-bottom:6px;">Chọn
                 nhanh lý do mẫu (Áp dụng cho tất cả):</span>
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
                 <button type="button" onclick="applyQuickOverdueReason('Khách hẹn gom thêm hàng gửi sau')"
@@ -1460,10 +1460,10 @@
           <div
             style="padding: 16px 24px; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px;">
             <label style="display:flex; flex-direction:column; gap:6px;">
-              <span style="font-size:13.5px; font-weight:700; color:#0f172a;">1. Chọn phơi xe đích cần chuyển hàng vào
+              <span style="font-size:13.5px; font-weight:700; color:#000000;">1. Chọn phơi xe đích cần chuyển hàng vào
                 <strong style="color:var(--primary);">*</strong></span>
               <select id="scanTargetManifestSelect"
-                style="width:100%; padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:14px; font-weight:700; background:white; color:#0f172a;">
+                style="width:100%; padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:14px; font-weight:700; background:white; color:#000000;">
                 <!-- Rendered dynamically by JS -->
               </select>
             </label>
@@ -1489,7 +1489,7 @@
 
           <div style="padding: 16px 24px; overflow-y: auto; max-height: 50vh;">
             <h4
-              style="margin: 0 0 10px 0; font-size: 14px; font-weight: 800; color:#0f172a; display:flex; justify-content:space-between; align-items:center;">
+              style="margin: 0 0 10px 0; font-size: 14px; font-weight: 800; color:#000000; display:flex; justify-content:space-between; align-items:center;">
               <span>Nhật ký các đơn đã quét chuyển vào phơi trong phiên này</span>
               <span id="scanTransferLogCount"
                 style="background:#dbeafe; color:#1e40af; font-size:12px; padding:2px 8px; border-radius:10px;">0
@@ -1507,7 +1507,7 @@
               </thead>
               <tbody id="cargoScanTransferLogTbody">
                 <tr>
-                  <td colspan="5" style="text-align:center; padding:30px; color:#64748b;">Chưa có đơn hàng nào được quét
+                  <td colspan="5" style="text-align:center; padding:30px; color:#000000;">Chưa có đơn hàng nào được quét
                     chuyển trong phiên này.</td>
                 </tr>
               </tbody>
@@ -1526,9 +1526,9 @@
       <script src="../../shared/js/storage-keys.js"></script>
       <script src="../../auth/session.js"></script>
       <script src="../../shared/js/fleet-store.js"></script>
-      <script src="js/auth-bridge.js"></script>
+      <script src="js/auth-bridge.js?v=100"></script>
       <script src="js/stations.js?v=2"></script>
-      <script src="js/cargo.js?v=24"></script>
+      <script src="js/cargo.js?v=124"></script>
       <script src="js/responsive.js?v=4"></script>
       <script src="js/redesign.js"></script>
       <script src="js/sidebar.js"></script>

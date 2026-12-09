@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/shell.css?v=100" />
   <link rel="stylesheet" href="css/cargo.css" />
   <link rel="stylesheet" href="css/delivery.css" />
-  <link rel="stylesheet" href="css/redesign.css?v=41" />
+  <link rel="stylesheet" href="css/redesign.css?v=142" />
   <link rel="stylesheet" href="css/responsive.css?v=20261125-delivery-responsive-28" />
 <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
@@ -472,14 +472,14 @@
     <div class="modal-card" style="width:90%; max-width:650px; margin:auto; background:white; border-radius:12px; overflow:hidden;">
       <div class="modal-head" style="padding:16px 20px; border-bottom:1px solid #e2e8f0; background:#f8fafc; display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <h2 style="font-size:16px; font-weight:800; margin:0; color:#0f172a;">Biên lai xác nhận đã giao hàng</h2>
-          <span style="font-size:12px; color:#64748b;">Xem trước & In phiếu biên lai xác nhận</span>
+          <h2 style="font-size:16px; font-weight:800; margin:0; color:#000000;">Biên lai xác nhận đã giao hàng</h2>
+          <span style="font-size:12px; color:#000000;">Xem trước & In phiếu biên lai xác nhận</span>
         </div>
         <button type="button" class="icon-btn" onclick="closeDeliveryReceiptModal()">✕</button>
       </div>
 
       <div style="padding:16px; max-height:75vh; overflow-y:auto;">
-        <div id="printableReceiptArea" style="background:white; font-family:-apple-system, BlinkMacSystemFont, sans-serif; color:#0f172a;">
+        <div id="printableReceiptArea" style="background:white; font-family:-apple-system, BlinkMacSystemFont, sans-serif; color:#000000;">
           <!-- Nạp động bằng JS -->
         </div>
       </div>
@@ -535,9 +535,9 @@
       </div>
 
       <div id="deliveryScanResultArea" style="padding: 20px 24px; overflow-y: auto; max-height: 55vh;">
-        <div style="text-align:center; padding: 40px 20px; color:#64748b;">
+        <div style="text-align:center; padding: 40px 20px; color:#000000;">
           <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#94a3b8" stroke-width="1.5" style="margin:0 auto 12px auto; display:block;"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
-          <div style="font-weight:700; font-size:15px; color:#334155;">Sẵn sàng quét mã QR giao hàng</div>
+          <div style="font-weight:700; font-size:15px; color:#000000;">Sẵn sàng quét mã QR giao hàng</div>
           <p style="font-size:13px; margin:4px 0 0 0;">Sử dụng máy quét mã QR / Barcode hoặc nhập mã đơn ở ô phía trên.</p>
         </div>
       </div>
@@ -554,9 +554,9 @@
   <script src="../../shared/js/fleet-store.js"></script>
   <script src="js/stations.js?v=2"></script>
   <script src="js/cod-reverse.js?v=4"></script>
-  <script src="js/delivery.js?v=20"></script>
+  <script src="js/delivery.js?v=120"></script>
   <script src="../../auth/session.js"></script>
-  <script src="js/auth-bridge.js"></script>
+  <script src="js/auth-bridge.js?v=100"></script>
   <script src="js/responsive.js?v=4"></script>
 <script src="js/redesign.js"></script>
 <script src="js/sidebar.js"></script>

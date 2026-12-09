@@ -8,12 +8,12 @@
   --surface-2: #F8F7F7;
   --border: #CBCDCD;
   --border-dark: #B0B2B3;
-  --text-main: #111213;
-  --text-muted: #6B6E70;
+  --text-main: #000000;
+  --text-muted: #000000;
   --green: #16A34A;
 
   /* Màu trạng thái chuẩn theo FR-04.1 */
-  --status-waiting:#9CA3AF;
+  --status-waiting:#000000;
   --status-waiting-bg:#F3F4F6;
   --status-enroute:#B45309;
   --status-enroute-bg:#FFF7E0;
@@ -460,12 +460,12 @@ table {
 .plate-group.open td { border-bottom: 1px solid var(--border); }
 .plate-group .pg-chevron { display: inline-flex; vertical-align: middle; margin-right: 8px; color: var(--primary); transition: transform .2s ease; }
 .plate-group.open .pg-chevron { transform: rotate(90deg); }
-.plate-group .pg-plate { font-size: 16px; color: #0f172a; }
-.plate-group .pg-sub { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0 26px; font-size: 12.5px; font-weight: 600; color: #475569; }
-.plate-group .pg-sub b { color: #0f172a; }
+.plate-group .pg-plate { font-size: 16px; color: #000000; }
+.plate-group .pg-sub { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0 26px; font-size: 12.5px; font-weight: 600; color: #000000; }
+.plate-group .pg-sub b { color: #000000; }
 .plate-group .pg-sub .pg-route { font-weight: 800; color: #b91c1c; }
 .plate-group .pg-count { margin-left: 10px; padding: 2px 10px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; }
-.plate-group .pg-routes { margin-left: 12px; font-size: 12.5px; color: #64748b; font-weight: 600; }
+.plate-group .pg-routes { margin-left: 12px; font-size: 12.5px; color: #000000; font-weight: 600; }
 .plate-child[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .plate-group .pg-chevron { transition: none; } }
 
@@ -477,11 +477,11 @@ table {
 
 /* Thông tin chung của nhóm xe (tài xế, loại xe, phụ xe, giờ, nhân viên) hiển thị trên dòng biển số */
 .plate-group .pg-meta-group { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-left: 12px; vertical-align: middle; }
-.plate-group .pg-meta-item { display: inline-flex; align-items: center; font-size: 12px; color: #4b5563; font-weight: 600; padding: 2px 8px; background: #f1f5f9; border-radius: 999px; white-space: nowrap; gap: 2px; }
+.plate-group .pg-meta-item { display: inline-flex; align-items: center; font-size: 12px; color: #000000; font-weight: 600; padding: 2px 8px; background: #f1f5f9; border-radius: 999px; white-space: nowrap; gap: 2px; }
 
 /* ===== Danh sách chuyến xe đi — làm mượt (ui-ux-pro-max: bảng dày, nhóm theo xe rõ, trạng thái có chấm + chữ) ===== */
 .rd-page:has(#manifestTableBody) { --mf-red: #C20D08; }
-.rd-page:has(#manifestTableBody) .table-scroll thead th { background: #f6f7f9; color: #4b5565; font-weight: 800; letter-spacing: .04em; border-bottom: 1.5px solid #e1e5ea; }
+.rd-page:has(#manifestTableBody) .table-scroll thead th { background: #f6f7f9; color: #000000; font-weight: 800; letter-spacing: .04em; border-bottom: 1.5px solid #e1e5ea; }
 
 /* Dòng nhóm theo biển số */
 #manifestTableBody .plate-group td { background: #fbf6f5; padding-top: 12px; padding-bottom: 12px; border-top: 1px solid #f0e2e0; vertical-align: middle; }
@@ -524,7 +524,7 @@ table {
 
 /* ===== Danh sách chuyến xe đến — làm mượt (đồng bộ với danh sách chuyến xe đi) ===== */
 .rd-page:has(#receiveTableBody) { --rc-red: #C20D08; }
-.rd-page:has(#receiveTableBody) .table-scroll thead th { background: #f6f7f9; color: #4b5565; font-weight: 800; letter-spacing: .04em; border-bottom: 1.5px solid #e1e5ea; }
+.rd-page:has(#receiveTableBody) .table-scroll thead th { background: #f6f7f9; color: #000000; font-weight: 800; letter-spacing: .04em; border-bottom: 1.5px solid #e1e5ea; }
 .rd-page:has(#receiveTableBody) .table-scroll table { table-layout: fixed; width: 100%; }
 .rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(1) { width: 42px; }
 .rd-page:has(#receiveTableBody) .table-scroll thead th:nth-child(2) { width: 150px; }
@@ -558,7 +558,7 @@ table {
 #receiveTableBody .rd-plate strong, #receiveTableBody .rd-plate { font-weight: 800; }
 #receiveTableBody .rd-people { max-width: none; }
 #receiveTableBody .rd-people span { flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; }
-#receiveTableBody .rd-people strong { font-size: 13px; font-weight: 500; color: #303a49; white-space: normal; }
+#receiveTableBody .rd-people strong { font-size: 13px; font-weight: 500; color: #000000; white-space: normal; }
 #receiveTableBody td { overflow-wrap: anywhere; }
 
 /* Trạng thái + nút */

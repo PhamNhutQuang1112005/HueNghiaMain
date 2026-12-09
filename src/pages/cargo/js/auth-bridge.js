@@ -57,7 +57,7 @@
         shortName +
       '</span>' +
       '<button type="button" id="hnLogoutBtn" title="Đăng xuất" ' +
-        'style="margin-left:6px;background:none;border:none;color:#94a3b8;cursor:pointer;font-size:12px;font-weight:700;flex-shrink:0;">Đăng xuất</button>';
+        'style="margin-left:6px;background:none;border:none;color:#000000;cursor:pointer;font-size:12px;font-weight:700;flex-shrink:0;">Đăng xuất</button>';
     var btn = document.getElementById('hnLogoutBtn');
     if (btn) btn.addEventListener('click', logout);
   }

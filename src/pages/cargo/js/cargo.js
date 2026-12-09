@@ -445,7 +445,7 @@ function renderManifestCombobox(filterText = '') {
 
   let html = `
     <div class="manifest-option-item ${!selectedId ? 'selected' : ''}" data-id="" data-text="">
-      <div class="manifest-option-title" style="color:#64748b; font-weight:600;">
+      <div class="manifest-option-title" style="color:#000000; font-weight:600;">
         <span>-- Bỏ chọn phơi nhận --</span>
       </div>
     </div>
@@ -977,8 +977,8 @@ function renderTable() {
     ? rows.map((row, index) => {
         const manifest = state.manifests.find(m => String(m.id) === String(row.manifestId));
         const manifestInfo = manifest
-          ? `<div style="font-size:13px; color:#475569; font-weight:600; margin-top:3px;">${typeof window.HueNghiaStations?.abbreviateRoute === 'function' ? window.HueNghiaStations.abbreviateRoute(`${manifest.from || ''} -> ${manifest.to || ''}`) : manifest.name}</div>`
-          : `<div style="font-size:13px; color:#94a3b8; margin-top:3px;">Chưa gán phơi</div>`;
+          ? `<div style="font-size:13px; color:#000000; font-weight:600; margin-top:3px;">${typeof window.HueNghiaStations?.abbreviateRoute === 'function' ? window.HueNghiaStations.abbreviateRoute(`${manifest.from || ''} -> ${manifest.to || ''}`) : manifest.name}</div>`
+          : `<div style="font-size:13px; color:#000000; margin-top:3px;">Chưa gán phơi</div>`;
 
         const fromSt = row.stationFrom || (manifest ? manifest.from : 'Sài Gòn');
         const toSt = row.stationTo || (manifest ? manifest.to : 'AG');
@@ -991,12 +991,12 @@ function renderTable() {
           dimParts.push(`${row.weight}kg`);
         }
         const dimBadge = dimParts.length
-          ? `<div style="font-size:13px; color:#475569; font-weight:500; margin-top:2px;">${dimParts.join(' • ')}</div>`
+          ? `<div style="font-size:13px; color:#000000; font-weight:500; margin-top:2px;">${dimParts.join(' • ')}</div>`
           : '';
 
         return `
           <tr>
-            <td style="text-align:center; font-weight:700; font-size:13px; color:#0f172a;">${index + 1}</td>
+            <td style="text-align:center; font-weight:700; font-size:13px; color:#000000;">${index + 1}</td>
             <td style="text-align:center;">
               <code>${row.code}</code>
             </td>
@@ -1005,7 +1005,7 @@ function renderTable() {
                 <span class="rd-item-icon">${RD_BOX_ICON}</span>
                 <div class="rd-item-body">
                   <strong class="cargo-name">${(row.name || '').replace(/🧳/g, '').trim()}</strong>
-                  ${isMoneyCargo(row) ? `<div style="font-size:12px; color:#87909e; margin-top:2px;">Số tiền: <strong style="color:#252e3b;">${getCargoMoneyText(row)}</strong></div>` : ''}
+                  ${isMoneyCargo(row) ? `<div style="font-size:12px; color:#000000; margin-top:2px;">Số tiền: <strong style="color:#000000;">${getCargoMoneyText(row)}</strong></div>` : ''}
                   ${manifestInfo}
                   ${dimBadge}
                   ${row.delayReason ? `<div style="margin-top:3px;"><span style="display:inline-block; font-size:13px; color:#be123c; font-weight:600; background:#fff1f2; border:1px solid #fecdd3; padding:2px 7px; border-radius:4px;" title="${row.delayReason}">Lý do hoãn: ${row.delayReason}</span></div>` : ''}
@@ -1024,8 +1024,8 @@ function renderTable() {
                 <span><i title="Người nhận">N</i><strong>${row.receiver}</strong> (${row.receiverPhone})</span>
               </div>
               <div style="margin-top:5px; padding-top:5px; border-top:1px dashed #e2e8f0;">
-              <div style="font-size:13px; color:#0f172a; font-weight:600; white-space:nowrap;">${row.transferTime || 'Vừa tạo'}</div>
-              <div style="font-size:11.5px; color:#64748b; margin-top:3px;">NV: ${row.staff || 'Nhiên'}</div>
+              <div style="font-size:13px; color:#000000; font-weight:600; white-space:nowrap;">${row.transferTime || 'Vừa tạo'}</div>
+              <div style="font-size:11.5px; color:#000000; margin-top:3px;">NV: ${row.staff || 'Nhiên'}</div>
               ${row.transferredAt ? `<div style="font-size:11.5px; color:#1d4ed8; font-weight:700; margin-top:3px;">Lên xe: <span style="white-space:nowrap;">${formatLoadedAt(row.transferredAt)}</span></div>` : ''}
               </div>
             </td>
@@ -1037,7 +1037,7 @@ function renderTable() {
             </td>
             <td style="text-align:center;">
               ${window.location.pathname.includes('delivery.html') ? `
-                <select class="cargo-status-select-inline" onchange="updateCargoStatusFromTable('${row.id}', this.value)" style="padding:4px 8px; border-radius:6px; font-weight:600; font-size:13px; border:1.5px solid #cbd5e1; cursor:pointer; background:white; color:#1e293b; width:100%; height:32px; box-sizing:border-box;" title="Đổi trạng thái giao hàng">
+                <select class="cargo-status-select-inline" onchange="updateCargoStatusFromTable('${row.id}', this.value)" style="padding:4px 8px; border-radius:6px; font-weight:600; font-size:13px; border:1.5px solid #cbd5e1; cursor:pointer; background:white; color:#000000; width:100%; height:32px; box-sizing:border-box;" title="Đổi trạng thái giao hàng">
                   <option value="undelivered" ${row.status === 'undelivered' || row.status === 'pending' || !row.status ? 'selected' : ''}>Chưa giao</option>
                   <option value="delivered" ${row.status === 'delivered' ? 'selected' : ''}>Đã giao</option>
                 </select>
@@ -1080,7 +1080,7 @@ function renderTable() {
           </tr>
         `;
       }).join('')
-    : '<tr><td colspan="10" style="text-align:center;padding:24px;color:#6b7280;">Không có dữ liệu phù hợp.</td></tr>';
+    : '<tr><td colspan="10" style="text-align:center;padding:24px;color:#000000;">Không có dữ liệu phù hợp.</td></tr>';
 
   updateBatchTransferButton();
 }
@@ -1189,7 +1189,7 @@ function openCargoDetailModal(cargoId) {
           </div>
           <div class="minimal-col">
             <div class="minimal-label">Nhân viên tạo</div>
-            <div class="minimal-val">${cargo.staff || 'Nhiên'} <small style="color:#94a3b8;">(${cargo.transferTime || ''})</small></div>
+            <div class="minimal-val">${cargo.staff || 'Nhiên'} <small style="color:#000000;">(${cargo.transferTime || ''})</small></div>
           </div>
         </div>
       </div>
@@ -1451,10 +1451,10 @@ function showMoneyConfirmPanel(count, onOk) {
     panel.innerHTML = `
       <div class="modal-card" style="max-width:440px;">
         <div class="modal-head" style="background:#f8fafc;">
-          <h3 style="margin:0; font-size:16px; font-weight:800; color:#0f172a;">Xác nhận chuyển tiền</h3>
+          <h3 style="margin:0; font-size:16px; font-weight:800; color:#000000;">Xác nhận chuyển tiền</h3>
           <button type="button" class="icon-btn" data-mc="cancel">✕</button>
         </div>
-        <div style="padding:20px 24px; font-size:14px; color:#334155;" id="moneyConfirmText"></div>
+        <div style="padding:20px 24px; font-size:14px; color:#000000;" id="moneyConfirmText"></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; padding:0 24px 20px;">
           <button type="button" class="secondary-btn" data-mc="cancel">Hủy</button>
           <button type="button" class="primary-btn" data-mc="ok">Xác nhận</button>
@@ -1520,18 +1520,18 @@ function openTransferModal(cargoIds) {
       return `
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed #E2E8F0;">
           <div>
-            <span style="font-size:14px; font-weight:700; color:#0F172A;">${cargo.name}</span>
-            <span style="font-size:13px; font-weight:500; color:#64748B; margin-left:6px;">(${cargo.code})</span><br>
-            <span style="font-size:13px; font-weight:500; color:#64748B;">${labelText}: <strong style="color:#0F172A;">${displayQtyText}</strong></span>
+            <span style="font-size:14px; font-weight:700; color:#000000;">${cargo.name}</span>
+            <span style="font-size:13px; font-weight:500; color:#000000; margin-left:6px;">(${cargo.code})</span><br>
+            <span style="font-size:13px; font-weight:500; color:#000000;">${labelText}: <strong style="color:#000000;">${displayQtyText}</strong></span>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-size:13.5px; font-weight:600; color:#0F172A;">Chuyển đi:</span>
+            <span style="font-size:13.5px; font-weight:600; color:#000000;">Chuyển đi:</span>
             ${isMoney ? `
               <span style="font-size:14px; font-weight:700; color:#C20D08; padding:5px 12px; background:#FEEFEF; border:1px solid #FCA5A5; border-radius:6px;">${displayQtyText}</span>
               <input type="hidden" class="transfer-qty-input" data-cargo-id="${cargo.id}" data-max-qty="1" value="1" />
             ` : `
               <input type="number" class="transfer-qty-input" data-cargo-id="${cargo.id}" data-max-qty="${q}" min="1" max="${q}" value="${q}" style="width:70px; padding:5px 8px; border:1.5px solid #E2E8F0; border-radius:6px; text-align:center; font-weight:700; font-size:14px; color:#C20D08; background:white; outline:none;" />
-              <span style="font-size:13.5px; font-weight:600; color:#64748B;">${unitStr}</span>
+              <span style="font-size:13.5px; font-weight:600; color:#000000;">${unitStr}</span>
             `}
           </div>
         </div>
@@ -2802,19 +2802,19 @@ function openDeleteCargoModal(idOrIds) {
 
   if (targetInfoEl && items.length > 1) {
     targetInfoEl.innerHTML = `
-      <div style="font-weight:800; color:#0f172a; font-size:14px; margin-bottom:6px;">Xóa ${items.length} đơn hàng:</div>
+      <div style="font-weight:800; color:#000000; font-size:14px; margin-bottom:6px;">Xóa ${items.length} đơn hàng:</div>
       ${items.map(c => `<div style="padding:3px 0; border-top:1px dashed #e2e8f0;"><code style="background:#e2e8f0; padding:1px 6px; border-radius:4px;">${c.code || ''}</code> ${c.name || ''} — ${c.sender || '—'} ➔ ${c.receiver || '—'}</div>`).join('')}
     `;
   } else if (targetInfoEl) {
     const feeDisplay = item.fee ? Number(item.fee).toLocaleString('vi-VN') + 'đ' : '0đ';
     const codDisplay = item.codAmount ? Number(item.codAmount).toLocaleString('vi-VN') + 'đ' : '0đ';
     targetInfoEl.innerHTML = `
-      <div style="font-weight:800; color:#0f172a; font-size:14px; margin-bottom:4px;">
+      <div style="font-weight:800; color:#000000; font-size:14px; margin-bottom:4px;">
         ${item.name} <code style="background:#e2e8f0; padding:1px 6px; border-radius:4px; font-family:monospace;">${item.code || ''}</code>
       </div>
       <div>Người gửi: <strong>${item.sender || 'Chưa có'}</strong> (${item.senderPhone || ''})</div>
       <div>Người nhận: <strong>${item.receiver || 'Chưa có'}</strong> (${item.receiverPhone || ''})</div>
-      <div style="margin-top:4px; font-weight:700; color:#0f172a;">
+      <div style="margin-top:4px; font-weight:700; color:#000000;">
         Phí cước: ${feeDisplay} ${item.codAmount > 0 ? `| COD: ${codDisplay}` : ''}
       </div>
     `;
@@ -2893,7 +2893,7 @@ function renderDeletionHistory() {
   const history = getDeletionHistory();
   if (!history || history.length === 0) {
     container.innerHTML = `
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; text-align:center; padding:40px 10px; color:#64748b;">
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; text-align:center; padding:40px 10px; color:#000000;">
         <span style="font-size:32px; display:block; margin-bottom:8px;">📭</span>
         <strong style="font-size:14px;">Chưa có lịch sử xóa hàng hóa nào</strong>
       </div>
@@ -2904,12 +2904,12 @@ function renderDeletionHistory() {
   let html = `
     <div style="background:white; border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; width:100%; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
       <div style="padding:10px 14px; background:#f8fafc; border-bottom:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:13px; color:#0f172a; font-weight:700;">Danh sách hàng hóa đã xóa (${history.length} món hàng)</strong>
+        <strong style="font-size:13px; color:#000000; font-weight:700;">Danh sách hàng hóa đã xóa (${history.length} món hàng)</strong>
       </div>
 
       <table style="min-width:0 !important; width:100% !important; border-collapse:collapse; font-size:12px; table-layout:fixed !important; text-align:left;">
         <thead>
-          <tr style="background:#f8fafc; border-bottom:1px solid #cbd5e1; color:#475569; font-size:11px; text-transform:uppercase; letter-spacing:0.4px;">
+          <tr style="background:#f8fafc; border-bottom:1px solid #cbd5e1; color:#000000; font-size:11px; text-transform:uppercase; letter-spacing:0.4px;">
             <th style="padding:9px 10px; width:18%; font-weight:700; white-space:normal !important;">MÃ / TÊN HÀNG</th>
             <th style="padding:9px 10px; width:28%; font-weight:700; white-space:normal !important;">NGƯỜI GỬI ➔ NGƯỜI NHẬN</th>
             <th style="padding:9px 10px; width:16%; font-weight:700; white-space:normal !important;">PHÍ CƯỚC / COD</th>
@@ -2927,12 +2927,12 @@ function renderDeletionHistory() {
     html += `
       <tr style="border-bottom:1px solid #f1f5f9; transition:background 0.15s ease;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
         <td style="padding:8px 12px; word-break:break-word;">
-          <strong style="color:#0f172a; display:block; font-size:12px; margin-bottom:2px;">${item.name}</strong>
-          <code style="font-size:10.5px; background:#f1f5f9; padding:2px 6px; border-radius:4px; color:#475569; font-family:monospace; border:1px solid #e2e8f0;">${item.code}</code>
+          <strong style="color:#000000; display:block; font-size:12px; margin-bottom:2px;">${item.name}</strong>
+          <code style="font-size:10.5px; background:#f1f5f9; padding:2px 6px; border-radius:4px; color:#000000; font-family:monospace; border:1px solid #e2e8f0;">${item.code}</code>
         </td>
         <td style="padding:8px 12px; word-break:break-word;">
-          <div style="font-weight:600; color:#1e293b;">${item.sender} <span style="color:#64748b; font-weight:400;">(${item.senderPhone})</span></div>
-          <div style="color:#64748b; font-size:11px; margin-top:2px;">➔ ${item.receiver} <span style="color:#94a3b8;">(${item.receiverPhone})</span></div>
+          <div style="font-weight:600; color:#000000;">${item.sender} <span style="color:#000000; font-weight:400;">(${item.senderPhone})</span></div>
+          <div style="color:#000000; font-size:11px; margin-top:2px;">➔ ${item.receiver} <span style="color:#000000;">(${item.receiverPhone})</span></div>
         </td>
         <td style="padding:8px 12px;">
           <div style="font-weight:700; color:#dc2626; font-size:12.5px;">${feeStr}</div>
@@ -2943,9 +2943,9 @@ function renderDeletionHistory() {
             ${item.reason}
           </div>
         </td>
-        <td style="padding:8px 12px; color:#64748b; font-size:11px;">
-          <div style="color:#334155; font-weight:500;">${item.deletedAt}</div>
-          <div style="font-weight:700; color:#475569; margin-top:2px;">${item.deletedBy}</div>
+        <td style="padding:8px 12px; color:#000000; font-size:11px;">
+          <div style="color:#000000; font-weight:500;">${item.deletedAt}</div>
+          <div style="font-weight:700; color:#000000; margin-top:2px;">${item.deletedBy}</div>
         </td>
       </tr>
     `;
@@ -3200,13 +3200,13 @@ function openDeliveryReceiptModal(cargoId) {
       <div class="modal-card" style="width:90%; max-width:650px; margin:auto; background:white; border-radius:12px; overflow:hidden;">
         <div class="modal-head" style="padding:16px 20px; border-bottom:1px solid #e2e8f0; background:#f8fafc; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <h2 style="font-size:16px; font-weight:800; margin:0; color:#0f172a;">${isDelivery ? 'Biên lai xác nhận đã giao hàng' : 'Biên lai xác nhận'}</h2>
-            <span style="font-size:12px; color:#64748b;">Xem trước & In phiếu biên lai</span>
+            <h2 style="font-size:16px; font-weight:800; margin:0; color:#000000;">${isDelivery ? 'Biên lai xác nhận đã giao hàng' : 'Biên lai xác nhận'}</h2>
+            <span style="font-size:12px; color:#000000;">Xem trước & In phiếu biên lai</span>
           </div>
           <button type="button" class="icon-btn" onclick="closeDeliveryReceiptModal()">✕</button>
         </div>
         <div style="padding:16px; max-height:75vh; overflow-y:auto;">
-          <div id="printableReceiptArea" style="box-sizing:border-box; max-width:440px; margin:0 auto; background:white; border:1px solid #cbd5e1; border-radius:8px; padding:24px 28px; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#0f172a;"></div>
+          <div id="printableReceiptArea" style="box-sizing:border-box; max-width:440px; margin:0 auto; background:white; border:1px solid #cbd5e1; border-radius:8px; padding:24px 28px; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#000000;"></div>
         </div>
         <div class="modal-actions" style="padding:12px 18px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e2e8f0; background:#f8fafc;">
           <button type="button" class="ghost-btn" onclick="closeDeliveryReceiptModal()">Đóng</button>
@@ -3320,7 +3320,7 @@ function printReceiptNow() {
     document.body.appendChild(container);
   }
   container.innerHTML = `
-    <div style="box-sizing:border-box; max-width:440px; margin:0 auto; padding:24px 28px; border:1px solid #cbd5e1; border-radius:8px; background:white; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#0f172a;">
+    <div style="box-sizing:border-box; max-width:440px; margin:0 auto; padding:24px 28px; border:1px solid #cbd5e1; border-radius:8px; background:white; font-family:'Segoe UI', Arial, 'Inter', sans-serif; color:#000000;">
       ${receiptContent}
     </div>
   `;
@@ -3411,11 +3411,11 @@ function openOverdueReasonModal() {
             Nhận: ${item.transferTime || 'Cách đây >3 ngày'}
           </span>
         </div>
-        <div style="color:#64748b; font-size:12px; margin-bottom:8px;">
+        <div style="color:#000000; font-size:12px; margin-bottom:8px;">
           Gửi: <strong>${item.sender}</strong> (${item.senderPhone}) ➔ Nhận: <strong>${item.receiver}</strong> (${item.receiverPhone}) | Tuyến: <strong>${item.stationFrom || 'Sài Gòn'} ➔ ${item.stationTo || 'Châu Đốc'}</strong>
         </div>
         <div>
-          <span style="font-size:12px; font-weight:700; color:#334155; display:block; margin-bottom:4px;">Lý do chưa chuyển phơi <strong style="color:#dc2626;">*</strong>:</span>
+          <span style="font-size:12px; font-weight:700; color:#000000; display:block; margin-bottom:4px;">Lý do chưa chuyển phơi <strong style="color:#dc2626;">*</strong>:</span>
           <input type="text" class="overdue-reason-input" data-cargo-id="${item.id}" value="${item.delayReason || ''}" placeholder="Nhập lý do chưa xếp phơi (vd: Khách hẹn gửi sau...)" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px; background:white; font-weight:600;" />
         </div>
       </div>
@@ -3644,23 +3644,23 @@ function renderCargoScanTransferLog() {
   if (!tbody) return;
 
   if (!cargoScanTransferLog.length) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:30px; color:#64748b;">Chưa có đơn hàng nào được quét chuyển trong phiên này.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:30px; color:#000000;">Chưa có đơn hàng nào được quét chuyển trong phiên này.</td></tr>`;
     return;
   }
 
   tbody.innerHTML = cargoScanTransferLog.map((item, idx) => `
     <tr>
-      <td style="text-align:center; font-weight:700; color:#64748b;">${idx + 1}</td>
+      <td style="text-align:center; font-weight:700; color:#000000;">${idx + 1}</td>
       <td>
         <code>${item.code}</code>
-        <strong style="margin-left:6px; color:#0f172a;">${(item.name || '').replace(/🧳/g, '').trim()}</strong>
+        <strong style="margin-left:6px; color:#000000;">${(item.name || '').replace(/🧳/g, '').trim()}</strong>
       </td>
       <td style="font-size:12.5px;">
         ${item.sender || '—'} ➔ <strong>${item.receiver || '—'}</strong>
       </td>
       <td>
         <strong style="color:#2563eb;">${item.manifestName}</strong>
-        <span style="font-size:11px; color:#64748b; margin-left:4px;">(${item.plate || 'Chưa gán xe'})</span>
+        <span style="font-size:11px; color:#000000; margin-left:4px;">(${item.plate || 'Chưa gán xe'})</span>
       </td>
       <td style="text-align:center;">
         <span class="status-pill status-delivered" style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; padding:2px 8px; font-weight:700; font-size:11.5px; border-radius:12px;">✓ Đã chuyển phơi</span>

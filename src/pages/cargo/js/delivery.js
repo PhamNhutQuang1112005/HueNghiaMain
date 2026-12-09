@@ -219,7 +219,7 @@ function statusBadgeHtml(cargo) {
   // Quét QR giao hàng độc lập với quét QR nhận hàng (isScanned bên manifest).
   // Hàng tiền (tiền thường/tiền nóng/bạn hàng) không quét mã → không hiện trạng thái quét.
   const scan = !isMoneyCargo(cargo) && !cargo.deliveryScanned
-    ? '<div style="font-size:10.5px; color:#94a3b8; margin-top:3px;">Chưa quét</div>'
+    ? '<div style="font-size:10.5px; color:#000000; margin-top:3px;">Chưa quét</div>'
     : '';
   return `<span class="status-pill ${def.cls}">${def.label}</span>${scan}`;
 }
@@ -254,8 +254,8 @@ function buildRow(cargo, index) {
           <span class="rd-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-9 5-9-5"/><path d="m3.3 7 8.7-5 8.7 5v10L12 22l-8.7-5Z"/><path d="M12 13v9"/></svg></span>
           <div class="rd-item-body">
             <strong class="cargo-name">${(cargo.name || '').replace(/🧳/g, '').trim()}</strong>
-            ${catLabel ? `<div style="font-size:11px; color:#94a3b8; margin-top:2px;">${catLabel}</div>` : ''}
-            ${isMoneyCargo(cargo) ? `<div style="font-size:12px; color:#87909e; margin-top:2px;">Số tiền: <strong style="color:#252e3b;">${getCargoMoneyText(cargo)}</strong></div>` : ''}
+            ${catLabel ? `<div style="font-size:11px; color:#000000; margin-top:2px;">${catLabel}</div>` : ''}
+            ${isMoneyCargo(cargo) ? `<div style="font-size:12px; color:#000000; margin-top:2px;">Số tiền: <strong style="color:#000000;">${getCargoMoneyText(cargo)}</strong></div>` : ''}
           </div>
         </div>
       </td>
@@ -276,21 +276,21 @@ function buildRow(cargo, index) {
           <span><i title="Người gửi">G</i><strong>${cargo.sender || '—'}</strong> (${cargo.senderPhone || ''})</span>
           <span><i title="Người nhận">N</i><strong>${cargo.receiver || '—'}</strong> (${cargo.receiverPhone || ''})</span>
         </div>
-        ${cargo.deliveryAddress ? `<div style="font-size:12px; color:#87909e; margin-top:3px;">Giao: ${cargo.deliveryAddress}</div>` : ''}
+        ${cargo.deliveryAddress ? `<div style="font-size:12px; color:#000000; margin-top:3px;">Giao: ${cargo.deliveryAddress}</div>` : ''}
       </td>
       <td data-label="COD & Cước">
-        <div style="font-size:11.5px; color:#475569;">Cước: <strong style="color:#0f172a;">${Number(cargo.fee || 0).toLocaleString('vi-VN')}đ</strong></div>
-        ${Number(cargo.codAmount || 0) > 0 ? `<div style="font-size:11.5px; color:#475569; margin-top:2px;">COD cần thu: <strong style="color:#0f172a;">${Number(cargo.codAmount).toLocaleString('vi-VN')}đ</strong></div>` : ''}
+        <div style="font-size:11.5px; color:#000000;">Cước: <strong style="color:#000000;">${Number(cargo.fee || 0).toLocaleString('vi-VN')}đ</strong></div>
+        ${Number(cargo.codAmount || 0) > 0 ? `<div style="font-size:11.5px; color:#000000; margin-top:2px;">COD cần thu: <strong style="color:#000000;">${Number(cargo.codAmount).toLocaleString('vi-VN')}đ</strong></div>` : ''}
         ${isDone && Number(cargo.codCollected || 0) > 0 ? `<div style="margin-top:3px;"><span class="mini-tag" style="color:#15803d; border-color:#86efac; background:#f0fdf4;">Đã thu</span></div>` : ''}
       </td>
       <td data-label="Thời gian" style="vertical-align:middle;">
-        <div style="font-size:11.5px; color:#475569; white-space:nowrap;">Nhận: <strong style="color:#0f172a;">${cargo.transferTime || '—'}</strong></div>
-        ${cargo.transferredAt ? `<div style="font-size:11.5px; color:#475569; margin-top:4px; white-space:nowrap;">Lên xe: <strong style="color:#1d4ed8;">${new Date(cargo.transferredAt).toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})} ${new Date(cargo.transferredAt).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'})}</strong></div>` : ''}
-        <div style="font-size:11.5px; color:#475569; margin-top:4px; white-space:nowrap;">Giao: <strong style="color:#0f172a;">${cargo.deliveredAt || '—'}</strong></div>
+        <div style="font-size:11.5px; color:#000000; white-space:nowrap;">Nhận: <strong style="color:#000000;">${cargo.transferTime || '—'}</strong></div>
+        ${cargo.transferredAt ? `<div style="font-size:11.5px; color:#000000; margin-top:4px; white-space:nowrap;">Lên xe: <strong style="color:#1d4ed8;">${new Date(cargo.transferredAt).toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'})} ${new Date(cargo.transferredAt).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'})}</strong></div>` : ''}
+        <div style="font-size:11.5px; color:#000000; margin-top:4px; white-space:nowrap;">Giao: <strong style="color:#000000;">${cargo.deliveredAt || '—'}</strong></div>
       </td>
       <td data-label="Trạng thái" style="text-align:center;">
         ${statusBadgeHtml(cargo)}
-        ${cargo.deliveryFailReason && (cargo.deliveryStatus === 'that-bai' || cargo.deliveryStatus === 'hen-lai') ? `<div style="font-size:10.5px; color:#94a3b8; margin-top:3px;" title="${cargo.deliveryFailReason}">${cargo.deliveryFailReason}</div>` : ''}
+        ${cargo.deliveryFailReason && (cargo.deliveryStatus === 'that-bai' || cargo.deliveryStatus === 'hen-lai') ? `<div style="font-size:10.5px; color:#000000; margin-top:3px;" title="${cargo.deliveryFailReason}">${cargo.deliveryFailReason}</div>` : ''}
       </td>
       <td data-label="Hành động" style="text-align:center;">
         <div class="action-group">
@@ -347,7 +347,7 @@ function renderTable() {
   const rows = getFilteredList();
   tbody.innerHTML = rows.length
     ? rows.map((c, i) => buildRow(c, i)).join('')
-    : '<tr><td colspan="10" style="text-align:center;padding:24px;color:#6b7280;">Chưa có hàng hóa trong danh sách giao hàng.</td></tr>';
+    : '<tr><td colspan="10" style="text-align:center;padding:24px;color:#000000;">Chưa có hàng hóa trong danh sách giao hàng.</td></tr>';
 
   document.querySelectorAll('.row-checkbox').forEach(cb => cb.addEventListener('change', updateBatchAssignButton));
   const selectAll = document.getElementById('selectAllCheckbox');
@@ -655,7 +655,7 @@ window.openDeliveryReceiptModal = function (id) {
   // Khung/padding nằm trong chính nội dung để bản in (chép innerHTML) không bị mất.
   const row = (label, value, strong) => `
     <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:7px 0; border-bottom:1px dashed #cbd5e1; font-size:15px;">
-      <span style="flex:none; color:#475569;">${label}</span>
+      <span style="flex:none; color:#000000;">${label}</span>
       <span style="text-align:right; word-break:break-word; ${strong ? 'font-weight:800;' : 'font-weight:500;'}">${value}</span>
     </div>`;
 
