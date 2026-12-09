@@ -754,16 +754,16 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
   min-width: 24px;
 }
 
-.rd-cargo-page .table-scroll th:nth-child(10),
-.rd-cargo-page .table-scroll td:nth-child(10) {
+.rd-cargo-page .table-scroll th:nth-child(9),
+.rd-cargo-page .table-scroll td:nth-child(9) {
   width: 170px;
   min-width: 170px;
   text-align: center;
   white-space: nowrap;
 }
 
-.rd-cargo-page .table-scroll th:nth-child(11),
-.rd-cargo-page .table-scroll td:nth-child(11) {
+.rd-cargo-page .table-scroll th:nth-child(10),
+.rd-cargo-page .table-scroll td:nth-child(10) {
   width: 36px;
 }
 
@@ -794,32 +794,27 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 
 .rd-cargo-page .table-scroll th:nth-child(6),
 .rd-cargo-page .table-scroll td:nth-child(6) {
-  width: 9%;
+  width: 22%;
 }
 
 .rd-cargo-page .table-scroll th:nth-child(7),
 .rd-cargo-page .table-scroll td:nth-child(7) {
-  width: 15%;
+  width: 9%;
 }
 
 .rd-cargo-page .table-scroll th:nth-child(8),
 .rd-cargo-page .table-scroll td:nth-child(8) {
-  width: 9%;
-}
-
-.rd-cargo-page .table-scroll th:nth-child(9),
-.rd-cargo-page .table-scroll td:nth-child(9) {
   width: 82px;
 }
 
-.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(9),
-.rd-page:has(#cargoTableBody) .table-scroll td:nth-child(9) {
+.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(8),
+.rd-page:has(#cargoTableBody) .table-scroll td:nth-child(8) {
   text-align: center;
   white-space: nowrap;
 }
 
-.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(10),
-.rd-page:has(#cargoTableBody) .table-scroll td:nth-child(10) {
+.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(9),
+.rd-page:has(#cargoTableBody) .table-scroll td:nth-child(9) {
   text-align: center;
   white-space: nowrap;
 }
@@ -1015,11 +1010,11 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
   .rd-page:has(#cargoTableBody) #cargoTableBody .action-group { display: flex; flex-wrap: nowrap; gap: 1px; justify-content: center; }
   .rd-page:has(#cargoTableBody) #cargoTableBody .action-group .rowicon-btn { width: 24px; height: 24px; min-width: 24px; }
   .rd-page:has(#cargoTableBody) #cargoTableBody .action-group .rowicon-btn svg { width: 15px; height: 15px; }
-  .rd-page:has(#cargoTableBody) .table-scroll th:nth-child(10), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(10) { padding-left: 2px; padding-right: 2px; }
+  .rd-page:has(#cargoTableBody) .table-scroll th:nth-child(9), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(9) { padding-left: 2px; padding-right: 2px; }
   .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(3) { width: 132px !important; }
   .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(5) { width: 112px !important; }
-  .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(8) { width: 98px !important; }
-  .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(10) { width: 160px !important; }
+  .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(7) { width: 98px !important; }
+  .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(9) { width: 160px !important; }
   .rd-page:has(#cargoTableBody) #cargoTableBody .minimal-status-badge { font-size: 11px; padding: 4px 8px; white-space: nowrap; }
   .rd-page:has(#cargoTableBody) .filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .rd-page:has(#cargoTableBody) .filter-grid .filter-submit-btn { justify-self: start; }
@@ -1301,8 +1296,8 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 .rd-page .table-scroll table td:not(:last-child) { border-right: 1px solid #e7e9ec; }
 
 /* Trang hàng hóa: cột Chọn nằm cuối (sau Hành động); cột Số lượng ôm sát nội dung */
-.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(11),
-.rd-page:has(#cargoTableBody) .table-scroll td:nth-child(11) { width: 36px; text-align: center; padding-left: 4px; padding-right: 4px; }
+.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(10),
+.rd-page:has(#cargoTableBody) .table-scroll td:nth-child(10) { width: 36px; text-align: center; padding-left: 4px; padding-right: 4px; }
 .rd-page:has(#cargoTableBody) .table-scroll th:nth-child(4),
 .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(4) { padding-left: 4px; padding-right: 4px; }
 
@@ -1312,7 +1307,7 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 .rd-page:has(#deliveryTableBody) .table-scroll th:nth-child(4),
 .rd-page:has(#deliveryTableBody) .table-scroll td:nth-child(4) { padding-left: 4px; padding-right: 4px; }
 /* Hàng hóa: cột Thời gian nhận (cột 6 sau khi dời cột Chọn) cho phép xuống dòng, không tràn sang cột Người gửi/nhận */
-.rd-page:has(#cargoTableBody) #cargoTableBody td:nth-child(6) > div { white-space: normal !important; overflow-wrap: anywhere; }
+.rd-page:has(#cargoTableBody) #cargoTableBody td:nth-child(6) > div { white-space: normal; }
 
 /* Phơi: cột Nhân viên & Thời gian được xuống dòng, bảng không bị tràn sang cột Số đơn hàng */
 .rd-page:has(#manifestTableBody) .table-scroll table { table-layout: fixed; width: 100%; }
@@ -1329,8 +1324,8 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 .rd-page:has(#cargoTableBody) #cargoTableBody .action-group { display: grid !important; grid-template-columns: repeat(3, 32px); gap: 4px; justify-content: center; }
 .rd-page:has(#cargoTableBody) #cargoTableBody .action-group .rowicon-btn { width: 32px !important; height: 32px !important; min-width: 32px !important; }
 .rd-page:has(#cargoTableBody) #cargoTableBody .action-group .rowicon-btn svg { width: 19px !important; height: 19px !important; }
-.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(10), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(10) { width: 124px; min-width: 124px; padding-left: 4px; padding-right: 4px; }
-.rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(10) { width: 124px !important; }
+.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(9), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(9) { width: 124px; min-width: 124px; padding-left: 4px; padding-right: 4px; }
+.rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(9) { width: 124px !important; }
 /* Phơi (chuyến xe đi): 7 icon xếp ngang 1 hàng */
 .rd-page:has(#manifestTableBody) #manifestTableBody tr.plate-child .action-group { display: flex; flex-wrap: nowrap; gap: 2px; justify-content: center; }
 .rd-page:has(#manifestTableBody) #manifestTableBody tr.plate-child .action-group button { width: 30px; height: 30px; min-width: 30px; padding: 0; display: grid; place-items: center; }
@@ -1341,6 +1336,6 @@ body.rd-page { --rd-red: #bd181b; --rd-ink: #192231; --rd-muted: #697386; --rd-l
 .rd-page:has(#cargoTableBody) .table-scroll th:nth-child(4), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(4),
 .rd-page:has(#deliveryTableBody) .table-scroll th:nth-child(4), .rd-page:has(#deliveryTableBody) .table-scroll td:nth-child(4) { padding-left: 2px; padding-right: 2px; }
 .rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(4) { width: 66px !important; }
-.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(10), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(10) { padding-left: 2px; padding-right: 2px; width: 112px; min-width: 112px; }
-.rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(10) { width: 112px !important; }
+.rd-page:has(#cargoTableBody) .table-scroll th:nth-child(9), .rd-page:has(#cargoTableBody) .table-scroll td:nth-child(9) { padding-left: 2px; padding-right: 2px; width: 112px; min-width: 112px; }
+.rd-page:has(#cargoTableBody) .table-scroll colgroup col:nth-child(9) { width: 112px !important; }
 .rd-page:has(#cargoTableBody) #cargoTableBody .action-group { gap: 2px; grid-template-columns: repeat(3, 32px); }

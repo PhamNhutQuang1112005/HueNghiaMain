@@ -1018,15 +1018,15 @@ function renderTable() {
             <td>
               <div class="rd-route"><strong>${fromSt}</strong><span class="rd-route-arrow">➔</span><strong>${toSt}</strong></div>
             </td>
-            <td style="vertical-align:middle;">
-              <div style="font-size:13px; color:#0f172a; font-weight:600;">${row.transferTime || 'Vừa tạo'}</div>
-              <div style="font-size:11.5px; color:#64748b; margin-top:3px;">NV: ${row.staff || 'Nhiên'}</div>
-              ${row.transferredAt ? `<div style="font-size:11.5px; color:#1d4ed8; font-weight:700; margin-top:3px;">Lên xe: ${formatLoadedAt(row.transferredAt)}</div>` : ''}
-            </td>
             <td>
               <div class="rd-people">
                 <span><i title="Người gửi">G</i><strong>${row.sender}</strong> (${row.senderPhone})</span>
                 <span><i title="Người nhận">N</i><strong>${row.receiver}</strong> (${row.receiverPhone})</span>
+              </div>
+              <div style="margin-top:5px; padding-top:5px; border-top:1px dashed #e2e8f0;">
+              <div style="font-size:13px; color:#0f172a; font-weight:600; white-space:nowrap;">${row.transferTime || 'Vừa tạo'}</div>
+              <div style="font-size:11.5px; color:#64748b; margin-top:3px;">NV: ${row.staff || 'Nhiên'}</div>
+              ${row.transferredAt ? `<div style="font-size:11.5px; color:#1d4ed8; font-weight:700; margin-top:3px;">Lên xe: <span style="white-space:nowrap;">${formatLoadedAt(row.transferredAt)}</span></div>` : ''}
               </div>
             </td>
             <td>
@@ -1080,7 +1080,7 @@ function renderTable() {
           </tr>
         `;
       }).join('')
-    : '<tr><td colspan="11" style="text-align:center;padding:24px;color:#6b7280;">Không có dữ liệu phù hợp.</td></tr>';
+    : '<tr><td colspan="10" style="text-align:center;padding:24px;color:#6b7280;">Không có dữ liệu phù hợp.</td></tr>';
 
   updateBatchTransferButton();
 }
