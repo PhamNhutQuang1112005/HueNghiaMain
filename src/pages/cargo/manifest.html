@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css" />
-  <link rel="stylesheet" href="css/manifest.css?v=9" />
-  <link rel="stylesheet" href="css/redesign.css?v=31" />
-  <link rel="stylesheet" href="css/responsive.css?v=17" />
+  <link rel="stylesheet" href="css/manifest.css?v=10" />
+  <link rel="stylesheet" href="css/redesign.css?v=34" />
+  <link rel="stylesheet" href="css/responsive.css?v=18" />
 <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
 <body class="rd-page">
@@ -329,7 +329,6 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width: 40px; text-align: center;"><input type="checkbox" class="select-all-rows" data-body="manifestTableBody" title="Chọn tất cả" /></th>
                   <th style="width: 45px; text-align: center;">STT</th>
                   <th>Biển số xe & Phơi</th>
                   <th style="min-width: 110px; white-space: nowrap;">Tài xế lái xe</th>
@@ -338,6 +337,7 @@
                   <th style="width: 120px; text-align: center;">Số đơn hàng</th>
                   <th style="width: 145px; text-align: center;">Trạng thái phơi</th>
                   <th style="width: 220px; text-align: center;">Hành động</th>
+                  <th style="width: 36px; text-align: center;"><input type="checkbox" class="select-all-rows" data-body="manifestTableBody" title="Chọn tất cả" /></th>
                 </tr>
               </thead>
               <tbody id="manifestTableBody"></tbody>
@@ -368,7 +368,6 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width:40px; text-align:center;"><input type="checkbox" class="select-all-rows" data-body="receiveTableBody" title="Chọn tất cả" /></th>
                   <th style="width:45px; text-align:center;">STT</th>
                   <th>Biển số xe</th>
                   <th>Tuyến đường</th>
@@ -377,6 +376,7 @@
                   <th style="text-align:center;">Số đơn hàng</th>
                   <th style="text-align:center;">Trạng thái phơi</th>
                   <th style="text-align:center;">Hành động</th>
+                  <th style="width:36px; text-align:center;"><input type="checkbox" class="select-all-rows" data-body="receiveTableBody" title="Chọn tất cả" /></th>
                 </tr>
               </thead>
               <tbody id="receiveTableBody"></tbody>
@@ -585,7 +585,6 @@
           <table style="width: 100%; table-layout: auto; border-collapse: collapse;">
             <thead>
               <tr>
-                <th style="width: 35px; text-align: center; padding: 8px;"><input type="checkbox" id="selectAllDetailCargos" title="Chọn tất cả" /></th>
                 <th style="width: 40px; text-align: center; padding: 8px;">STT</th>
                 <th style="padding: 8px 10px;">Tên hàng hóa</th>
                 <th style="width: 90px; padding: 8px 10px;">Mã đơn</th>
@@ -593,6 +592,7 @@
                 <th style="padding: 8px 10px;">Người nhận - SĐT</th>
                 <th style="width: 100px; padding: 8px 10px;">Phí cước</th>
                 <th style="width: 120px; text-align: center; padding: 8px 10px;">Hành động</th>
+                <th style="width: 35px; text-align: center; padding: 8px;"><input type="checkbox" id="selectAllDetailCargos" title="Chọn tất cả" /></th>
               </tr>
             </thead>
             <tbody id="detailCargoTableBody">
@@ -1469,7 +1469,6 @@
 
             return `
               <tr style="${isCargoReturned ? 'background:#fff1f2;' : ''}">
-                <td style="text-align:center;"><input type="checkbox" class="detail-row-checkbox" data-id="${cargo.id}" /></td>
                 <td style="text-align:center;"><strong>${index + 1}</strong></td>
                 <td>
                   <strong>${cargo.name}</strong> 
@@ -1503,6 +1502,7 @@
                     </button>
                   </div>
                 </td>
+                <td style="text-align:center;"><input type="checkbox" class="detail-row-checkbox" data-id="${cargo.id}" /></td>
               </tr>
             `;
           }).join('')
@@ -2060,7 +2060,6 @@
           const manifestStatusText = isVehicleReceived ? 'Đã nhận xe' : (isGoodsLoaded ? 'Đã nhận hàng' : 'Chưa nhận xe');
           return `
           <tr class="plate-child" data-grp="${key}" data-manifest-id="${row.id}" ${open ? '' : 'hidden'}>
-            <td style="text-align:center;"><input type="checkbox" class="row-select" data-id="${row.id}" ${selectedManifestIds.has(row.id) ? 'checked' : ''} /></td>
             <td style="text-align:center;"><strong>${index + 1}</strong></td>
             <td>
               <strong style="font-size:15px; color:#0f172a;">(${row.plate}) ${shortStationName(row.from)} - ${shortStationName(row.to)}</strong>
@@ -2105,6 +2104,7 @@
                 </button>
               </div>
             </td>
+            <td style="text-align:center;"><input type="checkbox" class="row-select" data-id="${row.id}" ${selectedManifestIds.has(row.id) ? 'checked' : ''} /></td>
           </tr>
         `;
       };
@@ -2117,7 +2117,6 @@
               const rep = list[0];
               const di = parseDriverDetails(rep.driver);
               return `
-              <td style="text-align:center;"></td>
               <td style="text-align:center;"><strong>${grpIdx + 1}</strong></td>
               <td>
                 <span class="pg-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
@@ -2136,7 +2135,8 @@
               <td style="text-align:center; white-space:nowrap;">
                 <button type="button" class="pg-add" data-add-plate="${key}" title="Thêm phơi mới cho xe ${key} trong ngày">+ Thêm phơi</button>
                 <button type="button" class="pg-del" data-del-plate="${key}" title="Xóa tất cả phơi của xe ${key}" aria-label="Xóa tất cả phơi của xe ${key}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Xóa hết</button>
-              </td>`;
+              </td>
+              <td></td>`;
             })()}
           </tr>` + list.map((r, i) => rowHtml(r, i, key, open)).join('');
         }).join('')
@@ -2575,7 +2575,6 @@
 
         return `
           <tr class="plate-child" data-grp="${key}" ${open ? '' : 'hidden'}>
-            <td style="text-align:center;"><input type="checkbox" class="row-select" data-id="${item.id}" ${selectedReceiveIds.has(item.id) ? 'checked' : ''} /></td>
             <td style="text-align:center;"><strong>${index + 1}</strong></td>
             <td>
               <strong class="rd-plate">${item.plate}</strong>
@@ -2610,6 +2609,7 @@
                 ${isReceived ? '' : `<button type="button" class="btn-receive-all" onclick="receiveManifestAndRedirect(${item.id})" title="Nhận xe: chỉ đổi trạng thái chuyến xe sang Đã nhận xe, không đụng tới hàng hóa" aria-label="Nhận xe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></button>`}
               </div>
             </td>
+            <td style="text-align:center;"><input type="checkbox" class="row-select" data-id="${item.id}" ${selectedReceiveIds.has(item.id) ? 'checked' : ''} /></td>
           </tr>
         `;
       };
@@ -2619,7 +2619,6 @@
         const di = parseDriverDetails(rep.driver);
         return `
           <tr class="plate-group ${open ? 'open' : ''}" data-grp="${key}" tabindex="0" role="button" aria-expanded="${open}">
-            <td style="text-align:center;"></td>
             <td style="text-align:center;"><strong>${grpIdx + 1}</strong></td>
             <td>
               <span class="pg-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
@@ -2640,6 +2639,7 @@
             <td style="text-align:center;">
               <button type="button" class="pg-del" data-del-plate="${key}" title="Xóa tất cả phơi của xe ${key}" aria-label="Xóa tất cả phơi của xe ${key}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Xóa hết</button>
             </td>
+            <td></td>
           </tr>` + list.map((r, i) => rowHtml(r, i, key, open)).join('');
       }).join('');
       syncRowSelection('receiveTableBody');

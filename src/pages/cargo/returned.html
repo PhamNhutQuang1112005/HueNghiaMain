@@ -9,8 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css" />
   <link rel="stylesheet" href="css/cargo.css" />
-  <link rel="stylesheet" href="css/redesign.css?v=24" />
-  <link rel="stylesheet" href="css/responsive.css?v=17" />
+  <link rel="stylesheet" href="css/redesign.css?v=34" />
+  <link rel="stylesheet" href="css/responsive.css?v=18" />
   <style>
     .returned-badge {
       display: inline-flex;
@@ -428,22 +428,21 @@
         <div class="table-scroll returned-table-scroll">
           <table id="returnedCargoTable" class="returned-table">
             <colgroup>
-              <col style="width:3%" />
               <col style="width:4%" />
               <col style="width:12%" />
               <col style="width:8%" />
               <col style="width:5%" />
               <col style="width:16%" />
-              <col style="width:6%" />
-              <col style="width:6%" />
-              <col style="width:15%" />
               <col style="width:8%" />
-              <col style="width:10%" />
+              <col style="width:8%" />
+              <col style="width:13%" />
               <col style="width:7%" />
+              <col style="width:9%" />
+              <col style="width:7%" />
+              <col style="width:3%" />
             </colgroup>
             <thead>
               <tr>
-                <th><input type="checkbox" id="selectAllCheckbox" title="Chọn tất cả" /></th>
                 <th>STT</th>
                 <th>Thông tin hàng hóa</th>
                 <th>Mã đơn</th>
@@ -455,6 +454,7 @@
                 <th>Phơi xe trả về</th>
                 <th>Trạng thái</th>
                 <th>Hành động</th>
+                <th><input type="checkbox" id="selectAllCheckbox" title="Chọn tất cả" /></th>
               </tr>
             </thead>
             <tbody id="returnedTableBody">
@@ -580,7 +580,6 @@
               : 'Chưa gán phơi';
             return `
               <tr class="returned-row">
-                <td data-label="" style="text-align:center;"><input type="checkbox" class="row-checkbox" data-id="${row.id}" /></td>
                 <td data-label="STT" style="text-align:center;"><strong>${index + 1}</strong></td>
                 <td data-label="Thông tin hàng hóa">
                   <div class="rd-item">
@@ -618,6 +617,7 @@
                     </button>
                   </div>
                 </td>
+                <td data-label="" style="text-align:center;"><input type="checkbox" class="row-checkbox" data-id="${row.id}" /></td>
               </tr>
             `;
           }).join('')
