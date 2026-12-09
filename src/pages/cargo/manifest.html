@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css?v=100" />
   <link rel="stylesheet" href="css/manifest.css?v=110" />
-  <link rel="stylesheet" href="css/redesign.css?v=344" />
+  <link rel="stylesheet" href="css/redesign.css?v=347" />
   <link rel="stylesheet" href="css/responsive.css?v=119" />
 <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
@@ -544,6 +544,10 @@
           <label>
             <span>Phụ xe</span>
             <input name="helper" id="manifestHelper" placeholder="vd: Trần Văn Bình" />
+          </label>
+          <label>
+            <span>SĐT phụ xe</span>
+            <input name="helperPhone" id="manifestHelperPhone" placeholder="vd: 0901234567" />
           </label>
           <label>
             <span>Nhân viên tạo</span>
@@ -1149,6 +1153,7 @@
             window.HueNghiaStations.populateVehicleDropdowns(vehicleSelect, driverInfo.vehicle);
           }
           if (document.getElementById('manifestHelper')) document.getElementById('manifestHelper').value = item.helper || '';
+          if (document.getElementById('manifestHelperPhone')) document.getElementById('manifestHelperPhone').value = item.helperPhone || '';
           if (document.getElementById('manifestStaff')) document.getElementById('manifestStaff').value = item.staff;
           if (document.getElementById('manifestTime')) document.getElementById('manifestTime').value = item.time;
           renderDestinationCheckboxes(item.from, [item.to], true);
@@ -1333,6 +1338,18 @@
     function closeManifestModal() {
       manifestModal.classList.remove('open');
       manifestForm.reset();
+    }
+
+    // Cột "Tài xế / Phụ xe": đội xe, tài xế, SĐT, phụ xe, SĐT (mỗi thứ một dòng, chỉ hiện cái có dữ liệu).
+    function crewHtml(row, di) {
+      const line = (txt, bold) => `<div style="${bold ? 'font-weight:700;' : ''}">${txt}</div>`;
+      const out = [];
+      if (di.vehicle) out.push(`<div><span class="vehicle-pill" style="font-size:12px; padding:2px 8px; font-weight:700;">${di.vehicle}</span></div>`);
+      if (di.name && di.name !== '—') out.push(line('Tài xế: ' + di.name, true));
+      if (di.phone) out.push(line('SĐT: ' + di.phone));
+      if (row.helper) out.push(line('Phụ xe: ' + row.helper, true));
+      if (row.helperPhone) out.push(line('SĐT: ' + row.helperPhone));
+      return out.join('') || '—';
     }
 
     function parseDriverDetails(driverStr) {
@@ -2068,9 +2085,7 @@
               <strong style="font-size:15px; color:#000000;">(${row.plate}) ${shortStationName(row.from)} - ${shortStationName(row.to)}</strong>
             </td>
             <td>
-              <strong>${driverInfo.name}</strong>
-              ${driverInfo.phone ? `<br><small style="color:var(--text-muted);">SĐT: ${driverInfo.phone}</small>` : ''}
-              ${row.helper ? `<br><small style="color:var(--text-muted);">Phụ xe: ${row.helper}</small>` : ''}
+              ${crewHtml(row, driverInfo)}
             </td>
             <td>
               <span>${row.time}</span><br>
@@ -2126,9 +2141,7 @@
                 ${plateSummaryHtml(list, allCargos)}
               </td>
               <td>
-                ${di.name || '—'}
-                <br><span class="vehicle-pill" style="font-size:12px; padding:2px 8px; font-weight:700;">${di.vehicle || '—'}</span>
-                ${rep.helper ? `<br><small style="color:var(--text-muted);">Phụ: ${rep.helper}</small>` : ''}
+                ${crewHtml(rep, di)}
               </td>
               <td></td>
               <td style="text-align:center;">${plateStatsHtml(list, allCargos)}</td>
@@ -2233,6 +2246,7 @@
       const driverPhone = data.get('driverPhone') || '';
       const vehicleType = data.get('vehicleType') || 'Xe khách';
       const helper = data.get('helper') || '';
+      const helperPhone = data.get('helperPhone') || '';
       const staff = data.get('staff') || 'Linh';
       const time = data.get('time') || '12h';
       const customName = data.get('manifestName') || '';
@@ -2260,6 +2274,7 @@
           target.plate = plate;
           target.driver = combinedDriver;
           target.helper = helper;
+          target.helperPhone = helperPhone;
           target.staff = staff;
           target.time = time;
           showToast('Đã cập nhật phơi hàng');
@@ -2297,6 +2312,7 @@
               to: dest,
               driver: combinedDriver,
               helper: helper,
+              helperPhone: helperPhone,
               staff: staff,
               time: time
             });
@@ -2372,6 +2388,7 @@
       set('manifestDriverName', di.name === '—' ? '' : di.name);
       set('manifestDriverPhone', di.phone || '');
       set('manifestHelper', rep.helper);
+      set('manifestHelperPhone', rep.helperPhone);
       set('manifestTime', rep.time);
       if (rep.staff) set('manifestStaff', rep.staff);
       const vs = document.getElementById('manifestVehicleType');
