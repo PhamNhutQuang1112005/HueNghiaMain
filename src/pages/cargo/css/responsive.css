@@ -1277,7 +1277,7 @@ body {
   #manifestTableBody tr.plate-group > td:nth-child(2), #receiveTableBody tr.plate-group > td:nth-child(2) { display: block !important; text-align: left !important; padding-right: 0 !important; }
   #manifestTableBody tr.plate-group > td:nth-child(2)::before, #receiveTableBody tr.plate-group > td:nth-child(2)::before { display: none !important; }
   #manifestTableBody tr.plate-group > td:nth-child(2) .td-val, #receiveTableBody tr.plate-group > td:nth-child(2) .td-val { text-align: left; }
-  #manifestTableBody tr.plate-group > td:nth-child(n+3):nth-child(-n+4), #receiveTableBody tr.plate-group > td:nth-child(4), #receiveTableBody tr.plate-group > td:nth-child(5) { display: none !important; }
+  #manifestTableBody tr.plate-group > td:nth-child(3), #receiveTableBody tr.plate-group > td:nth-child(4), #receiveTableBody tr.plate-group > td:nth-child(5) { display: none !important; }
   #manifestTableBody tr.plate-child, #receiveTableBody tr.plate-child { margin-left: 10px; border-left: 3px solid #f0c9c7; }
 }
 @media (max-width: 560px) { .table-scroll tbody tr.plate-group > td { grid-column: 1 / -1 !important; } }

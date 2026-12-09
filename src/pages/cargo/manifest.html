@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600&subset=vietnamese&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/shell.css?v=100" />
-  <link rel="stylesheet" href="css/manifest.css?v=110" />
-  <link rel="stylesheet" href="css/redesign.css?v=347" />
-  <link rel="stylesheet" href="css/responsive.css?v=119" />
+  <link rel="stylesheet" href="css/manifest.css?v=111" />
+  <link rel="stylesheet" href="css/redesign.css?v=348" />
+  <link rel="stylesheet" href="css/responsive.css?v=120" />
 <link rel="stylesheet" href="../../shared/css/search-select.css?v=1">
 </head>
 <body class="rd-page">
@@ -331,7 +331,6 @@
                 <tr>
                   <th style="width: 45px; text-align: center;">STT</th>
                   <th>Biển số xe & Phơi</th>
-                  <th>Tài xế / Phụ xe</th>
                   <th>Nhân viên & Thời gian</th>
                   <th style="width: 120px; text-align: center;">Số đơn hàng</th>
                   <th style="width: 145px; text-align: center;">Trạng thái phơi</th>
@@ -1340,18 +1339,6 @@
       manifestForm.reset();
     }
 
-    // Cột "Tài xế / Phụ xe": đội xe, tài xế, SĐT, phụ xe, SĐT (mỗi thứ một dòng, chỉ hiện cái có dữ liệu).
-    function crewHtml(row, di) {
-      const line = (txt, bold) => `<div style="${bold ? 'font-weight:700;' : ''}">${txt}</div>`;
-      const out = [];
-      if (di.vehicle) out.push(`<div><span class="vehicle-pill" style="font-size:12px; padding:2px 8px; font-weight:700;">${di.vehicle}</span></div>`);
-      if (di.name && di.name !== '—') out.push(line('Tài xế: ' + di.name, true));
-      if (di.phone) out.push(line('SĐT: ' + di.phone));
-      if (row.helper) out.push(line('Phụ xe: ' + row.helper, true));
-      if (row.helperPhone) out.push(line('SĐT: ' + row.helperPhone));
-      return out.join('') || '—';
-    }
-
     function parseDriverDetails(driverStr) {
       if (!driverStr) return { name: '—', phone: '', vehicle: 'Xe vận chuyển' };
       const parts = driverStr.split('•').map(s => s.trim());
@@ -2085,11 +2072,8 @@
               <strong style="font-size:15px; color:#000000;">(${row.plate}) ${shortStationName(row.from)} - ${shortStationName(row.to)}</strong>
             </td>
             <td>
-              ${crewHtml(row, driverInfo)}
-            </td>
-            <td>
-              <span>${row.time}</span><br>
-              <small style="color:var(--text-muted);">NV: ${row.staff}</small>
+              <div>NV: ${row.staff || '—'}</div>
+              <div>Thời gian tạo: ${/^\d+$/.test(String(row.time || '').trim()) ? row.time + 'h' : (row.time || '—')}</div>
             </td>
             <td style="text-align:center;"><span class="order-count" title="Đã nhận ${scannedCount} trên tổng ${orderCount} đơn hàng">${scannedCount}/${orderCount} đơn hàng</span><div class="pg-income" title="Tổng cước các đơn của phơi">${manifestCargos.reduce((sum, c) => sum + Number(c.fee || 0), 0).toLocaleString('vi-VN')}đ</div>${bagaLine(manifestCargos)}</td>
             <td style="text-align:center;">
@@ -2136,14 +2120,14 @@
               <td style="text-align:center;"><strong>${grpIdx + 1}</strong></td>
               <td>
                 <span class="pg-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
-                <strong class="pg-plate">${key}</strong>
+                <strong class="pg-plate">${di.vehicle ? di.vehicle + ' : ' : ''}${key}</strong>
                 <span class="pg-count">${list.length} phơi</span>
                 ${plateSummaryHtml(list, allCargos)}
               </td>
               <td>
-                ${crewHtml(rep, di)}
+                ${di.name && di.name !== '—' ? `<div>Tx: ${di.name}${di.phone ? ` (${di.phone})` : ''}</div>` : ''}
+                ${rep.helper ? `<div>Px: ${rep.helper}${rep.helperPhone ? ` (${rep.helperPhone})` : ''}</div>` : ''}
               </td>
-              <td></td>
               <td style="text-align:center;">${plateStatsHtml(list, allCargos)}</td>
               <td></td>
               <td style="text-align:center; white-space:nowrap;">
@@ -2154,7 +2138,7 @@
             })()}
           </tr>` + list.map((r, i) => rowHtml(r, i, key, open)).join('');
         }).join('')
-        : '<tr><td colspan="8" style="text-align:center;padding:24px;color:#000000;">Không có dữ liệu phù hợp.</td></tr>';
+        : '<tr><td colspan="7" style="text-align:center;padding:24px;color:#000000;">Không có dữ liệu phù hợp.</td></tr>';
       syncRowSelection('manifestTableBody');
     }
 

@@ -519,7 +519,7 @@ table {
 @media (prefers-reduced-motion: reduce) {
   .rd-page:has(#manifestTableBody) * { transition: none !important; }
 }
-#manifestTableBody .plate-group .pg-plate { white-space: nowrap; }
+#manifestTableBody .plate-group .pg-plate { white-space: normal; overflow-wrap: anywhere; }
 #manifestTableBody .plate-group .pg-count { display: inline-block; margin: 3px 0 0 24px; }
 
 /* ===== Danh sách chuyến xe đến — làm mượt (đồng bộ với danh sách chuyến xe đi) ===== */
